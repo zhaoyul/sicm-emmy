@@ -41,17 +41,59 @@ clojure -M:start
 
 打开 [http://127.0.0.1:7780](http://127.0.0.1:7780). 用编辑器连接本机 nREPL 7880. 改端口可运行 `clojure -M:start 7781 7881`. 按 Ctrl+C 停止.
 
+### 笔记里的独立实验
+
+[notebooks/sicm_book.clj](notebooks/sicm_book.clj) 直接把小节选择、公式、参数、画布、观察问题、可执行算式、JVM 计算结果和习题分成不同的 Clerk 输出. 整个笔记共 18 组, 每组有独立的 `::clerk/sync` atom. 顶部的导读可以定位 138 条内容, 下方按主题分组切换 63 种模型. 改一组的参数不会重置其他组的时间、视角和滑块.
+
+- 画布内的播放、单步与拖动仅影响该图. 离屏图像暂停并释放轨迹与位图, 返回时从原来的时间位置继续.
+- 滑块先在浏览器里更新画布, 停下约 110 ms 后将数值同步给 JVM, 重新生成 Clojure 算式及对照值. 图下显示的 `let` 可以复制到独立 REPL.
+- 双摆、谐振子、自由刚体、过零截面、标准映射、辛变换与对称分裂还配有独立的 Clojure 或 Emmy 验算代码.
+
+| 实验 | 同步 atom |
+| --- | --- |
+| 全书定位与双摆 | `!scene` |
+| 拉格朗日力学 | `!action`, `!motion`, `!orbit`, `!rolling` |
+| 刚体 | `!axes`, `!rigid` |
+| 哈密顿力学 | `!hamilton`, `!section`, `!mapping` |
+| 相空间结构 | `!chaos`, `!islands` |
+| 正则变换 | `!canonical`, `!evolution` |
+| 微扰理论 | `!perturb`, `!resonance` |
+| 附录与第二版补充 | `!notation`, `!extra` |
+
+在 nREPL 中操作两个互不影响的实验. 切换小节时用 `book/scene` 设置节号及对应的全套默认参数. 传入参数的顺序、范围和步长与该图的滑块一致.
+
 ```clojure
 (in-ns 'sicm-book)
-(reset! !scene (book/scene "2.9.1"))
-(swap! !scene assoc :params [3 0.055])
-(book/evaluate @!scene)
-(reset! !scene (book/scene "3.9"))
-(swap! !scene assoc :params [0.28 38])
+(reset! !rigid (book/scene "2.9.1"))
+(swap! !rigid assoc :params [3 0.055])
+(reset! !mapping (book/scene "3.9"))
+(swap! !mapping assoc :params [0.28 38])
+(mapv book/evaluate [@!rigid @!mapping])
 (take 6 (iterate (partial m/standard-map 0.28) [0.3 0.4]))
 ```
 
-`!scene` 的键是六章版节号或 S1 到 S10 的专题号, 参数依次匹配滑块. 传入滑块范围内且符合步长的数值. 浏览器的沙箱页面只通过消息交换章节、模型与参数. Clerk 使用同步 atom, 在 JVM 上重算内置算式. 编辑过的算式只由页面的有限算术解释器求值. 笔记还演示 Emmy 推导谐振子方程, 用 Clojure 计算双摆能量、Hénon-Heiles 截面和标准映射的逆.
+### 在其他 Clerk 笔记中复用
+
+先引入 `[sicm.viewer :as v]`, `[sicm.book :as book]` 和 `[nextjournal.clerk :as clerk]`. 在笔记顶部调用一次 `(v/setup)`. 下面每条表达式都能单独成为一个 Clerk 输出, 可按授课需要选择.
+
+```clojure
+^{::clerk/sync true}
+(defonce !orbit (atom (book/scene "1.8")))
+
+(v/selector #'!orbit "1.8" "1.9")
+(v/equation @!orbit)
+(v/controls #'!orbit)
+
+^{::clerk/width :wide}
+(v/plot #'!orbit)
+
+(v/observation @!orbit)
+(v/expression @!orbit)
+(v/result @!orbit)
+(v/exercises @!orbit)
+```
+
+`resources/equations.edn` 保存 63 组 KaTeX 公式和实验提示. `src/sicm/viewer.clj` 负责 Clerk 单元, `resources/web/clerk-plot.js` 负责每幅图的生命周期. 笔记直接使用数值和绘图函数, 无需加载独立 HTML 阅读器.
 
 - `src/sicm/models.cljc` 提供可单独调用的 RK4、双摆、自由刚体、截面、辛变换、映射与驱动摆函数.
 - `resources/web/physics.js` 和绘图模块负责浏览器独立运行的数值模型与 Canvas 投影. 双摆和刚体用 RK4, Hénon-Heiles 截面用速度 Verlet 与过零插值. 开普勒轨道用偏近点角求解. 平均势、快陀螺、微扰展开均有各自的近似范围.
@@ -59,7 +101,9 @@ clojure -M:start
 
 ## 在本机加入个人译稿
 
-在阅读设置中选择含 `sicm.org` 和 `sicm_images/` 的父目录. 也可只载入 Org. 载入后可保存嵌入译稿的个人 HTML. 目录匹配针对本项目的六章版结构, 无通用 Org 导出功能. 公共单页默认用 TeX 源码显示导入的公式.
+**Clerk** 默认只展示公开导读. 将个人的 `sicm.org` 和 `sicm_images/` 放到本机 `resources/book/` 下, 用 `clojure -J-Dsicm.book.local=true -M:start` 启动. 在需要的位置点击 "阅读本节译文", 本节的段落、公式、Scheme 和插图才会加载到相应的 Clerk 单元中. 本地模式仅供自己使用, 请勿分享该会话或导出含私人内容的笔记.
+
+**单文件阅读器** 在阅读设置中选择含 `sicm.org` 和 `sicm_images/` 的父目录. 也可只载入 Org. 载入后可保存嵌入译稿的个人 HTML. 目录匹配针对本项目的六章版结构, 无通用 Org 导出功能. 公共单页默认用 TeX 源码显示导入的公式.
 
 若要离线排版公式, 可用 Python 3 将本地 KaTeX 的 dist 目录一并打包. dist 应包含 min.js、min.css、fonts 目录, 并在本目录或上级提供 LICENSE. 可选 `--emmy` 指向本地的 Emmy 拓展实验单页.
 
@@ -88,8 +132,9 @@ JVM 测试验证内容映射、构建一致性、双摆和刚体守恒量、截�
 npm install --no-save --no-package-lock jsdom@26 @napi-rs/canvas
 node test/reader.cjs
 node test/bridge.cjs
+node test/plot.cjs
 # 仅在已生成完整个人版时执行
 node test/reader.cjs build/SICM-local.html
 ```
 
-DOM 测试遍历两套目录、练习定位、参数计算、画布与同步消息. 私人版另查原图、代码块、题目和公式. 只向测试脚本传入自己构建的可信 HTML.
+Clerk 测试核验 18 个同步变量、章节覆盖、公式、独立重算和本地阅读开关. 画布测试覆盖 63 种模型、多实例隔离和离屏清理. DOM 测试遍历两套目录、练习定位、参数计算、画布与同步消息. 私人版另查原图、代码块、题目和公式. 只向测试脚本传入自己构建的可信 HTML.

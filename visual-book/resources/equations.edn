@@ -1,0 +1,251 @@
+{"double"
+ {:tex "L=\\dot q_1^2+\\tfrac12\\dot q_2^2+\\dot q_1\\dot q_2\\cos(q_1-q_2)-g(3-2\\cos q_1-\\cos q_2)"
+  :observe "在同一时刻比较初角 (2.18, 1.82) 和 (0.35, 0.20), 前一组的两条轨迹分离更明显, 而机械能漂移仍然很小."}
+
+ "action"
+ {:tex "q_a(t)=\\frac{t}{T}+a\\sin\\frac{\\pi t}{T},\\qquad S(a)=\\frac{1+\\pi^2a^2/2}{2T}"
+  :observe "把时长固定为 1, 让扰动从负值经过 0 到正值, 作用量在直线路径处达到最小值 0.5."}
+
+ "config"
+ {:tex "(q_1,q_2)=(\\omega_1t,\\omega_2t)\\pmod{2\\pi}\\ \\in S^1\\times S^1"
+  :observe "把两根杆的角速度分别设为 1 和 2, 观察第一根杆转完一圈时环面上的点回到起点."}
+
+ "polar"
+ {:tex "\\mathbf v=\\dot r\\,\\mathbf e_r+r\\dot\\varphi\\,\\mathbf e_\\varphi,\\qquad r^2\\dot\\varphi=\\sqrt{1-e^2}"
+  :observe "把偏心率从 0 提到 0.65, 圆轨道的径向速度恒为 0, 椭圆轨道的径向速度在近心点和远心点换向."}
+
+ "quadrature"
+ {:tex "S_n=\\frac n2\\sum_{j=1}^n(q_j-q_{j-1})^2=\\frac12+a^2n^2\\sin^2\\frac{\\pi}{2n}"
+  :observe "保持扰动为 0.68, 将分段数从 5 增至 30, 折线贴近曲线, 离散作用量从下方逼近连续值."}
+
+ "residual"
+ {:tex "q(t)=\\cos(\\omega t),\\qquad R(t)=\\ddot q+kq=(k-\\omega^2)\\cos(\\omega t)"
+  :observe "把刚度设为 1, 再把试探频率从 1.4 调到 1, 橙色残差曲线将与零线重合."}
+
+ "variation"
+ {:tex "\\delta S[q,\\eta]=\\int_0^1\\dot q\\dot\\eta\\,dt=-\\int_0^1\\ddot q\\,\\eta\\,dt,\\qquad \\eta(0)=\\eta(1)=0"
+  :observe "固定扰动中心, 把变化量从 0.4 减为 0.2, 实际作用量变化与线性预测之差缩小到原来的四分之一."}
+
+ "pend"
+ {:tex "\\ddot\\theta=-\\frac{g}{\\ell}\\sin\\theta,\\qquad E=\\tfrac12\\ell^2\\dot\\theta^2+g\\ell(1-\\cos\\theta)"
+  :observe "把摆长设为 1, 初角设为 0, 将初角速率从 6 提高到 6.5, 相轨迹会越过分界线, 摆球开始整周转动."}
+
+ "helix"
+ {:tex "\\dot s^2=(R^2+b^2)\\dot\\theta^2,\\qquad \\Delta z=b\\,\\Delta\\theta"
+  :observe "保持半径不变, 将升高率从 0.1 调到 0.2, 转过一圈时的高度增量随之加倍."}
+
+ "gauge"
+ {:tex "Q=q,\\qquad P=p+\\lambda q,\\qquad dQ\\wedge dP=dq\\wedge dp"
+  :observe "将剪切系数从 0 调到 1, 振幅取 1, 观察右端点的动量差由 0 增至 1, 两条曲线在 q=0 处仍相交."}
+
+ "integrator"
+ {:tex "q_{n+1}=q_n+hp_n,\\qquad p_{n+1}=p_n-hq_n,\\qquad H_{n+1}=(1+h^2)H_n"
+  :observe "将步长调到 0.2 并单步前进, 显式欧拉法每步让能量增加 4%, 相轨迹逐步外旋."}
+
+ "kepler"
+ {:tex "M=E-e\\sin E,\\qquad r=1-e\\cos E,\\qquad h=\\sqrt{1-e^2}"
+  :observe "把偏心率设为 0.6, 比较两端的速率, 近心点为 2, 远心点为 0.5, 等时扇面的面积相等."}
+
+ "central"
+ {:tex "V_{\\rm eff}(r)=\\frac{\\ell^2}{2r^2}-\\frac1r,\\qquad r_{\\min}=\\frac{\\ell^2}{1+e},\\quad r_{\\max}=\\frac{\\ell^2}{1-e}"
+  :observe "令角动量为 1, 偏心率为 0.5, 能量水平线与有效势曲线的两处交点分别位于 2/3 和 2."}
+
+ "orbit3"
+ {:tex "\\mathbf h=\\mathbf r\\times\\mathbf v,\\qquad \\dot{\\mathbf h}=0,\\qquad h_z=\\sqrt{1-e^2}\\cos i"
+  :observe "固定偏心率, 将倾角从 0 调到约 1.57, 角动量箭头随轨道面转动, 模长不变而 z 分量趋近 0."}
+
+ "jet"
+ {:tex "\\Gamma[q](t)=(t,q,\\dot q,\\ddot q,\\ldots),\\qquad q=A\\cos(\\omega t),\\quad\\ddot q=-\\omega^2q"
+  :observe "把角频率从 1 调到 2, 保持振幅不变, 速度峰值会加倍, 加速度峰值会增至四倍."}
+
+ "roll"
+ {:tex "a=\\frac{g\\sin\\varphi}{1+I/(mR^2)},\\qquad s=\\tfrac12 at^2"
+  :observe "固定坡角, 把惯量比从 0.5 调到 1, 加速度降至原来的四分之三, 滚完同一路程所需的时间增加."}
+
+ "wheel"
+ {:tex "\\Delta s=R\\Delta\\theta,\\qquad \\mathcal R=R_x(\\alpha)R_y(-\\alpha)R_x(-\\alpha)R_y(\\alpha),\\quad \\alpha=\\frac{s_{\\rm edge}}R"
+  :observe "令方形边长为 1.57, 初始朝向为 0, 拖到终点后比较球面标记, 球心回到起点而标记已偏移."}
+
+ "rigid"
+ {:tex "I\\dot{\\boldsymbol\\omega}=(I\\boldsymbol\\omega)\\times\\boldsymbol\\omega,\\qquad I=\\operatorname{diag}(1,1.6,2.2)"
+  :observe "保持横向扰动为 0.055, 比较绕第 2 和第 3 主轴的运动, 前者的中间轴角动量分量会反号."}
+
+ "inertia"
+ {:tex "I=I_{\\rm cm}+Md^2=2r^2+2d^2"
+  :observe "令半径为 1, 把转轴偏移从 0 调到 0.5, 两个单位质量的总惯量会从 2 增至 2.5."}
+
+ "axes"
+ {:tex "R_z(\\varphi)R_x(\\theta)\\ne R_x(\\theta)R_z(\\varphi)\\quad(\\theta=\\varphi=\\tfrac\\pi2)"
+  :observe "把两个转角都设为 90°, 观察两种次序的端点分离, 再把其中一个转角归零, 端点将重合."}
+
+ "tensor"
+ {:tex "\\mathbf L=I\\boldsymbol\\omega,\\qquad I=\\operatorname{diag}(1,\\beta),\\qquad 2T=\\omega_x^2+\\beta\\omega_y^2"
+  :observe "令惯量比为 3, 将角速度方向从 0° 经 45° 调到 90°, 两箭头的夹角在主轴上为 0, 在中间方向大于 0."}
+
+ "euler"
+ {:tex "R=R_z(\\varphi)R_x(\\theta)R_z(\\psi),\\qquad R\\big\\vert_{\\theta=0}=R_z(\\varphi+\\psi)"
+  :observe "把章动角设为 0°, 自转倍率设为 -1, 进动和自转相互抵消, 刚体姿态保持不变."}
+
+ "polhode"
+ {:tex "\\sum_{i=1}^3 L_i^2=L^2,\\qquad \\sum_{i=1}^3\\frac{L_i^2}{I_i}=2T"
+  :observe "在第 2 主轴上增加横向扰动, 观察右图轨迹沿角动量球面展开, 单次运动中的模长与动能保持稳定."}
+
+ "top"
+ {:tex "\\Omega_{\\rm p}\\simeq\\frac{Mg\\ell}{L_3},\\qquad Mg\\ell=1"
+  :observe "保持倾角不变, 将轴向动量从 6 调到 12, 进动速率会从 1/6 降至 1/12."}
+
+ "spin"
+ {:tex "\\ddot\\theta=-\\frac{3\\sigma}{2r^3}\\sin(2\\theta-2f)"
+  :observe "先令不对称度为 0, 自转速率保持恒定, 再调到 0.12, 观察引力梯度力矩造成的速率起伏."}
+
+ "quaternion"
+ {:tex "Q(\\theta)=\\left(\\cos\\frac\\theta2,\\mathbf n\\sin\\frac\\theta2\\right),\\qquad Q(\\theta+2\\pi)=-Q(\\theta)"
+  :observe "将旋转圈数设为 2 并停在中点, 刚体已恢复原姿态而四元数实部为 -1, 到终点才回到 +1."}
+
+ "phase"
+ {:tex "H=\\frac{p^2}{2m}+\\frac{kq^2}{2},\\qquad \\omega=\\sqrt{\\frac{k}{m}}"
+  :observe "将刚度保持在 1, 把质量从 1 调到 2, 相椭圆的动量半轴增至约 1.414, 总能量仍为 0.5."}
+
+ "legendre"
+ {:tex "L(v)=\\tfrac12mv^2,\\qquad H(p)=\\max_v\\{pv-L(v)\\}=\\frac{p^2}{2m}"
+  :observe "取质量为 1, 把动量从 1 改为 -1, 左图切点移到对侧, 右图的对偶函数值仍是 0.5."}
+
+ "flow"
+ {:tex "D_h(q,p)=(q+hp,p),\\qquad K_h(q,p)=(q,p-hq)"
+  :observe "令初始位置为 1, 步长为 0.7, 单步后先漂移的位置仍为 1, 先踢再漂移的位置为 0.51."}
+
+ "bracket"
+ {:tex "\\frac{dF}{dt}=\\{F,H\\}=\\frac{\\partial F}{\\partial q}\\frac{\\partial H}{\\partial p}-\\frac{\\partial F}{\\partial p}\\frac{\\partial H}{\\partial q}"
+  :observe "选观测量 3 即 qp, 把角频率设为 1, 观察泊松括号在 q=1 时取 -1, 在 q=0 时取 +1."}
+
+ "cloud"
+ {:tex "\\det D\\Phi_t=1,\\qquad \\operatorname{Area}(\\Phi_t(U))=\\operatorname{Area}(U)"
+  :observe "把初始宽度设为 0.5, 拖动时间轴观察方块被拉成长带, 其理论相面积仍为 0.25."}
+
+ "strobe"
+ {:tex "\\ddot\\theta=-(1+A\\cos\\Omega t)\\sin\\theta,\\qquad t_n=\\frac{2\\pi n}{\\Omega}"
+  :observe "把驱动频率设为 2, 每隔 π 采样一次, 再将强度从 0 提到 1.05, 比较规则曲线和散点区域."}
+
+ "henon"
+ {:tex "V=\\tfrac12(x^2+y^2)+x^2y-\\tfrac13y^3,\\qquad \\Sigma=\\{x=0,\\ p_x>0\\}"
+  :observe "固定轨迹条数为 10, 将能量从 0.068 提至 0.126, 观察正向过零点如何从细曲线向更宽的区域扩散."}
+
+ "diverge"
+ {:tex "d_0=10^{-9},\\qquad \\lambda_n=\\frac1n\\ln\\frac{d_n}{d_0}"
+  :observe "把扰动强度设为 0, 两条初始动量相同的轨迹保持近乎恒定的距离, 再调回 2.6 比较前几十步的对数距离."}
+
+ "map"
+ {:tex "p_{n+1}=p_n+K\\sin q_n,\\qquad q_{n+1}=q_n+p_{n+1}\\pmod{2\\pi}"
+  :observe "从 K=0 开始观察水平点列, 再把 K 提至 1.1, 比较岛链周围的规则曲线和散点带."}
+
+ "fixed"
+ {:tex "\\operatorname{tr}M=2+K\\cos q_*,\\qquad \\det M=1"
+  :observe "固定 K=1.4, 将不动点从 0 切换到 π, 末态矩阵的迹从 3.4 变为 0.6, 线性稳定性随之改变."}
+
+ "saddle"
+ {:tex "\\ddot q=-\\kappa q,\\qquad \\lambda^2=-\\kappa"
+  :observe "将势能曲率从 1 改为 -1, 网格会从旋转变为沿一个方向拉长并沿另一方向压缩."}
+
+ "stretch"
+ {:tex "Q=e^{\\lambda t}q,\\qquad P=e^{-\\lambda t}p"
+  :observe "把伸缩率设为 0.7, 拖到终点, 网格宽约为原来的 2.01 倍, 高约为原来的 0.497 倍."}
+
+ "tangle"
+ {:tex "\\lambda_\\pm=1+\\frac K2\\pm\\sqrt{K+\\frac{K^2}{4}},\\qquad \\lambda_+\\lambda_-=1"
+  :observe "固定 K=1.68, 将延拓次数从 4 提到 10, 比较两色分支产生的新折叠和交点."}
+
+ "torus"
+ {:tex "\\varphi(t)=\\omega_1t,\\qquad \\theta(t)=\\omega_2t,\\qquad \\rho=\\frac{\\omega_2}{\\omega_1}"
+  :observe "设外圈数为 20, 频率比为 1.5 时走完 30 个内圈并闭合, 改成 1.618 后终点偏离起点."}
+
+ "islands"
+ {:tex "H=\\tfrac12p^2-\\varepsilon\\cos(mq),\\qquad \\omega_{\\rm small}=m\\sqrt{\\varepsilon}"
+  :observe "固定扰动为 0.25, 把阶数从 2 调到 5, 岛数从 2 增到 5, 动量半宽仍为 1."}
+
+ "rotation"
+ {:tex "\\rho_n=\\frac{q_n-q_0}{2\\pi n},\\qquad q_n\\in\\mathbb R"
+  :observe "把扰动设为 0, 初始动量设为 3.883, 平均转数曲线保持在约 0.618, 接近黄金分割比."}
+
+ "canonical"
+ {:tex "Q=aq,\\qquad P=\\frac pa+bq,\\qquad \\det\\frac{\\partial(Q,P)}{\\partial(q,p)}=1"
+  :observe "令缩放为 1.5, 将剪切从 0 调到 1, 右侧网格斜度改变, 总面积始终为 4."}
+
+ "scale"
+ {:tex "Q=aq,\\qquad P=\\frac pa,\\qquad dQ\\wedge dP=dq\\wedge dp"
+  :observe "把缩放调到 2 并拖至终点, 对照只放大位置的虚线框, 实线框的高度减半, 面积保持不变."}
+
+ "rotating"
+ {:tex "H'=H-\\Omega L_z,\\qquad \\varphi'=\\varphi-\\Omega t"
+  :observe "把偏心率设为 0, 参考角速度设为 1, 左侧质点做圆周运动, 右侧共转轨迹缩成一点."}
+
+ "loop"
+ {:tex "\\oint P\\,dQ-\\oint p\\,dq=\\lambda\\oint q\\,dq=0"
+  :observe "把半径和剪切均设为 1, 两条积分曲线在四分之一圈处相差 0.5, 走完整圈后都达到 π."}
+
+ "extended"
+ {:tex "\\mathcal K=H+p_t,\\qquad \\dot p_t=-\\frac{\\partial H}{\\partial t},\\qquad \\dot{\\mathcal K}=0"
+  :observe "将刚度调制从 0 调至 0.35, 观察系统能量与时间动量反向起伏, 两者之和仍接近 0."}
+
+ "generator"
+ {:tex "F_2(q,P)=qP+\\tfrac12bq^2,\\qquad Q=q,\\quad P=p-bq"
+  :observe "令初始宽度为 1, 强度为 0.8, 拖到终点观察右上角从 (1,1) 移到 (1,0.2)."}
+
+ "swap"
+ {:tex "F_1(q,Q)=aqQ,\\qquad Q=\\frac pa,\\quad P=-aq"
+  :observe "把比例设为 1, 让动画走到终点, 原先指向右方的基向量转向下方, 面积保持不变."}
+
+ "hj"
+ {:tex "H=\\omega J,\\qquad \\dot J=0,\\quad\\dot\\varphi=\\omega,\\qquad \\oint p\\,dq=2\\pi J"
+  :observe "固定作用量为 1, 将频率从 1 提至 2, 轨道的能量加倍, 围成的相面积仍为 2π."}
+
+ "free"
+ {:tex "S(q_1,T)=\\frac{q_1^2}{2T},\\qquad p_1=\\frac{\\partial S}{\\partial q_1}=\\frac{q_1}{T}"
+  :observe "令时长为 1, 将终点从 1 移到 -1, 作用量保持 0.5, 末动量由 1 变为 -1."}
+
+ "lie"
+ {:tex "e^{t\\mathcal L_H}q=q\\cos t+p\\sin t,\\qquad q_N(t)=\\sum_{j=0}^{\\lfloor N/2\\rfloor}\\frac{(-1)^jt^{2j}}{(2j)!}"
+  :observe "固定时间范围为 5, 逐次试 6 阶、7 阶和 14 阶, 前两条近似曲线相同, 14 阶在右端更贴近精确解."}
+
+ "split"
+ {:tex "S_2(h)=K_{h/2}\\circ D_h\\circ K_{h/2},\\qquad S_2(-h)=S_2(h)^{-1}"
+  :observe "把步长从 0.7 降到 0.15, 对称分裂的相轨迹更接近精确圆周, 能量振荡幅度减小."}
+
+ "resonance"
+ {:tex "H=\\tfrac12(p-p_*)^2-\\varepsilon\\cos q,\\qquad \\Delta p=2\\sqrt{\\varepsilon}"
+  :observe "保持共振中心不变, 将扰动从 0.09 提到 0.36, 共振半宽会从 0.6 加倍至 1.2."}
+
+ "rotor"
+ {:tex "p(t)\\simeq p_0+\\frac{\\varepsilon}{p_0}\\bigl(\\cos(p_0t)-1\\bigr)"
+  :observe "固定势强度为 0.45, 将初始动量从 1 调到 3, 一阶修正的最大幅度从 0.9 降为 0.3."}
+
+ "secular"
+ {:tex "\\omega=\\sqrt{1+\\varepsilon}\\simeq 1+\\tfrac{\\varepsilon}{2},\\quad q_{\\rm lin}=\\cos t-\\tfrac{\\varepsilon t}{2}\\sin t"
+  :observe "令扰动为 0.24, 把时间范围拉到 100, 直接展开的振幅会逐渐增大, 修正频率后的曲线仍有界."}
+
+ "beats"
+ {:tex "\\cos(\\omega t)+\\cos((\\omega+\\delta)t)=2\\cos\\frac{\\delta t}{2}\\cos\\left((\\omega+\\tfrac{\\delta}{2})t\\right)"
+  :observe "将频率差从 0.2 提高到 0.4, 相邻两次振幅最强的时刻间隔从约 31.4 缩短为 15.7."}
+
+ "drive"
+ {:tex "\\psi=\\theta-\\Omega t,\\qquad \\ddot\\psi=-\\varepsilon\\sin\\psi,\\qquad \\lvert\\dot\\psi_0\\rvert_{\\rm sep}=2\\sqrt\\varepsilon"
+  :observe "固定驱动频率为 1, 势强度为 0.25, 将初始转速从 1.5 提至 2.5, 轨迹由锁定区进入滑移区."}
+
+ "overlap"
+ {:tex "s=\\frac{\\Delta p_1+\\Delta p_2}{d}=\\frac{4\\sqrt{\\varepsilon}}{d}"
+  :observe "取扰动 0.16, 把中心间距从 2 减至 1.6, 两条分界线恰好相切, 继续减小即可观察重叠."}
+
+ "higher"
+ {:tex "\\Delta p_1=2\\sqrt{\\varepsilon},\\qquad \\Delta p_2=2\\varepsilon,\\qquad \\frac{\\Delta p_2}{\\Delta p_1}=\\sqrt{\\varepsilon}"
+  :observe "将扰动从 0.25 减至 0.04, 第二组共振半宽与第一组之比从 0.5 降至 0.2."}
+
+ "kapitza"
+ {:tex "V_{\\rm avg}=-\\cos\\theta+\\frac{(A\\Omega)^2}{4}\\sin^2\\theta,\\qquad V_{\\rm avg}''(\\pi)=\\frac{(A\\Omega)^2}{2}-1"
+  :observe "固定驱动频率为 16, 将振幅从 0.045 增至 0.145, 顶部的平均势曲率由负转正, 倒置点变为局部极小值."}
+
+ "compose"
+ {:tex "(f\\circ g)(x)=\\sin^n(\\omega x),\\qquad (fg)(x)=x^n\\sin(\\omega x)"
+  :observe "令幂次为 3, 频率为 1, 在 x=π/2 比较两条曲线, 复合值为 1, 乘积约为 3.88."}
+
+ "three"
+ {:tex "C=x^2+y^2+\\frac{2(1-\\mu)}{r_1}+\\frac{2\\mu}{r_2}-v^2"
+  :observe "保持质量比不变, 提高雅可比常数 C, 观察允许速度平方为负的阴影禁区扩大."}}

@@ -1,0 +1,34 @@
+.sicm-index,.sicm-select,.sicm-knobs,.sicm-eval,.sicm-notes,.sicm-hints,.sicm-read {font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#183342}
+.sicm-index nav{display:flex;flex-wrap:wrap;gap:6px;padding:3px 0 9px}
+.sicm-index button,.sicm-picker button,.sicm-actions button,.sicm-read{cursor:pointer;border:1px solid #c9dbd9;background:#f5f9f8;border-radius:6px;padding:4px 10px;font:500 13px/1.55 system-ui,"PingFang SC",sans-serif;color:#11675f}
+.sicm-index button:hover,.sicm-picker button:hover,.sicm-actions button:hover,.sicm-read:hover{background:#e0f0eb}
+.sicm-select{scroll-margin-top:4rem}
+.sicm-picker{display:flex;gap:6px;align-items:center}
+.sicm-picker select{flex:1;min-width:0;width:0;border-radius:6px;border:1px solid #c9dbd9;color:#0b625e;font:600 15px/1.6 system-ui,"PingFang SC",sans-serif;appearance:auto;background:white;white-space:nowrap;text-overflow:ellipsis;padding:6px 10px;cursor:pointer}
+.sicm-picker button{font-size:16px;line-height:1.45}
+.sicm-picker button:disabled{opacity:.35;cursor:default}
+.sicm-question{margin:13px 0 0;font:500 18px/1.6 "Songti SC","Noto Serif CJK SC",serif}
+.sicm-knobs,.sicm-actions,.sicm-sliders label span,.sicm-eval{display:flex;align-items:center}
+.sicm-knobs{gap:20px;flex-wrap:wrap}
+.sicm-sliders{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px 24px;flex:1;min-width:min(100%,320px)}
+.sicm-sliders label span{font-size:13px;justify-content:space-between}
+.sicm-sliders output{font:600 14px ui-monospace,monospace;color:#096b62}
+.sicm-sliders input{display:block;width:100%;margin:7px 0 3px;accent-color:#08756b;cursor:pointer}
+.sicm-actions{gap:6px;flex-wrap:wrap}
+.sicm-actions button:last-child{color:white;background:#08756b;border-color:#08756b}
+.sicm-actions button:last-child:hover{background:#095a53}
+.sicm-notes{line-height:1.8}
+.sicm-notes>div+div{margin-top:8px;padding-left:13px;border-left:3px solid #61b2a4}
+.sicm-notes b,.sicm-hints summary{color:#096b62}
+.sicm-eval{flex-wrap:wrap;gap:5px 14px;padding:9px 12px;font-size:14px;background:#eff7f4;border-radius:6px}
+.sicm-jvm{font:600 11px ui-monospace,monospace;letter-spacing:1px;color:#10695f}
+.sicm-eval strong{font:600 17px ui-monospace,monospace;color:#075a54}
+.sicm-alt{margin-left:auto;color:#496975;font-variant-numeric:tabular-nums}
+.sicm-hints summary{font-weight:500;padding:4px 0;cursor:pointer;font-size:14px}
+.sicm-hints details{border-top:1px solid #dce6e4}
+.sicm-hints p{margin:.4em 0 .75em}
+.sicm-read{padding:3px 12px}
+[data-sicm-reading] img{display:block;max-width:100%;height:auto}
+[data-sicm-reading] .katex-display{overflow-x:auto;max-width:100%}
+@media(max-width:580px){.sicm-knobs{gap:12px}.sicm-eval{gap:5px 10px}.sicm-alt{margin-left:0}.sicm-picker select{font-size:14px}.sicm-actions button{padding:4px 9px}}
+@media(prefers-color-scheme:dark){.dark .sicm-notes,.dark .sicm-select,.dark .sicm-knobs,.dark .sicm-hints{color:#e2e8f0}.dark .sicm-hints summary,.dark .sicm-knobs output,.dark .sicm-notes b{color:#6ee7ce}}
