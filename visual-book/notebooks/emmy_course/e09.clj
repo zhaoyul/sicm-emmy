@@ -101,7 +101,7 @@
 
 (v/inspect 'residual @!residual residual-result)
 
-;; 残差是 (k−mω²)cos(ωt). 要使它对所有 t 消失, 需要 k=mω². 只测试余弦的零点会遗漏不合格的路径.
+;; 残差是 (k−mω²)cos(ωt). 要使它对所有 t 消失, 需要 k=mω². 只测试余弦的零点会遗漏不合格的路径. 在 REPL 里用 `(e/freeze (first (residual 1 4 2)))` 取出数值零. 化简后的符号表达式可能仍是 Emmy 的 Literal 对象, 直接拿给 Clojure 的 `zero?` 会报类型错误.
 
 ;; ## 动手检验
 

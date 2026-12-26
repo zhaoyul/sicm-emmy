@@ -2,6 +2,7 @@
   (:require [clojure.java.io :as io]
             [clojure.string :as str]
             [clojure.test :refer [deftest is testing]]
+            [emmy.env :as e]
             [nextjournal.clerk :as clerk]
             [nextjournal.clerk.viewer :as cv]
             [nextjournal.clerk.webserver :as ws]
@@ -60,7 +61,7 @@
     (is (near 2 (first (call "e07" :signed-area 1))))
     (is (= 1/12 (last (call "e07" :midpoint 8))))
     (is (= [5 5 -5] (call "e08" :area-form 2 3)))
-    (is (zero? (first (call "e09" :residual 1 4 2))))
+    (is (= 0 (e/freeze (first (call "e09" :residual 1 4 2)))))
     (is (= [1 -1 4] (call "e10" :bracket 2 1)))
     (is (near -1 (second (call "e11" :advance 1 (/ Math/PI 2)))))
     (let [period (first (call "e12" :pendulum-period 120))
