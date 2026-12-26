@@ -37,8 +37,9 @@ jobs:
           clojure -M:emmy > "$RUNNER_TEMP/clerk.log" 2>&1 &
           pid=$!
           trap 'kill "$pid" 2>/dev/null || true' EXIT
-          for i in $(seq 1 90); do
-            if curl -fs http://127.0.0.1:7781/ | grep -q 'emmy_course/e01'; then break; fi
-            sleep 2
+          for i in $(seq 1 65); do
+            if grep -q "Emmy  http" "$RUNNER_TEMP/clerk.log"; then break; fi
+            kill -0 "$pid" || { tail -n 50 "$RUNNER_TEMP/clerk.log"; exit 1; }
+            sleep 1
           done
           node test/emmy_browser.cjs || { tail -n 80 "$RUNNER_TEMP/clerk.log"; exit 1; }

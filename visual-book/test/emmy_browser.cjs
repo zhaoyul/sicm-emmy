@@ -11,7 +11,10 @@ async function check() {
     const page = await browser.newPage({viewport:{width:1120, height:820}});
     page.setDefaultTimeout(18000);
     const errors = [];
-    page.on('pageerror', err => errors.push(err.message));
+    page.on('pageerror', err => { errors.push(err.message); console.error(err.message.slice(0,300)); });
+    page.on('console', m => { if(m.type()==='error') console.warn(m.text().slice(0,360)); });
+    page.on('requestfailed', r => console.warn(r.url().slice(0,140), r.failure()?.errorText));
+    page.on('framenavigated', fr => console.log('Loading', fr.url().slice(0,100)));
     await page.goto(base + '/');
     await page.locator('.em-topic').last().waitFor();
     assert.equal(await page.locator('.em-topic').count(), 12);
@@ -38,6 +41,10 @@ async function check() {
       console.log('OK', slug);
     }
     assert.deepEqual(errors, []);
+  } catch (error) {
+    const last = browser.contexts()[0]?.pages()[0];
+    if (last) console.error((await last.locator('body').innerText()).slice(0,1400));
+    throw error;
   } finally {
     await browser.close();
   }

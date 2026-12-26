@@ -1,6 +1,8 @@
 (ns sicm.start
   "在本机启动 Clerk 与 nREPL."
-  (:require [nextjournal.clerk :as clerk]
+  (:require ;; Finish loading Emmy before Clerk inspects its transitive namespaces.
+            [emmy.env]
+            [nextjournal.clerk :as clerk]
             [nrepl.server :as nrepl]
             [sicm.emmy-course :as course]))
 
