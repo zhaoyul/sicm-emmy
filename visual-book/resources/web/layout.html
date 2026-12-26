@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SICM · 经典力学的结构与解释</title>
+<style>/*STYLE*/</style>
+<!--KATEX-->
+</head>
+<body>
+<header id="bar">
+ <button class="icon" id="menu" title="切换目录" aria-label="切换目录"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" transform="translate(22 22)"><ellipse rx="20" ry="9" transform="rotate(-38)"/><ellipse rx="20" ry="9" transform="rotate(38)"/><circle r="3" fill="currentColor"/></g></svg>SICM</div>
+ <div class="bookName">经典力学的结构与解释</div>
+ <nav id="actions"><button id="find">查找 <kbd>/</kbd></button><button id="exercises">练习</button><button id="glossary">实验目录</button><button id="settings" title="本地译稿、版次和阅读设置">阅读设置</button></nav>
+</header>
+<div id="shell">
+<aside id="side">
+ <div class="switch"><button id="v1" aria-pressed="true">译稿目录</button><button id="v2" aria-pressed="false">第二版对照</button></div>
+ <div id="outline"></div>
+ <div class="progress"><div><span>阅读记录</span><span id="ratio"></span></div><div class="track"><div id="progress"></div></div></div>
+</aside>
+<div id="veil" hidden></div>
+<main>
+ <div class="crumb"><span id="route"></span><div><button id="prev" title="上一节">←</button><span id="count"></span><button id="next" title="下一节">→</button></div></div>
+ <h1 id="heading"></h1>
+ <p id="lead"></p>
+ <div class="lab" id="lab">
+  <div class="visual">
+   <div class="stage"><canvas id="plot" width="1760" height="912" role="img" aria-label="力学实验"></canvas><button id="expand" aria-label="放大实验" title="放大实验"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
+   <div class="transport">
+    <button id="play" title="播放或暂停 (空格)" aria-label="暂停"></button><button id="step" title="单步前进" aria-label="单步前进"><svg viewBox="0 0 24 24"><path d="m6 5 10 7-10 7ZM19 5v14"/></svg></button>
+    <button id="reset" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></svg></button>
+    <input type="range" id="seek" aria-label="实验进度" min="0" max="10000" value="0">
+    <output id="clock"></output>
+    <select id="speed" aria-label="播放速度"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+    <button id="png" title="导出画布 PNG" aria-label="保存画布"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
+   </div>
+   <div id="metrics"><div></div><div></div><div></div></div>
+  </div>
+  <section class="controls">
+   <div class="eyebrow"><span id="labTag"></span><button id="defaults">恢复默认</button></div>
+   <h2 id="labName"></h2><div id="eq"></div><div id="inputs"></div>
+   <div class="pair"><button id="compare">切换对照组</button><button id="tour">自动巡演</button></div>
+   <button id="emmy" hidden>打开相关 Emmy 实验 ↗</button>
+   <p id="hint"></p>
+  </section>
+ </div>
+ <div class="notes"><span>观察</span><p id="observation"></p></div>
+ <div class="tabs" id="tabs"><button data-tab="read">正文</button><button data-tab="code">Clojure 计算</button><button data-tab="fig">本节插图</button><button data-tab="questions">本节练习</button><button id="bookmark">☆ 收藏</button></div>
+ <article id="text"></article>
+ <section class="bottom"><button id="back"></button><button id="forward"></button></section>
+ <footer><span>G. J. Sussman · J. Wisdom · M. E. Mayer (第 1 版)</span><button id="about">版本与来源</button></footer>
+</main></div>
+<dialog id="modal"><div class="modalbar"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="modalBody"></div></dialog>
+<noscript>请在浏览器中允许此文件运行 JavaScript.</noscript>
+<script id="payload" type="application/json">__DATA__</script>
+<script>/*APP*/</script>
+</body></html>

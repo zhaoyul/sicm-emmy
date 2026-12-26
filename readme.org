@@ -1,4 +1,10 @@
 对 Emmy 计算机代数系统及其与 Clerk 集成的深度解析: Clojure 中的文学化科学计算
+* SICM 可视化读本
+
+[[file:visual-book/README.md][阅读路线与 Clojure 启动说明]]  ·  [[https://github.com/zhaoyul/sicm-emmy/raw/refs/heads/main/visual-book/index.html][下载单文件 HTML]]  ·  [[file:visual-book/notebooks/sicm_book.clj][Clerk 笔记]]
+
+下载后用浏览器打开. 两套目录共用 63 个交互实验, 可从双摆、刚体翻转和庞加莱截面开始. 本地译稿与原图由读者自行载入. 在 visual-book 目录运行 =clojure -M:start= 可接入 Emmy 与 nREPL.
+
 * 第 1 节: 从 scmutils 到 emmy 的演进:
 
 两种 Lisp 的故事

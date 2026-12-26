@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SICM · 经典力学的结构与解释</title>
+<style>*{box-sizing:border-box} :root{color-scheme:light;--paper:#faf9f4;--ink:#142b3a;--sub:#536777;--mint:#086963;--line:#d7dfdd;--tint:#e3efea;--ser:"Songti SC","STSong","Noto Serif CJK SC",Georgia,serif;--mono:"SFMono-Regular",Consolas,monospace;--read:18px;--height:66px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}h1,h2,h3,p{margin:0}button,select,input,textarea{font:inherit;color:inherit}button,select{background:none;cursor:pointer;border:0;padding:6px 10px;border-radius:6px}button:hover,select:hover{background:#137c7511;color:var(--mint)}button:disabled{opacity:.38;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #26857a;outline-offset:3px}button svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}a{color:var(--mint);text-underline-offset:4px}[hidden]{display:none!important}#bar,.brand,nav,.crumb,.crumb div,.transport,.eyebrow,.notes,.tabs,.modalbar,.bottom,footer,.progress>div,.rangeRow,.pair,.actions{display:flex;align-items:center}#bar{border-bottom:1px solid var(--line);position:sticky;top:0;height:var(--height);padding:0 2vw;gap:16px;background:var(--paper);z-index:7}.brand{font:700 25px Georgia;letter-spacing:1px;gap:9px}.brand svg{color:var(--mint);height:38px;width:38px}.bookName{border-left:1px solid #cbd3d1;padding-left:18px;font:600 18px var(--ser);letter-spacing:1.5px}nav{margin-left:auto;font-size:14px;gap:5px}kbd{font:12px var(--mono);padding:2px 6px;border-radius:4px;border:1px solid var(--line);color:var(--sub)}#menu{padding:5px}#shell{display:grid;grid-template-columns:260px minmax(0,1fr)}#side{height:calc(100dvh - var(--height));position:sticky;top:var(--height);border-right:1px solid var(--line);background:#f3f4ee;display:flex;flex-direction:column;padding:21px 12px 13px;z-index:5}.switch{display:flex;padding:3px;background:#e5e9e3;border-radius:8px;margin:0 5px 18px}.switch button{flex:1;font-size:13px;white-space:nowrap}.switch button[aria-pressed=true]{background:white;color:var(--mint);box-shadow:0 1px 4px #163b3320;font-weight:650}#outline{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#cdd7d0 transparent}.tocSection{display:flex;align-items:center}.tocSection button:first-child{min-width:0;flex:1}.tocSection button+button{color:#64796e}#outline button.row{font-size:14px;line-height:1.5;text-align:left;display:flex;width:100%;gap:8px;padding:8px;color:#415663}.row small,#route,.eyebrow,#count,.mono{font:12px/1.5 var(--mono);letter-spacing:.2px}.row small{padding-top:2px;color:var(--mint);min-width:26px}#outline .top.row{font-size:15px;margin-top:3px;font-weight:630;padding:10px 7px;color:var(--ink)}#outline .sub2.row{font-size:13px;padding-left:25px}#outline .row.active{background:#d5e9e1;color:#075c55;font-weight:650}#outline .row.seen:after{content:'·';color:var(--mint);margin-left:auto}#outline .row.active:after{content:''}.progress{padding:14px 10px 5px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}.progress>div,.crumb,.bottom,.modalbar,.eyebrow,.rangeRow,.pair,footer{justify-content:space-between}.track{margin-top:8px;height:3px;background:#d4ddd6}.track>div{background:var(--mint);height:100%}main{min-width:0;width:100%;max-width:1500px;margin:auto;padding:20px clamp(22px,3.35vw,72px) 40px}.crumb{gap:6px;margin-bottom:5px;color:var(--sub)}#route{color:var(--mint);font-size:13px}.crumb div{gap:6px;white-space:nowrap}.crumb button{font-size:18px;padding:1px 8px}h1{font:650 clamp(28px,2.55vw,46px)/1.4 var(--ser);letter-spacing:1px}#lead{color:var(--sub);font-size:16px;margin:7px 0 20px}.lab{display:grid;grid-template-columns:minmax(0,1fr) clamp(254px,23vw,324px);border:1px solid #c9d6d5;border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 6px 19px #173d3906}.visual{min-width:0;background:#101f32;color:white;display:flex;flex-direction:column}.stage{flex:1;position:relative;display:grid;align-items:center;min-height:0}.stage canvas{display:block;width:100%;max-height:70vh;object-fit:contain;touch-action:pan-y}.stage canvas.drag{cursor:grab;touch-action:none}#expand{position:absolute;top:7px;right:7px;color:#bed2e1;padding:5px}.transport{border-top:1px solid #ffffff24;padding:10px 15px;gap:5px;font:13px var(--mono)}.transport button,.transport select{color:#e6eff6;padding:5px}.transport select{font:inherit;max-width:60px}.transport option{background:#142c40}.transport button:hover,#expand:hover{background:#ffffff20}#play{color:var(--ink);background:#6be0c0;border-radius:50%;padding:6px}#play svg{fill:#112a38;stroke-width:1}#seek{flex:1;min-width:24px;margin:0 10px;accent-color:#71dbc7}#clock{min-width:50px;text-align:center}#metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#314355;border-top:1px solid #314355}#metrics>div{background:#16293e;padding:11px 16px}#metrics span{font-size:12px;display:block;color:#b2c6d5}#metrics b{font:500 clamp(16px,1.43vw,24px)/1.55 var(--mono);color:#fff}#metrics>div:first-child b{color:#78e5cc}.controls{padding:20px clamp(14px,1.5vw,26px);display:flex;flex-direction:column;min-width:0}.eyebrow{color:var(--mint);font-size:12px}.eyebrow button{font:12px system-ui;color:var(--sub);padding-right:0}.controls h2{margin:8px 0;font-size:19px;line-height:1.5}#eq{font:italic 17px/1.5 Georgia,"Times New Roman",var(--ser);padding:5px 0 16px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#inputs{margin:5px 0 16px}.rangeRow{margin:12px 0 4px;font-size:14px;gap:6px}.rangeRow output{font:14px var(--mono);color:var(--mint);background:#e6f5f1;padding:3px 6px;border-radius:4px}input[type=range]{width:100%;accent-color:var(--mint);cursor:pointer;margin:5px 0}.pair{gap:7px;margin-top:auto}.pair button,#emmy,.primary{font-size:13px;border:1px solid #c6d6d2;flex:1;padding:8px 4px;color:var(--mint)}#emmy{margin-top:10px;flex:none}.pair button:first-child,.primary,.pair button[aria-pressed=true]{background:var(--mint);color:white;border-color:var(--mint)}#hint{color:var(--sub);font-size:12px;margin-top:10px}.notes{align-items:flex-start;gap:16px;padding:20px 0 24px;line-height:1.9}.notes span{color:#975025;font-weight:700;white-space:nowrap}.notes p{max-width:870px}.tabs{gap:12px;border-bottom:1px solid var(--line);font-size:14px;overflow:auto}.tabs button{padding:10px 4px;border-radius:0;white-space:nowrap;color:var(--sub)}.tabs .active{color:var(--mint);font-weight:650;border-bottom:2px solid var(--mint)}#bookmark{margin-left:auto}article,.bottom{max-width:810px;margin:24px auto 0}article{font:var(--read)/1.98 var(--ser);overflow-wrap:anywhere;min-height:160px}article p{margin:1em 0;white-space:pre-line}article h3{font:600 21px/1.55 system-ui;margin:32px 0 12px;scroll-margin-top:86px}.exercise{color:var(--mint)}.quote{padding-left:22px;border-left:3px solid #c29b68;color:var(--sub)}.foot,sup,figcaption,.small,footer{font:14px/1.85 system-ui;color:var(--sub)}.foot{margin:10px 0;padding:7px 14px;border-left:2px solid #ccd6d0}sup{font-size:11px}figure{margin:27px 0;text-align:center;background:white;border:1px solid var(--line);border-radius:9px;padding:12px;scroll-margin-top:90px}figcaption{margin:9px auto;max-width:700px;text-align:left}img{display:block;margin:auto;max-width:100%;max-height:72vh}.image{max-width:100%;cursor:zoom-in}.math.display{display:block;max-width:100%;overflow:auto;padding:11px 0;text-align:center}.math.inline{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto}.math .katex{font-size:1.05em}.math .katex-display{margin:4px 0;min-width:max-content}.scheme,.hintbox{margin:11px 0;padding:8px 14px;border:1px solid var(--line);border-radius:7px;background:#f2f5f1}.hintbox{background:#fff8e7;font:16px/1.8 system-ui}.hintbox p{margin:9px 0}.scheme summary,summary{cursor:pointer;color:var(--mint);font:14px/2 var(--mono)}pre,code,textarea{font:14px/1.75 var(--mono)}pre,textarea{display:block;max-width:100%;padding:16px;background:#14263a;color:#d9f6f1;overflow:auto;border-radius:7px}textarea{width:100%;white-space:pre-wrap;min-height:84px;resize:vertical}pre.result{background:#edf3ee;color:#17574e;white-space:pre-wrap}.actions{gap:12px;flex-wrap:wrap;margin:10px 0 20px}.actions button,.action{font:14px/1.6 system-ui;border:1px solid #bfcfcb;padding:7px 12px}.bottom{border-top:1px solid var(--line);padding-top:12px;color:var(--mint);font-size:14px}.bottom button{max-width:49%;text-align:left}footer{margin-top:42px;font-size:12px}dialog{width:min(720px,95vw);max-height:86dvh;padding:0 22px 22px;border:1px solid #c4d4ce;background:var(--paper);color:var(--ink);border-radius:15px;overflow:auto}dialog::backdrop{background:#0a233875;backdrop-filter:blur(4px)}.modalbar{position:sticky;top:0;background:var(--paper);padding:12px 0;z-index:1}.modalbar h2{font:600 22px var(--ser)}#close{font-size:26px;line-height:1}#modalBody p{margin:10px 0}#search{padding:12px;width:100%;border:1px solid #a3b8b0;border-radius:6px;margin-bottom:12px;background:white}#hits{max-height:55vh;overflow:auto}.hit{display:block;border-bottom:1px solid var(--line);text-align:left;width:100%;padding:9px}.hit span{display:block;font-size:13px;color:var(--sub)}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gallery button{padding:0 0 12px;overflow:hidden;text-align:left;background:white;border:1px solid #ced8d6}.gallery canvas{width:100%;display:block;margin-bottom:8px}.gallery b{margin:12px;font-size:14px}.gallery small{display:block;margin:0 12px;color:#607280}dialog.wide{width:min(1350px,97vw);max-height:95dvh}iframe{border:0;width:100%;height:78dvh}.focus .lab{position:fixed;inset:0;z-index:10;border:0;border-radius:0;overflow:auto;align-items:center}.focus .stage canvas{max-height:calc(100dvh - 150px)}.focus{overflow:hidden}.focus .visual{height:100dvh}.focus .controls{gap:9px}#veil{display:none}body.closed #shell{display:block}body.closed #side{display:none}
+@media(max-width:1160px){#shell{grid-template-columns:230px minmax(0,1fr)}main{padding:15px 22px}.lab{grid-template-columns:minmax(0,1fr) 235px}.controls{padding:14px}.transport{gap:1px;padding:10px}.bookName{font-size:16px}.controls h2{font-size:17px}.pair button{font-size:12px}.tabs{gap:9px}}
+@media(max-width:1000px){#side{position:fixed;inset:var(--height) auto 0 0;width:min(330px,88vw);z-index:6}#shell{display:block}#veil{display:block;position:fixed;inset:var(--height) 0 0;background:#10273570;z-index:4}.bookName{display:none}.lab{grid-template-columns:minmax(0,1fr) 240px}}
+@media(max-width:760px){:root{--height:56px;--read:17px}#bar{gap:6px;padding:0 10px}.brand{font-size:19px;gap:4px}.brand svg{width:28px;height:28px}nav{gap:0;font-size:13px}nav button{padding:7px 5px}kbd{display:none}main{padding:10px 14px 32px}.crumb{margin-bottom:8px}#route{font-size:12px}#count{font-size:11px}.crumb div{gap:1px}.crumb button{padding:3px 5px}h1{font-size:26px}#lead{font-size:15px;margin:6px 0 13px}.lab{display:block}.controls{padding:12px 15px}#inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 12px}.rangeRow{font-size:12px;margin:6px 0}.rangeRow output{font-size:12px}.controls h2{margin:4px 0}.pair button{font-size:14px}#eq{font-size:16px;padding:1px 0 7px}.transport{padding:9px 7px}.transport button,.transport select{padding:3px}.transport button svg{width:17px}#clock{font-size:11px;min-width:38px}#seek{margin:0 4px}#metrics>div{padding:7px 9px}#metrics span{font-size:11px}#metrics b{font-size:15px}.notes{font-size:14px;gap:11px;padding:12px 0}.tabs{gap:11px;font-size:13px}.tabs button{padding:9px 1px}footer{display:block}dialog{padding:0 12px 15px}.gallery{gap:7px}.gallery b{font-size:12px;margin:7px}.gallery small{font-size:11px;margin:0 7px}.focus .visual{height:auto}.focus .stage canvas{max-height:75dvh}.focus .controls{gap:0}.math{font-size:16px}}
+@media(max-width:380px){.brand svg{display:none}#inputs{grid-template-columns:1fr}.pair button{font-size:13px}nav{font-size:12px}}
+@media print{#bar,#side,.crumb,.transport,.controls,.tabs,.bottom,footer,#expand{display:none!important}#shell,.lab{display:block}main{padding:0}article{font-size:13px}figure,pre,.math.display{break-inside:avoid}pre{white-space:pre-wrap}}</style>
+<!--KATEX-->
+</head>
+<body>
+<header id="bar">
+ <button class="icon" id="menu" title="切换目录" aria-label="切换目录"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" transform="translate(22 22)"><ellipse rx="20" ry="9" transform="rotate(-38)"/><ellipse rx="20" ry="9" transform="rotate(38)"/><circle r="3" fill="currentColor"/></g></svg>SICM</div>
+ <div class="bookName">经典力学的结构与解释</div>
+ <nav id="actions"><button id="find">查找 <kbd>/</kbd></button><button id="exercises">练习</button><button id="glossary">实验目录</button><button id="settings" title="本地译稿、版次和阅读设置">阅读设置</button></nav>
+</header>
+<div id="shell">
+<aside id="side">
+ <div class="switch"><button id="v1" aria-pressed="true">译稿目录</button><button id="v2" aria-pressed="false">第二版对照</button></div>
+ <div id="outline"></div>
+ <div class="progress"><div><span>阅读记录</span><span id="ratio"></span></div><div class="track"><div id="progress"></div></div></div>
+</aside>
+<div id="veil" hidden></div>
+<main>
+ <div class="crumb"><span id="route"></span><div><button id="prev" title="上一节">←</button><span id="count"></span><button id="next" title="下一节">→</button></div></div>
+ <h1 id="heading"></h1>
+ <p id="lead"></p>
+ <div class="lab" id="lab">
+  <div class="visual">
+   <div class="stage"><canvas id="plot" width="1760" height="912" role="img" aria-label="力学实验"></canvas><button id="expand" aria-label="放大实验" title="放大实验"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button></div>
+   <div class="transport">
+    <button id="play" title="播放或暂停 (空格)" aria-label="暂停"></button><button id="step" title="单步前进" aria-label="单步前进"><svg viewBox="0 0 24 24"><path d="m6 5 10 7-10 7ZM19 5v14"/></svg></button>
+    <button id="reset" title="回到起点" aria-label="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 6M4 4v6h6"/></svg></button>
+    <input type="range" id="seek" aria-label="实验进度" min="0" max="10000" value="0">
+    <output id="clock"></output>
+    <select id="speed" aria-label="播放速度"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+    <button id="png" title="导出画布 PNG" aria-label="保存画布"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
+   </div>
+   <div id="metrics"><div></div><div></div><div></div></div>
+  </div>
+  <section class="controls">
+   <div class="eyebrow"><span id="labTag"></span><button id="defaults">恢复默认</button></div>
+   <h2 id="labName"></h2><div id="eq"></div><div id="inputs"></div>
+   <div class="pair"><button id="compare">切换对照组</button><button id="tour">自动巡演</button></div>
+   <button id="emmy" hidden>打开相关 Emmy 实验 ↗</button>
+   <p id="hint"></p>
+  </section>
+ </div>
+ <div class="notes"><span>观察</span><p id="observation"></p></div>
+ <div class="tabs" id="tabs"><button data-tab="read">正文</button><button data-tab="code">Clojure 计算</button><button data-tab="fig">本节插图</button><button data-tab="questions">本节练习</button><button id="bookmark">☆ 收藏</button></div>
+ <article id="text"></article>
+ <section class="bottom"><button id="back"></button><button id="forward"></button></section>
+ <footer><span>G. J. Sussman · J. Wisdom · M. E. Mayer (第 1 版)</span><button id="about">版本与来源</button></footer>
+</main></div>
+<dialog id="modal"><div class="modalbar"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">×</button></div><div id="modalBody"></div></dialog>
+<noscript>请在浏览器中允许此文件运行 JavaScript.</noscript>
+<script id="payload" type="application/json">{"cells":"double|初始机械能|(* 9.8 (- 3 (* 2 (Math/cos a)) (Math/cos b)))\naction|自由粒子作用量|(/ (+ 1 (* 0.5 pi pi a a)) (* 2 b))\nconfig|经过 1 秒的第二个质点横坐标|(+ (Math/sin a) (Math/sin b))\npolar|单位质量角动量|(Math/sqrt (- 1 (* a a)))\nquadrature|等分折线作用量|(+ 0.5 (* a a b b (sq (Math/sin (/ pi (* 2 b))))))\nresidual|起点处的残差|(- b (* a a))\nvariation|变分中心的路径增量|(* 4 b a (- 1 a))\npend|初始总能量|(+ (* 0.5 c c b b) (* 9.8 c (- 1 (Math/cos a))))\nhelix|单位角速度的线速率|(Math/sqrt (+ (* a a) (* b b)))\ngauge|右端点的动量变化|(* a b)\nintegrator|显式欧拉第一步的能量增量|(* 0.5 a a b b)\nkepler|近日点速率|(Math/sqrt (/ (+ 1 a) (- 1 a)))\ncentral|近心距离|(/ (* a a) (+ 1 b))\norbit3|角动量的 z 分量|(* (Math/sqrt (- 1 (* a a))) (Math/cos b))\njet|原点处的二阶导数|(- (* b a a))\nroll|沿斜面加速度|(/ (* 9.8 (Math/sin (* a rad))) (+ 1 b))\nwheel|第一段的转角|(/ a 1.0)\nrigid|主转动分量的初始动能|(* 4.5 (+ 0.4 (* 0.6 a)))\ninertia|总转动惯量|(* 2 (+ (sq a) (sq b)))\naxes|两次转动矩阵乘积中一项的差|(* (Math/sin (* a rad)) (Math/sin (* b rad)))\ntensor|角动量的模长|(Math/sqrt (+ (sq (Math/cos (* a rad))) (sq (* b (Math/sin (* a rad))))))\neuler|欧拉角速率映射的行列式绝对值|(Math/abs (Math/sin (* a rad)))\npolhode|主轴角动量分量|(* 3 (+ 0.4 (* 0.6 a)))\ntop|慢进动角速度|(/ 1.0 a)\nspin|近心点的引力梯度力矩系数|(/ (* 1.5 c) (Math/pow (- 1 a) 3))\nquaternion|最终四元数的实部|(Math/cos (* pi b))\nphase|角频率|(Math/sqrt (/ b a))\nlegendre|对偶函数值|(/ (* a a) (* 2 b))\nflow|先踢后漂移的位置|(* b (- 1 (sq a)))\nbracket|单位振幅振子的能量|(* 0.5 b b)\ncloud|初始相面积|(* b b)\nstrobe|频闪周期|(/ (* 2 pi) b)\nhenon|离逃逸能还差多少|(- (/ 1.0 6) a)\ndiverge|第一步动量|(+ 0.29 (* a (Math/sin b)))\nmap|在 q=π 处的线性化迹|(- 2 a)\nfixed|不动点处的矩阵迹|(+ 2 (* a (Math/cos (* pi b))))\nsaddle|特征值的平方|(- a)\nstretch|单位时间后的放大倍数|(Math/exp a)\ntangle|不稳定特征值|(+ 1 (* 0.5 a) (Math/sqrt (+ a (* 0.25 a a))))\ntorus|绕行结束的截面角总圈数|(* a b)\nislands|小振动频率|(* a (Math/sqrt b))\nrotation|第一步转数估计|(/ b (* 2 pi))\ncanonical|面积缩放因子|(- (* a (/ 1.0 a)) (* 0 b))\nscale|只缩放位置后的面积|(* 4 a b)\nrotating|共转系中的哈密顿量|(- -0.5 (* b (Math/sqrt (- 1 (sq a)))))\nloop|整圈积分|(* pi b b)\nextended|初始时间动量导数|(* -0.5 a b)\ngenerator|右上角的新动量|(- 1 (* a b))\nswap|右上角的新动量|(- (* a b))\nhj|系统能量|(* a b)\nfree|端点作用量|(/ (* a a) (* 2 b))\nlie|时间终点处的精确位置|(Math/cos b)\nsplit|一次对称分裂后的动量|(* (- a) b (- 1 (* 0.25 a a)))\nresonance|共振半宽|(* 2 (Math/sqrt a))\nrotor|一阶动量修正的最大幅度|(/ (* 2 b) a)\nsecular|一阶修正后的频率|(+ 1 (* 0.5 a))\nbeats|拍周期|(/ (* 2 pi) a)\ndrive|相对能量与分界能之差|(- (* 0.5 (sq (- a b))) (* 2 c))\noverlap|重叠参数|(/ (* 4 (Math/sqrt a)) b)\nhigher|两组共振半宽之比|(Math/sqrt a)\nkapitza|倒置点的平均势曲率|(- (* 0.5 (sq (* a b))) 1)\ncompose|x=2 时的复合值|(Math/pow (Math/sin (* 2 b)) a)\nthree|原点处的速度平方要求|(- (+ (/ (* 2 (- 1 a)) a) (/ (* 2 a) (- 1 a))) b)","exercises":"1.1|1.1|折射与驻时|在界面上选横坐标 x, 对两段路程分别除以波速并求和. 导数为零给出 sin θ₁/v₁ = sin θ₂/v₂.\n1.2|1.2|约束计数|从独立质点的坐标数出发, 减掉约束雅可比的秩. 刚性杆限制距离, 不限制方向.\n1.3|1.3|选择最少坐标|先列一组能重建所有质点位置的参数, 再检查局部雅可比的秩. 摆角具有周期性.\n1.4|1.4|自由粒子积分|沿直线路径速度恒定, 用动能乘用时即可. 例如质量 3, 速度 (4,3,2), 时间 10, 作用量为 435.\n1.5|1.4|观察优化迭代|每次求作用量时存下中间点与目标值, 在同一坐标系叠画候选路径. 判停还需检查梯度.\n1.6|1.4|不相容边界|先检查边界条件与自由粒子匀速解能否同时成立. 最小化序列趋近下确界时未必存在光滑极小路径.\n1.7|1.5.1|变分的线性性|将 q 替换为 q+εη, 在 ε=0 求导. 乘积法则与链式法则直接来自普通微分.\n1.8|1.5.1|实现变分|把 ε 映到 F(q+εη), 再使用 Emmy 的 D 在零点求值. 用平方函数核对 2qη.\n1.9|1.5.1|列出运动方程|逐个写出动量 ∂L/∂v, 沿路径求时间导数后减去 ∂L/∂q, 最后才代入约束.\n1.10|1.5.1|含加速度的作用量|对最高阶变分分部积分两次. 若端点处位置和速度固定, 余项为 Lq−Dt Lv+Dt² La.\n1.11|1.5.2|符号核对|给每个坐标一个不同的 literal-function, 用 Lagrange-equations 求残差, 与手算结果逐项作差化简.\n1.12|1.5.2|高阶算子|令总导数沿局部状态提升一阶, 按正负交替求和. 用只含加速度平方的 L 检查四阶导数.\n1.13|1.6|极坐标的等价性|把加速度投影到径向与横向, 分量为 r̈−rφ̇² 和 rφ̈+2ṙφ̇. 第二式乘 r 后得到角动量守恒.\n1.14|1.6.1|坐标协变|对复合拉格朗日量用链式法则, 比较含变换二阶导数的项. 余下的残差按雅可比转置变换.\n1.15|1.6.1|三维中心力|球坐标中的速率平方为 ṙ²+r²θ̇²+r²sin²θ φ̇². 用笛卡尔位置求导再平方核对.\n1.16|1.6.2|驱动与约束|先把活动支点的速度计入绝对速度. 将外部驱动置零, 检查退化到普通单摆.\n1.17|1.6.2|螺旋线|取位置 (R cos θ,R sin θ,bθ), 动能系数是 m(R²+b²)/2, 势能为 mgbθ.\n1.18|1.6.2|椭球面|用三条半轴缩放球面参数化, 从切向量点积得到度量. 两个切向量不必正交.\n1.19|1.6.2|二连杆|逐点写出位置再求导. 第二杆速度中的交叉项与两杆夹角的余弦成正比.\n1.20|1.6.2|滑动支座|水平平移不改变势能, 总水平动量守恒. 以支座坐标和摆角作为独立变量.\n1.21|1.6.2|哑铃运动|把两端位置分解为质心加减定长向量. 质量相同时平动和转动的交叉项抵消.\n1.22|1.6.2|支点的贡献|把支点高度保留为时间函数, 求导后检查运动方程中出现的是支点加速度.\n1.23|1.6.2|约束变换求导|分别对复合函数的位置与速度求偏导, 保留变换对时间的显式依赖, 最后合并成全导数.\n1.24|1.6.2|约束力与虚位移|用约束梯度表示反力, 再与允许的虚位移点乘. 理想约束下该乘积消失.\n1.25|1.6.4|全导数规则|在 Γ[q] 上把 Dt 还原成普通求导, 验证线性与莱布尼茨法则.\n1.26|1.6.4|边界项|全导数的积分只依赖端点, 固定端点后变分为零. 也可直接验证欧拉算子给零.\n1.27|1.6.4|判断全导数|对速度线性的系数检查交叉偏导是否相等, 再核对纯时间项. 全局存在性还与定义域有关.\n1.28|1.8.2|时变约束|对位置映射保留显含时间的速度项, 动能一般分成速度二次、一次和常数三部分.\n1.29|1.8.2|离开圆柱|法向力为零时 v²=gR cos θ. 与能量式联立得到 cos θ=2/3, 角速度大小为 √(2g/3R).\n1.30|1.8.3|球面摆|竖直驱动保留绕竖直轴的旋转对称性, 对应角动量守恒, 机械能一般不守恒.\n1.31|1.9|变换速度|沿真实路径对新坐标求导, 得到显式时间偏导加坐标雅可比乘速度.\n1.32|1.9|局部重建|取两条在指定时刻具有相同有限阶导数的路径, 检查给定函数是否能区分它们.\n1.33|1.9|欧拉算子|先利用对 L 的线性性拆项. 用一个纯时间导数检验结果是否为零.\n1.34|1.10.1|组合元件|对子系统分别给出动能与势能, 以同一组接口坐标代入后再求和, 不重复计算接口质量.\n1.35|1.10.1|曲面反力|用椭球的隐式方程乘拉格朗日乘子. 对约束求两次时间导数后消去法向加速度.\n1.36|1.10.1|曲面上的球|高度函数给出 ż=∇h·v. 只有该项相对水平速度足够小时, 才可忽略竖直动能.\n1.37|1.10.2|可积速度约束|令 ψ=dφ/dt, 将 λψ 写为 d(λφ)/dt−λ̇φ. 舍掉端点项后可直接辨认有效乘子.\n1.38|1.12|非线性摆的周期|用两次同向过零的时间差测周期, 再与 4√(ℓ/g) K(sin²(θ₀/2)) 比较, K 采用参数记法.\n1.39|1.12|双摆的可预测性|保持步长和模型不变, 微调初角. 分别追踪末端距离和能量漂移, 再减半步长复算.\n2.1|2.3|分解转动动能|对每点取 v=ω×r, 展开平方并对质量求和. 刚体坐标下可整理为 ωᵀIω/2.\n2.2|2.3|平移转轴|以质心作原点展开距离平方. 一次项的加权和为零, 剩余 Md².\n2.3|2.3|惯量积分|用垂直于转轴的距离平方乘质量元积分. 先用薄环 MR² 和均匀圆盘 MR²/2 作基准.\n2.4|2.3|行星密度|先求无量纲比 I/(MR²), 与均匀球的 2/5 比较. 质量越集中在中心, 此值越小.\n2.5|2.5|三角不等式|由 Ix+Iy−Iz=2Σmz² 可知任一主惯量不大于另两者之和.\n2.6|2.5|对角化|求实对称惯性张量的正交特征向量. 检查特征值总和与迹一致.\n2.7|2.5|书本翻转|均匀长方体的主惯量是垂直于该轴的两边平方和乘 M/12. 以此辨认中间主轴.\n2.8|2.7|角速度构造|先固定欧拉角旋转次序, 对姿态矩阵求导. 从 RᵀṘ 的三个独立分量读出体角速度.\n2.9|2.8|验证张量分量|展开 r×(ω×r)=|r|²ω−r(r·ω), 按三个角速度分量分组.\n2.10|2.9|空间角动量|用姿态矩阵把体角动量变回空间系, 无外力矩时三个空间分量均恒定.\n2.11|2.10|对称陀螺能量|将角速度分解为平行和垂直对称轴两部分. 轴向分量为 ψ̇+φ̇cos θ.\n2.12|2.10|章动范围|固定两个循环动量, 用能量水平与有效势的交点定出两个转向角.\n2.13|2.10|稳态进动|要求倾角一、二阶导数都为零. 从所得二次方程区分快慢进动分支.\n2.14|2.11.1|引力四极项|利用质心条件消去偶极项, 将位置二次矩改写成惯量张量和迹.\n2.15|2.12|主轴方程|先对空间角动量求导, 再转回体系. 额外项为 ω×L, 逐分量检查符号.\n2.16|2.13|姿态复合|分别计算连续施加两个旋转与由它们的乘积得到的结果, 保持左右作用约定一致.\n2.17|2.13|无奇点演化|用 q̇=q⊗(0,ω)/2 配合欧拉方程, 检查每步四元数模长接近一.\n2.18|2.15|分界轨道|在固定角动量球面上取 T=L²/(2I₂). 比较趋向中间轴时体角速度分量如何衰减.\n2.19|2.15|水星共振|以 3:2 为初始自转公转频率比, 观察两次公转后长轴方向, 再改变轨道偏心率.\n2.20|2.15|岁差尺度|将轨道周期内平均力矩投影到自转轴垂直方向, 以角动量模长归一化估计进动率.\n3.1|3.1|正则方程|对 H=pv−L 求全微分, 用 p=Lv 消去 dv 项, 读出 Hp=v 和 Hq=−ṗ.\n3.2|3.1|滑动摆的哈密顿量|先构造包含交叉项的质量矩阵, 求逆后用 pᵀM⁻¹p/2 写动能.\n3.3|3.1|符号正则方程|分别对 q 和 p 求导. 注意动量导数来自 −Hq, 与坐标更新相反.\n3.4|3.1.1|凸对偶|先解 p=F′(v), 再代回 pv−F(v). 二次函数的曲率变为原来的倒数.\n3.5|3.1.1|能量不变|沿解有 dH/dt=Ht+Hq Hp−Hp Hq=Ht, 自治时为零.\n3.6|3.1.1|螺旋的共轭动量|角动量变量为 m(R²+b²)θ̇, 用它消去速度并保留重力势能.\n3.7|3.1.1|椭球碗|由高度映射构造二维质量矩阵. 哈密顿量中的逆矩阵决定给定动量时的速度.\n3.8|3.4|直立陀螺|考察有效势在倾角为零时的极限, 先要求两个循环动量满足有限性能量条件.\n3.9|3.4.1|劳斯约化|消去循环速度前先减去相应的 p·v. 对保留变量应用欧拉方程, 与原系统比较.\n3.10|3.6.2|截面取样|固定驱动的相位, 对初始条件作网格扫描, 每次只取一个驱动周期后的状态.\n3.11|3.8|行列式的导数|将 det(I+hA) 展开至一阶, 得 1+h tr A. 用它检验无散度流.\n3.12|3.8|含时哈密顿量|散度只对相空间坐标求偏导. 即使显含时间, 混合二阶偏导仍抵消.\n3.13|3.9|二次映射|先求固定点的二次方程, 再看各点雅可比的迹与行列式. 区分吸引与保面积情形.\n3.14|3.11|周期驱动研究|在固定频率下扫描驱动振幅, 同时记录截面和两条邻近轨迹的距离.\n3.15|3.11|自旋截面|每次近心点经过时记录自转角与速率, 再将角度按长轴对称性取模.\n4.1|4.2.1|摆的两种平衡|小角线性化在最低点给虚特征值, 在最高点给一对正负实特征值.\n4.2|4.2.2|椭圆型运动|当 det=1 且迹的绝对值小于 2, 由 cos ν=tr/2 读出线性化转角.\n4.3|4.2.2|标准映射的稳定性|对正号冲量约定, π 点的迹为 2−K. K 在 0 与 4 之间时该点为椭圆型.\n4.4|4.2.3|辛谱对称|实系数给出复共轭配对, 辛结构给出倒数配对. 两者合并形成一般的四元组.\n4.5|4.3|同宿轨道|假设存在横截交点, 反复迭代它会给出更多交点. 画出局部线段被压缩和拉伸的方向.\n4.6|4.3.1|稳定与不稳定分支|对局部线性化求特征向量. 不稳定方向作正向迭代, 稳定方向作逆迭代, 必要时插点.\n4.7|4.5.1|周期点的构造|对目标有理转数 m/n 使用第 n 次映射, 搜索位移函数为零的位置并检查稳定性.\n4.8|4.6.1|寻找曲线|连续展开角度后估计转数, 调整初始动量到目标值. 增加迭代长度检查是否锁定到有理数.\n4.9|4.6.2|曲线破裂|固定目标转数, 增加扰动强度. 比较连续曲线与出现缺口后的点集, 用多组分辨率复核.\n4.10|4.6.2|访问概率|把相平面划为同面积小格, 统计长期落点并归一化, 丢弃初始过渡段后比较不同采样长度.\n5.1|5.1|旋转坐标|正交变换 R 下, 新坐标与动量均乘 R. 核对 PᵀdQ=pᵀdq.\n5.2|5.2|变换的复合|两个辛矩阵相乘后按从内到外的顺序检验 MᵀJM=J, 再检查各自的逆.\n5.3|5.2.1|拉格朗日描述的限制|正则变换可交换位置与动量, 这类变换通常无法由单纯的位形点变换给出.\n5.4|5.2.1|极坐标动量|将 pₓdx+pᵧdy 按 dr 与 dθ 收集, 得径向动量和角动量. r=0 处需另选坐标.\n5.5|5.2.1|冲量与漂移|把标准映射拆成两个三角雅可比矩阵, 各自对角元均为一, 在二维即保辛.\n5.6|5.2.2|辛矩阵的逆|由 MᵀJM=J 推出 M⁻¹=−JMᵀJ. 将等式代回原式检查.\n5.7|5.2.2|隐式正则条件|先选取独立的新旧混合变量, 对两条关系作全微分, 比较 dQ∧dP 与 dq∧dp 的系数和定义域.\n5.8|5.2.4|基本括号|展开辛条件的四个矩阵块, 依次对应两组同类括号为零与交叉括号为单位矩阵.\n5.9|5.3|局部保辛与整圈积分|取半径 √(2(J+a)) 的作用角变换. 在定义域内保辛, 但绕原点一圈的积分比 2πJ 多 2πa. 检查曲线能否在同一坐标域内缩成一点.\n5.10|5.4|齐次拉格朗日量|将 t 也参数化为 t(τ), 用 t′L(t,q,q′/t′) 作为新 L. 同时缩放两种速度验证一次齐次性.\n5.11|5.4|参数化后的方程|对 t′ 求偏导得到 −H. 比较时间坐标的欧拉方程与能量变化规律.\n5.12|5.4|时空坐标|将时间和空间一起变换, 动量视为协向量. 先核对 p dx−E dt 的系数.\n5.13|5.4|扩展正则条件|把 −E 当作时间的共轭动量, 对所有坐标一起使用辛形式, 保留时间偏导项.\n5.14|5.6.4|旋转系的附加项|对生成函数显含时间的部分求导. 按共转坐标的约定, 新哈密顿量中出现 −ΩLz.\n5.15|5.6.4|质心与相对运动|逐个引入粒子相对前一组质心的位置, 动能分成总质心项及各约化质量项.\n5.16|5.6.4|处理轨道奇点|先定位势能和动量的发散阶数, 再考察坐标变换与重参数化能否同时消掉奇点.\n5.17|5.6.5|由微分反求生成函数|根据方便的自变量选生成函数类型, 积分一个偏导关系, 用另一个关系补上任意函数.\n5.18|5.6.5|线性正则映射|先检查行列式, 再根据可逆的矩阵块选一组独立变量. 二次型生成函数足够描述线性映射.\n5.19|5.6.5|积分关系|比较新旧正则一形式之差, 若为单值函数的全微分, 对任意闭合环路积分均为零.\n5.20|5.6.5|映射的生成函数|使用 F₂=qP+P²/2+K cos q, 则 p=P−K sin q, Q=q+P, 正好给出踢动后漂移.\n5.21|5.6.5|检查独立变量|写清楚等式在哪个子流形成立, 再判断哪些微分可独立变化. 沿一条解轨迹成立不足以逐项比较系数.\n5.22|5.7|含时流的条件|对初始时刻与终止时刻分别求导. 两个端点的贡献符号相反, 不可只保留终点.\n5.23|5.7|外力振子|把解分成齐次解和一个特解. 两条解之差服从齐次方程, 所以线性部分的辛性不变.\n5.24|5.8|第一类主函数|把 p=∂qF₁、P=−∂QF₁ 代回 K=H+∂tF₁, 再将 K 取零.\n5.25|5.8.1|摆的作用积分|分开处理振荡与旋转分支. 对两个转向点间的正动量积分再乘二, 得闭合振荡的作用积分.\n5.26|5.8.1|振子特征函数|令 x=A sin φ, 在正动量支对 mω√(A²−x²) 积分. 得 mω[x√(A²−x²)+A² arcsin(x/A)]/2. 另一支注意符号.\n5.27|5.8.4|恒定加速度|先用两个端点解出初速度, 对经典路径积分. 检查末端导数是否等于实际末动量.\n5.28|5.10|级数核对|对解析表达式连续求导并在展开点取值, 除以阶乘后与二项式系数比较.\n5.29|5.10|反复作用的导数|从 F 开始计算一次、两次与三次泊松括号, 先找周期性再求和.\n5.30|5.10|两种总导数|沿解将 q̇ 与 ṗ 换成哈密顿方程, 得 DtF=∂tF+{F,H}, 再做勒让德变换核对.\n5.31|5.11|李导数的交换子|把两次李导数分别展开, 用雅可比恒等式化为单一括号. 交换括号次序会改变符号.\n5.32|5.11|指数的乘积|展开两个指数到二阶, 与和的指数逐项比较. 首个差项来自交换子的一半.\n6.1|6.2|截断与辛残差|计算截断变换的雅可比, 再看 MᵀJM−J 的首个非零幂次. 数值上用 ε 减半比较缩放.\n6.2|6.4.1|岛宽与势垒|在稳定点的角度上取分界能量, 令动能等于势能差. 单位曲率模型半宽为 2√ε.\n6.3|6.4.1|核对生成元|分别保留零阶和一阶项, 展开泊松括号并检查所选生成元消去的是哪一个非共振谐波.\n6.4|6.5|倒立稳定区域|扫描振幅与频率, 用相同的小偏角起步. 同时检查是否保持在顶部附近及减小步长后的差异.\n6.5|6.5|自旋锁定|在不同偏心率下比较同步和 3:2 附近的截面. 分别测量共振区宽度和中心距离.\n7.1|7|复合函数的链式法则|先直接展开 H=x⁴y⁹, 再核对 DF(G)·DG. 两个分量应为 4x³y⁹ 与 9x⁴y⁸.\n7.2|7|函数参数的形状|把同一函数改写为双参数和单元组参数两种形式. 比较偏导组成的协向量, 同时核对嵌套层次.","guide":"0 前言与致谢|double|从两条几乎重合的轨迹开始. 已知方程, 能预测多远?|改变初角, 比较两个只相差 0.001 弧度的双摆. 先对照末端, 再追踪两根杆. 有限时间内的分离不等于对混沌的严格证明.\n1 拉格朗日力学|action|给定起点和终点, 自然选择哪条路径?|把路径当作函数, 再给每个函数一个数值, 就能用普通求导研究运动. 本章从固定端点变分出发, 最后回到双摆.\n1.1 作用量平稳原理|action|改变整条路, 保持两端不动.|把扰动振幅从负调到正. 抛物线底部一阶变化为零. 这里的自由粒子恰好给出极小值, 一般系统只要求驻值.\n1.2 位形空间|config|两根刚杆需要几个自由参数?|每根杆只需一个角度. 左图的铰链对应右图环面上的一个点. 任一角增加一整圈, 位形不变.\n1.3 广义坐标|polar|同一个速度, 为什么会有两组分量?|在同一条轨道上分解速度. 观察径向和横向箭头. 角速度的量纲与线速度不同, 需要乘半径.\n1.4 计算作用量|quadrature|把路径切成小段, 逐段累加动能.|对弯曲路径分别计算折线作用量和连续积分. 将段数翻倍, 留意误差怎样缩小.\n1.5 欧拉-拉格朗日方程|residual|怎样从整条路径定位到某一刻的不平衡?|给试探轨迹指定振动频率. 调到固有频率后, 方程残差在所有时刻同时消失.\n1.5.1 拉格朗日方程的推导|variation|分部积分把导数从变分函数移到了动量上.|固定端点使边界项为零. 移动扰动的中心, 观察一阶变化如何取样局部残差.\n1.5.2 计算拉格朗日方程|residual|把候选解代入方程, 哪些参数使它成立?|保持试探频率不变, 改变弹簧常量. 检查恢复力是否恰好提供这条曲线需要的加速度.\n1.6 如何寻找拉格朗日量|pend|一个角度如何同时决定动能和势能?|观察摆球通过最低点和转向点时能量的交换. 取最低点为势能零点, L 为动能减势能.\n1.6.1 坐标变换|polar|更换坐标时, 速度必须一起变换.|沿偏心轨道移动. 径向速度在远近拱点消失, 横向速度仍不为零. 坐标变换的雅可比作用在速度上.\n1.6.2 带有刚性约束的系统|double|两根刚杆如何传递运动?|第二个质点的速度包含第一个质点的速度. 动能的交叉项使两个角度耦合, 即使没有弹簧.\n1.6.3 作为坐标变换的约束|helix|三维轨道也可以只有一个自由度.|沿螺旋线的高度由转角决定. 增大螺距, 比较相同角速度下的路程.\n1.6.4 拉格朗日量不是唯一的|gauge|给 L 加上全导数, 运动会改变吗?|取 F=λq²/2. 加入 dF/dt 会让共轭动量倾斜, 同一时刻的位置仍吻合. 固定端点时作用量只多常数.\n1.7 动力学状态的演化|integrator|同一初态, 换一个积分器会怎样?|显式欧拉法在谐振子上逐步增能. 比较辛欧拉的有界振荡和精确圆轨道, 缩小步长再试.\n1.8 守恒量|kepler|轨道上的速度一直变, 什么保持不变?|把行星移向近日点. 速度增大, 但单位质量角动量和比能不变. 扇面用等时间间隔取样.\n1.8.1 守恒动量|central|角度从拉格朗日量中消失意味着什么?|在中心势中固定角动量. 半径变小时, 角速度按半径平方的倒数变大. 离心项阻止非零角动量的轨迹抵达原点.\n1.8.2 能量守恒|pend|为什么最低点速度最大?|从静止附近开始, 比较动能和势能. 两者此消彼长, 总和应保持不变. 再给它足以越过顶点的初速.\n1.8.3 三维中心力|orbit3|为什么三维运动停留在一张平面上?|改变轨道倾角并旋转视角. 力矩为零, 角动量方向固定, 所有位置矢量都与它垂直.\n1.8.4 诺特定理|kepler|旋转整条轨道会改变运动规律吗?|转动近心点方向. 同一时刻的位置改变了, 能量和角动量没有改变. 连续旋转对称性给出守恒角动量.\n1.9 路径函数的抽象|jet|给一条路径, 怎样一次读出位置、速度和加速度?|在余弦曲线上移动时间标记. 速度是切线斜率, 加速度是曲率信息的一部分. 这组局部数据让作用量可逐点计算.\n1.10 约束运动|roll|无滑动把转角和路程联系起来.|沿固定斜面滚动时, 轮缘走过的弧长等于质心沿斜面走过的距离. 在平面上任意转向时情形不同.\n1.10.1 坐标约束|pend|约束力能弯折轨迹, 却不做功.|摆球速度始终沿圆的切线, 杆的作用力沿半径. 两者点积为零. 比较不同摆长的周期.\n1.10.2 导数约束|roll|速度条件何时能积回位置条件?|固定半径后对速度关系积分, 比较路程与转角乘半径. 积分常数由初态确定.\n1.10.3 非完整系统|wheel|沿两条路线回到原点, 朝向也一样吗?|球在水平面沿正方形各边无滑滚动. 改变边长, 四次有限转动的乘积一般不是恒等, 即使质心闭合.\n1.11 总结|action|用同一条路径串起变分与微分方程.|直线的加速度为零, 同时使自由粒子作用量驻定. 试着只改变飞行时长, 再核对驻值位置.\n1.12 项目|double|双摆能在多长时间内保持同步?|先用小角度出发, 再增加初始势能. 对比两条轨迹, 注意每条轨迹的能量守恒与两条轨迹的分离可以同时成立.\n2 刚体|rigid|一本旋转的书, 为什么会翻面?|选中间主轴并加入微小扰动, 拖动视角观察自由翻转. 三根体轴随物体运动, 空间角动量保持不动.\n2.1 转动动能|inertia|离轴更远的质量, 为什么贡献更大?|相同角速度下, 线速度随半径增加. 半径加倍, 该质点的转动动能增加到四倍.\n2.2 转动运动学|axes|先转再倾斜, 与先倾斜再转相同吗?|比较实线与虚线标记. 两个绕不同轴的有限转动通常不能交换次序. 令一个角为零作检验.\n2.3 转动惯量|inertia|把转轴平移, 质量分布会怎样变化?|保持两质点间距, 将转轴移离质心. 增量仅取决于总质量与平移距离的平方.\n2.4 惯性张量|tensor|为什么角动量和角速度不总平行?|沿非主轴转动, 比较 Iω 与 ω 的夹角. 惯性张量是一个线性映射, 不能总用一个数代替.\n2.5 主惯性矩|tensor|寻找使两个箭头平行的方向.|沿惯性椭圆的主轴选择角速度. 特征向量方向不变, 伸缩量就是相应主惯性矩.\n2.6 角速度向量的表示|axes|空间坐标与体坐标描述同一次旋转.|盯住刚体上的一个角点. 在体轴系它静止, 在空间坐标系它沿曲线运动. 拖动只是改变观察方向.\n2.7 欧拉角|euler|什么时候丢失一个独立的角度?|把章动角调到零. 两个绕 z 的旋转合并, 单凭姿态无法分辨进动与自转各自的角度.\n2.8 矢量角动量|rigid|体轴系里变化的量, 在空间中可能恒定.|切换主轴. 右图追踪体坐标下的角动量分量, 左图金色向量是同一矢量在空间中的表示.\n2.9 自由刚体的运动|rigid|不给力矩也能出现翻转.|把初始角速度从最小惯量轴切换到中间轴, 保持扰动相同. 观察姿态和体轴角动量曲线.\n2.9.1 计算自由刚体的运动|rigid|姿态如何从瞬时角速度累积出来?|欧拉方程更新体角速度, 单位四元数更新方向. 逐步播放, 检查转动动能和角动量模长.\n2.9.2 自由刚体运动的定性特征|polhode|两个守恒量把运动限制在哪条线上?|在体角动量球面上追踪运动. 它还要满足固定动能的椭球约束. 中间主轴附近存在分界轨迹.\n2.10 轴对称陀螺|top|为什么自转越快, 慢进动越慢?|用快速自转近似, 固定倾角. 比较不同轴向角动量. 这里展示稳定进动分支, 忽略章动.\n2.11 自旋-轨道耦合|spin|长轴为何倾向指向中心天体?|引力梯度力矩对偏转角是周期的. 从同步转速附近开始, 看长轴在径向方向的两侧来回摆动.\n2.11.1 势能的推导|spin|改变三轴不对称度, 回复力矩会改变多少?|把不对称度降到零, 引力梯度力矩消失. 再增加它, 比较锁定区间内的摆动频率.\n2.11.2 月球和土卫七的自转|spin|相同模型为什么能给出截然不同的姿态?|对比近圆与偏心轨道. 近心点力矩脉冲增强. 这里用无量纲平面模型说明机制, 不拟合真实星历.\n2.12 欧拉方程|polhode|角速度沿各主轴的变化如何相互耦合?|观察角动量在体坐标下移动. 当两个横向分量都为零, 绕单一主轴的转动可一直持续.\n2.13 非奇异广义坐标|quaternion|在欧拉角奇点附近, 怎样连续描述朝向?|用单位四元数转一整圈. 姿态回到原位时, 四元数变了符号. 再转一圈才回到同一表示.\n2.14 总结|rigid|把几何、惯量与守恒量放在一起.|同时观察空间向量、体轴分量和能量. 试着仅凭右侧轨迹判断初态最靠近哪根轴.\n2.15 项目|spin|从自转和公转的比值辨认共振.|改动初始自转率与轨道偏心率. 观察长轴每次经过近心点的朝向, 对比同步与非同步运动.\n3 哈密顿力学|phase|把运动压缩成相平面上的一条线.|一个点同时给出位置与动量. 相轨迹不能在同一时刻同一完整状态处分叉. 转向点的动量为零.\n3.1 哈密顿方程|phase|已知一张能量地形图, 如何沿等高线走?|在自治系统中, 哈密顿向量场把能量梯度旋转直角. 调节质量, 比较相椭圆的纵横比.\n3.1.1 勒让德变换|legendre|一条切线怎样把速度换成动量?|让直线斜率等于给定动量. 它与凸函数相切时, pv−L 达到最大. 读出切点的速度.\n3.1.2 哈密顿作用量原理|action|固定位置端点时动量为何可以自由变化?|沿每条试探路径取 p=mv. 这时 pᵀv−H 化为原拉格朗日量. 比较不同路径的积分值.\n3.1.3 接线图|flow|从坐标与动量更新到下一状态.|观察漂移和冲量两段. 动量改变位置, 位置决定回复力. 交换两段次序, 单步结果有何差别?\n3.2 泊松括号|bracket|知道哈密顿量, 怎样求一个量沿轨道的变化率?|选择 q、p 或 qp 作观测量. 读出相点处的导数并检查它在波峰处是否为零.\n3.3 单自由度|pend|何时往复振荡, 何时持续转动?|设初角为零. 逐渐提高初速度直到能量接近势垒. 经过最高点的时间会显著延长.\n3.4 相空间约化|central|固定角动量, 能否只研究一个半径?|把二维轨道压缩到径向势阱. 有效势与总能量的交点给出近心和远心距离.\n3.4.1 拉格朗日约化|central|消掉循环坐标后, 为什么要减去动量乘速度?|固定角动量作部分勒让德变换. 注意有效离心势是正的, 直接代回原 L 会得到错误的符号.\n3.5 相空间演化|cloud|追踪一团初态, 不只盯住一个粒子.|每个小点按同一套非线性方程演化. 不同振幅具有不同周期, 点团被拉长、折叠.\n3.5.1 相空间描述不是唯一的|gauge|同一运动能画出不同形状的相图吗?|改变动量的定义, 图形随剪切而倾斜. 观察位置投影和围成的面积是否保持不变.\n3.6 截面|strobe|怎样把连续运动拍成一张清晰的照片?|只在外力相位相同时记录摆的位置和速度. 改变驱动幅度, 看散点是闭曲线还是铺满一个区域.\n3.6.1 周期驱动系统的庞加莱截面|strobe|为什么按驱动周期采样?|把驱动幅度设为零作为对照. 增大驱动后, 每个点代表经过一个完整周期的状态, 不是在相同的摆角处采样.\n3.6.2 计算频闪截面|strobe|频闪记录应当怎样对齐时钟?|把每个驱动周期等分成若干个积分步. 改变每周期步数, 比较短期落点与长期结构的稳定性.\n3.6.3 自治系统的庞加莱截面|henon|没有外部时钟时怎样取截面?|固定能量, 只保留沿正向穿过 x=0 的时刻, 记录 y 与其共轭动量. 线性插值给出过零位置.\n3.6.4 非轴对称陀螺|polhode|截面如何区分绕不同轴的运动?|先研究无重力的可积特例. 观察角动量轨迹和赤道的交点. 带重力的截面还需要加入外力矩.\n3.7 指数发散|diverge|相距十亿分之一的两条轨迹, 会分开多快?|纵轴采用对数刻度. 早期的近似直线段提示指数增长, 距离达到相空间尺度后增长饱和.\n3.8 刘维尔定理|cloud|细长而扭曲的点团还能保面积吗?|观察局部网格的剪切. 漂移和冲量各自的雅可比行列式为一, 两者的复合也保面积.\n3.9 标准映射|map|只有两行迭代, 怎样生成复杂的岛链?|先设 K=0, 再缓慢增加扰动. 每种颜色跟踪一条初始轨道, 横纵坐标都按 2π 取模.\n3.10 总结|map|连续流、截面和离散保面积映射如何相连?|标准映射是周期冲量系统的回归映射. 观察离散点列, 把相邻点的更新拆成一次踢动和一次漂移.\n3.11 项目|strobe|设计一组能分辨周期运动与混沌的对照实验.|固定驱动频率, 只改变振幅. 记录岛链的数量, 再加密每周期的积分步数复查.\n4 相空间结构|map|规则运动和混沌可以同时存在吗?|选定一次扰动强度, 在同一张图上观察不同初态. 有些轨道被不变曲线隔开, 另一些可以跨越宽广区域.\n4.1 混合相空间的出现|map|从水平线到岛链, 结构在哪里破裂?|沿 K 从零增加的方向试验. 比较低阶有理转数附近与远离共振处的变化.\n4.2 不动点的线性稳定性|fixed|一点附近的微小圆环如何变形?|在线性化下, 矩阵的迹决定特征值类型. 调节 K 使迹越过 ±2. 临界点还需研究高阶项.\n4.2.1 微分方程的平衡点|saddle|椭圆型中心和双曲鞍点差在哪里?|改变势能曲率的正负, 从闭合椭圆过渡到双曲线. 沿稳定方向接近平衡点的运动十分特殊.\n4.2.2 映射的不动点|fixed|比较 θ=0 与 θ=π 附近的标准映射.|相同 K 下, 两个不动点的迹相差 2K. 线性像的面积一样, 伸缩方向却不同.\n4.2.3 指数之间的关系|stretch|沿一轴被拉长, 横向会怎样?|把一个小矩形放入双曲流. 两条轴上的指数互为相反数, 有向面积不变.\n4.3 同宿缠结|tangle|为什么两条细线能反复交错?|从同一双曲不动点附近分别沿稳定和不稳定方向出发. 一个反向迭代, 一个正向迭代. 交点提示可能的同宿轨道.\n4.3.1 稳定流形和不稳定流形的计算|tangle|一小段局部特征向量能延伸多远?|逐次增加迭代次数, 检查折返处采样. 大幅拉伸时散点会变稀疏, 不跨越周期边界连线.\n4.4 可积系统|torus|两个周期相遇, 轨迹会回到原点吗?|将频率比设成 3/2, 再切到接近黄金比的值. 对比闭曲线和逐渐覆盖环面的绕线.\n4.5 庞加莱-比尔霍夫定理|islands|一个有理环面破裂后会留下什么?|选定共振阶数, 看周期链上的稳定中心与双曲点. 这里用共振正规形展示局部结构.\n4.5.1 计算庞加莱-比尔霍夫构造|islands|沿角度寻找回复力变号的位置.|统计一个周期内的势阱与峰顶. 它们交替出现. 再改变谐波阶数并重复计数.\n4.6 不变曲线|rotation|怎样判定一条轨道的平均转速?|角度展开后累计转角, 除以圈长和迭代数. 看估计值随样本增加如何变化.\n4.6.1 寻找不变曲线|rotation|用转数定位一条候选曲线.|先从 K=0 开始, 令初动量等于目标转数乘 2π. 增加扰动后修正初值. 匹配有限步转数只是筛选.\n4.6.2 不变曲线的溶解|map|最后的横贯屏障怎样消失?|在 K 接近 1 时逐步微调. 比较横跨整个角度范围的闭曲线和零散岛链. 有限分辨率下的缺口不构成证明.\n5 正则变换|canonical|如何更换相空间坐标而保持力学结构?|拖动缩放参数. 坐标扩大, 动量按倒数缩小. 再加入剪切, 观察单位网格与有向面积.\n5.1 点变换|scale|把长度单位放大两倍, 动量怎么变?|位置的雅可比作用在切向量上, 动量按逆转置变换. 比较红色反例与绿色的正则像.\n5.2 广义正则变换|canonical|允许混合位置和动量, 还有哪些自由度?|一对正则变量满足保面积条件. 在更多自由度中还须检验完整辛形式, 仅行列式等于一不够.\n5.2.1 不含时正则变换|gauge|切换到倾斜的动量坐标, 轨道能否闭合?|保持剪切常数不变. 椭圆倾斜了, 周期仍与原轨道相同. 变换后的哈密顿量要用逆映射代入.\n5.2.2 辛变换|canonical|哪些线性操作能保护辛形式?|把基向量变换后的平行四边形与原方格对照. 在二维, 保持有向面积就是辛条件.\n5.2.3 含时变换|rotating|坐在旋转坐标系中, 行星还在动吗?|将参考系转速调到平均运动角速度. 圆轨道可以静止, 椭圆轨道仍会摆动. 新哈密顿量多一项负角速度乘角动量.\n5.2.4 辛条件|scale|试用一组不满足条件的动量变换.|比较两张网格. 只把坐标放大而保持动量不变, 括号就不再等于一. 补上逆缩放后再检查.\n5.3 正则变换的不变量|loop|沿闭环计算动量对坐标的积分.|把圆环剪切成椭圆. 首尾相接后, 全微分的贡献消失. 观察离散求积的误差.\n5.4 扩展相空间|extended|让时间也成为坐标, 它的动量是什么?|让弹簧刚度随时间变化. 系统能量会随之改变, 时间的共轭动量记录相反的变化. 观察扩展能量.\n5.4.1 庞加莱-嘉当积分不变量|loop|如果闭合曲线位于等时面, 时间项还剩多少?|此处取 dt=0 的切片, 只需比较 p dq 的环量. 一般时空曲线还要加入 −H dt.\n5.5 约化相空间|central|固定一个守恒量能节省多少状态变量?|固定角动量再消去循环角, 用半径和径向动量描述约化系统. 想恢复完整轨迹仍须重建角度.\n5.6 生成函数|generator|如何从同一个标量构造两个坐标关系?|用二类生成函数加入二次项. 一个偏导给旧动量, 另一偏导给新坐标. 追踪格点随生成元强度的改变.\n5.6.1 F₁ 生成正则变换|swap|取 F₁=qQ, 能得到什么变换?|分别对新旧坐标求导, 注意第二个负号. 在相平面中这相当于顺时针四分之一圈.\n5.6.2 生成函数和积分不变量|loop|把生成函数的微分沿闭曲线积分.|沿上下半圈分别观察累积值. 只有回到起点, 单值生成函数带来的端点项才完全抵消.\n5.6.3 生成函数的类别|legendre|为什么需要不同类型的生成函数?|改变自变量要做部分勒让德变换. 以一维凸二次函数为例, 观察斜率与切点如何一一对应.\n5.6.4 点变换|scale|用 F₂=aqP 生成尺度变换.|从同一个 F₂ 算出 Q=aq 和 p=aP. 改动 a 后用格子面积核对这两条关系.\n5.6.5 经典规范变换|gauge|给作用量加边界项为何改动共轭动量?|对 F=λq²/2 求空间偏导. 它恰好给出了动量差. 在 q=0 时, 两条轨道相交.\n5.7 时间演化是正则的|cloud|把初态变到末态也是一次正则变换.|任取一段演化时间, 跟踪一组相邻初态. 注意细长结构中的相点仍由同一个可逆过程生成.\n5.7.1 时间演化的另一种观点|flow|先踢后漂移, 每一步都可逆吗?|将两步剪切组合, 与精确旋转作比较. 近似解有误差并不妨碍它在辛结构上的精确性.\n5.7.2 时间演化的另一种观点|phase|让跟随时间的坐标系把运动抵消.|在归一化相平面上, 把谐振子的运动看作旋转群. 相反时长的流能将终点送回初态.\n5.8 哈密顿-雅可比方程|hj|能选一套让运动变得平凡的坐标吗?|把振子的能量换成作用量. 在新坐标里作用量不动, 角变量匀速增长. 与原坐标的往复运动同步观察.\n5.8.1 谐振子|hj|相椭圆围成的面积为什么与能量成正比?|保持频率, 调大作用量. 半轴按平方根增长, 一周围成的面积是作用量的 2π 倍.\n5.8.2 开普勒问题|kepler|轨道上的哪个角度均匀增加?|比较按相同时间间隔标记的扇形. 真近点角不匀速, 平近点角匀速. 这里通过迭代求偏近点角.\n5.8.3 F₂ 和拉格朗日量|free|沿真实路径, 混合生成函数怎样累积?|自由粒子的 F₂=qP−P²t/(2m). 沿匀速轨迹代入 q(t), 检查其时间导数与 L 相同.\n5.8.4 作用量生成时间演化|free|端点作用量的斜率给出哪个动量?|固定飞行时间, 改变末端位置. 末端导数给出末动量, 初端导数带一个负号.\n5.9 李变换|stretch|先选生成元, 再沿它的流移动.|取生成元 qp, 一个坐标指数放大, 另一个指数压缩. 比较零参数与非零参数时的区域.\n5.10 李级数|lie|连续施加泊松括号能预测未来吗?|将谐振子的李级数截断, 和精确解比较. 固定展开阶数时增大时间, 查看误差先在哪里出现.\n5.11 指数恒等式|split|两种演化的先后次序能随意交换吗?|比较先漂移、先踢与对称分裂. 对称构造能消去一部分低阶误差. 逐步缩小时间步长.\n5.12 总结|canonical|把变换、生成函数与时间演化联系起来.|将同一网格依次缩放、剪切. 检查每一步的有向面积. 再回到时间演化, 识别其中的两种剪切.\n6 正则微扰理论|resonance|小扰动在什么条件下会造成大变化?|选定驱动频率, 改变扰动幅度. 观察共振岛的宽度及分界线. 局部近似只适用于共振附近.\n6.1 李级数微扰理论|lie|近恒等变换如何按阶改善近似?|把演化时间视作小参数. 对比零阶到高阶的残差, 体会有限阶截断留下的高阶项.\n6.2 摆作为微扰转子|rotor|匀速转子加上周期势后, 速度怎样起伏?|比较数值轨迹、匀速转动与一阶近似. 初始动量过小时分母变小, 转子近似失效.\n6.2.1 高阶|rotor|提高初始转速为何能改善近似?|比较相同时间内的一阶动量预测与数值结果. 固定初始动量, 将势强度减半, 检查短时间余项.\n6.2.2 消除长期项|secular|极小的频率误差, 为什么会越积越大?|用一个可精确求解的变频振子比较直接展开与频率修正. 后者把长期增长的项吸收进相位.\n6.3 多自由度|beats|两个相近频率叠加会产生什么慢变量?|调小频率差, 逐渐拉长拍周期. 快振荡叠加出慢包络, 小分母出现在频率差接近零处.\n6.3.1 驱动摆作为微扰转子|drive|当转速接近外力频率, 相对角还会绕行吗?|在随外力旋转的坐标中观察单一行波共振. 调整初始转速, 从相位滑移过渡到相位锁定.\n6.4 非线性共振|resonance|如何从分界线读出共振宽度?|改变扰动强度, 比较岛的最大纵向跨度. 强度增大四倍, 半宽仅增大两倍.\n6.4.1 摆的近似|resonance|为什么共振中心附近经常出现摆的方程?|把无扰哈密顿量在共振动量处展开到二阶, 保留一个慢谐波. 稳定点两侧出现往复摆动.\n6.4.2 解读哈密顿量|islands|给定主导谐波, 怎样预判有几个岛?|把余弦项的角频数逐阶增加. 在一圈内数出稳定中心, 再与谐波阶数对照.\n6.4.3 共振重叠判据|overlap|什么时候两个共振区开始接触?|比较两岛半宽之和与中心间距. 重叠是大尺度混沌的经验指标, 单靠这张图不能证明全局混沌.\n6.4.4 高阶微扰理论中的共振|higher|二阶小量引出的岛, 宽度如何缩放?|比较强度 ε 与 ε² 的两组共振区. 后者的半宽正比于 ε, 在很小的扰动下更难分辨.\n6.4.5 倒置垂直平衡的稳定性|kapitza|快速振动的支座能让倒立摆稳定吗?|用高频平均势判断顶部曲率, 再对照原始快速方程的数值轨迹. 临界附近有有限频率误差.\n6.5 项目|kapitza|建立一张倒立摆稳定性试验表.|固定支座频率, 扫描振幅. 比较顶部附近小扰动的运动和平均势预言. 增大初角后再次核对.\n7 附录 · 记号|jet|D、复合与局部元组怎样一起工作?|把坐标函数及其连续导数排成一列. 先在某一时刻读数, 再看程序如何将函数提升到局部状态.\n8 附录 · Scheme|compose|两个函数相乘, 与把它们复合有什么不同?|把内函数选作正弦, 外函数选作幂函数. 逐点比较 f(g(x)) 与 f(x)g(x). 对照 Clojure 的 comp.\n9 译者笔记与公式|phase|先选一个符号, 再回到它描述的运动.|以谐振子为例, 把能量、正则动量与轨迹联系起来. 可在目录搜索中文术语、公式或原书中的函数名.\nS1 限制性三体问题|three|两颗主星之间, 试验粒子有哪些可达区域?|在圆型限制性三体问题的共转系中观察零速度线. 调高雅可比常数, 通道会收窄. 点不能进入阴影禁区.\nS2 自旋与轨道共振|spin|为什么一圈公转未必对应一圈自转?|对比 1:1 和 3:2 的初始速率比. 跟踪连续近心点附近的方向, 用长轴的半圈对称性理解周期.\nS3 四元数运动方程|quaternion|怎样把角速度变成连续的姿态变化?|在单位四元数球面上沿一个大圆前进. 比较旋转轴与角度, 确认两个相反的单位四元数对应同一姿态.\nS4 Hénon-Heiles 截面|henon|一个简单的三次势能怎样产生不规则轨迹?|在逃逸能量 1/6 以下提高能量, 只在 x 正向过零时取样. 对比同一能量面上的多组初始条件.\nS5 相空间结构回顾|tangle|不动点的局部稳定性与全局缠结怎样关联?|先看特征方向, 再增大迭代次数. 两条流形的全局折返远比局部线性近似复杂.\nS6 不变曲线研究|rotation|怎样检验转数估计的可信度?|给相邻初值设置同样的 K, 比较短期和长期平均转数. 一条轨道的转数无法保证附近有完整不变曲线.\nS7 正则变换回顾|scale|保持行列式与保持辛结构有什么区别?|从二维缩放反例开始. 若有两对变量, 把第一对同时放大而第二对同时缩小, 总体积可不变, 各对的辛面积却改变.\nS8 正则变换研究|generator|试设计一个可逆剪切, 再用反向剪切复原.|写下生成函数, 对两组自变量求偏导. 改变剪切的符号后再复合, 检查回到原点阵.\nS9 正则演化研究|split|不同分裂法能否同时保面积与保能量?|扫描步长, 记录整周期后的相位差和能量变化. 保辛并不保证每步都精确守恒原来的哈密顿量.\nS10 微扰理论回顾|overlap|从单一共振到共振重叠, 哪一步需要谨慎?|比较分离、相切和重叠三个区间. 正规形的分界线用于估量宽度, 实际系统还会出现更细的结构.","models":"double 双摆与敏感性|L = T − V,  Δθ₀ = 0.001|上杆初角 -3 3 .01 2.18|下杆初角 -3 3 .01 1.82|0.35 .2\naction 作用量与驻值|S(a) = (1 + π²a²/2) / (2T)|扰动 a -1 1 .01 .44|时长 T .5 3 .05 1|0 1\nconfig 双摆的位形环面|Q = S¹ × S¹|第一角速度 -2 2 .1 1|第二角速度 -3 3 .1 1.6|1 2\npolar 极坐标速度分解|v = ṙ eᵣ + rφ̇ eφ|偏心率 e 0 .84 .01 .65|近心点方向 -3.14 3.14 .01 .35|0 0\nquadrature 分段作用量|Sₙ = Σ (Δq)² / (2Δt)|扰动 a -1 1 .01 .68|段数 n 2 50 1 5|.68 30\nresidual 运动方程残差|R = q̈ + kq = (k − ω²) cos ωt|试探频率 ω .3 2 .05 1.4|刚度 k .2 4 .05 1|1 1\nvariation 路径的一阶变分|δS = ∫ q̇ η̇ dt = −∫ q̈ η dt|扰动中心 .1 .9 .01 .32|变化量 ε -.6 .6 .01 .35|.5 0\npend 非线性单摆|θ̈ = −(g/ℓ) sin θ|初角 θ₀ -3.14 3.14 .01 1.95|初角速率 -8 8 .02 1.2|0 6.5|摆长 ℓ .4 2 .05 1\nhelix 螺旋约束|ṡ² = (R² + b²) θ̇²|半径 R .35 1.5 .05 1|升高率 b .02 .32 .01 .14|.6 .24\ngauge 规范剪切|P = p + λq,  Q = q|剪切 λ -2 2 .05 .85|振幅 A .2 1.5 .05 1|0 1\nintegrator 积分器的能量漂移|H = (p² + q²) / 2|步长 h .02 .33 .01 .15|初始位置 .25 1.5 .05 1|.04 1\nkepler 开普勒椭圆|E − e sin E = M,  a = μ = 1|偏心率 e 0 .88 .01 .55|近心点方向 -3.14 3.14 .01 .36|0 0\ncentral 径向有效势|Veff = ℓ² / (2r²) − 1/r|角动量 ℓ .52 1.3 .01 .89|偏心率 e .05 .75 .01 .5|1 .14\norbit3 三维轨道与轨道面|h = r × v,  dh/dt = 0|偏心率 e 0 .8 .01 .5|倾角 i 0 3.14 .01 .87|.5 0\njet 路径的局部数据|Γ[q](t) = (t, q(t), Dq(t), …)|角频率 ω .4 2.5 .05 1|振幅 A .2 2 .05 1.2|2 .7\nroll 斜面上的纯滚动|a = g sin φ / (1 + I/mR²)|坡角 φ 5 40 1 20|惯量比 .1 1 .05 .5|15 1\nwheel 无滑滚动的几何相位|Δs = R Δθ,  R = 1|方形边长 .2 6.28 .01 1.57|初始朝向 0 6.28 .01 0|3.14 0\nrigid 自由刚体翻转|I ω̇ = (Iω) × ω|初始主轴 1 3 1 2|横向扰动 0 .4 .005 .055|3 .055\ninertia 平行轴定理|I = Icm + Md²|质点半径 .25 1.5 .05 1|轴偏移 d 0 1 .05 .42|1 0\naxes 转动不可交换|Rz(φ) Rx(θ) ≠ Rx(θ) Rz(φ)|绕 x 角度 0 180 1 75|绕 z 角度 0 180 1 105|0 105\ntensor 惯性椭圆与主方向|L = Iω|角速度方向 0 180 1 40|主惯量比 1 4 .05 2.7|90 2.7\neuler 欧拉角与奇点|R = Rz(φ) Rx(θ) Rz(ψ)|章动角 θ 0 180 1 55|自转倍率 -2 3 .1 1.5|0 -1\npolhode 角动量球上的轨迹|L² = const,  Σ Lᵢ²/Iᵢ = 2T|初始主轴 1 3 1 2|横向扰动 0 .4 .005 .18|1 .05\ntop 快陀螺的进动|Ω ≈ Mgℓ / L₃|轴向动量 3 12 .1 6|倾角 5 80 1 32|11 32\nspin 自旋与公转|θ̈ = −3σ sin(2θ − 2f) / (2r³)|偏心率 e 0 .55 .01 .14|自转速率 .2 2.5 .01 1|.38 1.5|不对称度 σ 0 .45 .01 .12\nquaternion 单位四元数双覆盖|q = (cos(θ/2), n sin(θ/2))|转轴倾角 0 90 1 36|旋转圈数 1 3 1 2|0 1\nphase 谐振子的相流|H = p² / (2m) + kq² / 2|质量 m .2 3 .05 1.8|刚度 k .2 3 .05 1|1 1\nlegendre 由切线到对偶|H(p) = maxᵥ (pv − mv²/2)|动量 p -2 2 .01 .92|质量 m .5 2 .05 1|-1.4 1.2\nflow 漂移与冲量|q ← q + hp,  p ← p − hq|步长 h .05 1.3 .05 .7|初始位置 .25 1.5 .05 1|.2 1\nbracket 泊松括号|Ḟ = {F,H} = Fq Hp − Fp Hq|观测 1q 2p 3qp 1 3 1 3|角频率 ω .5 2 .05 1|1 1\ncloud 相体积的演化|det DΦₜ = 1|初始中心 q .4 2.6 .05 1.85|初始宽度 .15 1 .05 .64|.55 .44\nstrobe 受驱摆的频闪截面|θ̈ = −(1 + A cos Ωt) sin θ|驱动强度 A 0 2.4 .05 1.05|驱动频率 Ω 1.3 3.5 .05 2|0 2|每周期步数 48 128 8 72\nhenon Hénon-Heiles 截面|V = (x² + y²)/2 + x²y − y³/3|能量 E .04 .16 .001 .126|轨迹条数 3 14 1 10|.068 10\ndiverge 邻近轨道的距离|d₀ = 10⁻⁹,  λₙ = ln(dₙ/d₀) / n|扰动 K 0 4 .01 2.6|初始角 θ .05 3 .01 .38|.12 1.5\nmap 标准映射的相图|p′ = p + K sin q,  q′ = q + p′|扰动 K 0 5 .01 1.1|初态条数 10 64 1 38|.28 38\nfixed 不动点与线性化|tr M = 2 + K cos q*,  det M = 1|扰动 K 0 6 .05 1.4|位置 0 或 π 0 1 1 1|1.4 0\nsaddle 平衡点的稳定性|q̈ = −κq|势能曲率 κ -2 2 .05 -1|初始偏移 .02 .4 .01 .16|1 .16\nstretch 正则伸缩|Q = exp(λt)q,  P = exp(−λt)p|伸缩率 λ -1.4 1.4 .05 .75|初始宽度 .3 1.5 .05 1|-.75 1\ntangle 同宿流形|Wu = lim MⁿU,  Ws = lim M⁻ⁿS|扰动 K .6 3 .02 1.68|延拓次数 4 14 1 10|1.05 12\ntorus 环面上的准周期运动|φ = ω₁t,  θ = ω₂t|频率比 .2 3 .001 1.618|绕行圈数 2 60 1 25|1.5 25\nislands 共振岛链|H = p²/2 − ε cos(mq)|阶数 m 1 8 1 4|扰动 ε .05 .75 .01 .32|7 .18\nrotation 展开角与转数|ρₙ = (qₙ − q₀) / (2πn)|扰动 K 0 2 .01 .45|初始动量 0 6.28 .001 3.883|0 3.883\ncanonical 辛网格|Q = aq,  P = p/a + bq|缩放 a .45 2 .05 1.38|剪切 b -1.2 1.2 .05 .55|1 0\nscale 点变换与反例|Q = aq,  P = p/a|缩放 a .45 2 .05 1.6|初始宽度 .35 1.5 .05 1|1 1\nrotating 共转参考系|H′ = H − ΩLz|轨道偏心率 0 .74 .01 .32|参考角速度 -1 2 .05 1|0 1\nloop 闭合曲线的环量|∮ P dQ = ∮ p dq|剪切 λ -1.6 1.6 .05 .85|半径 R .4 1.6 .05 1|0 1\nextended 时间与共轭动量|K = H(q,p,t) + pₜ|刚度调制 0 .65 .01 .35|频率 Ω .4 2.5 .05 1.45|0 1.45\ngenerator 二类生成函数|F₂ = qP + bq²/2,  P = p − bq|强度 b -1.8 1.8 .05 .8|初始宽度 .35 1.5 .05 1|-.8 1\nswap 一类生成函数|F₁ = aqQ,  Q = p/a,  P = −aq|比例 a .5 2 .05 1|初始宽度 .35 1.5 .05 1.4|1.6 .8\nhj 作用角变量|H = ωJ,  φ̇ = ω|作用量 J .2 2 .05 .85|频率 ω .5 2 .05 1.2|1.7 1.2\nfree 端点作用量|S = m(q₁ − q₀)²/(2T)|终点 q₁ -2 2 .02 1.3|时长 T .5 3 .05 1.5|-.8 1.5\nlie 谐振子的李级数|exp(t Lᴴ) q = q cos t + p sin t|截断阶数 1 18 1 6|时间范围 1 8 .1 5|14 5\nsplit 对称分裂法|S₂(h) = K(h/2) D(h) K(h/2)|步长 h .05 1.3 .05 .7|初始位置 .25 1.5 .05 1|.15 1\nresonance 共振的摆近似|H = (p − p*)²/2 − ε cos q|扰动 ε .01 1 .01 .36|中心 p* -1 1 .05 .4|.09 .4\nrotor 高速转子的微扰|p ≈ p₀ + ε (cos p₀t − 1) / p₀|初始动量 .4 5 .05 2.8|势强度 ε 0 1 .01 .45|1 .45\nsecular 长期项与频率修正|ω = √(1 + ε) ≈ 1 + ε/2|扰动 ε .01 .5 .01 .24|时间范围 10 120 1 66|.06 66\nbeats 拍与慢变量|cos at + cos bt = 2 cos((a−b)t/2) cos((a+b)t/2)|频率差 .05 1 .01 .35|基频 .8 3 .05 2|.12 2\ndrive 共振坐标下的驱动转子|ψ = θ − Ωt,  ψ̈ = −ε sin ψ|初始转速 .2 3 .01 1.38|驱动频率 .2 3 .01 1|2.65 1|势强度 ε .05 .6 .01 .22\noverlap 共振重叠|s = (Δp₁ + Δp₂) / d|扰动 ε .01 .5 .01 .18|中心间距 d .6 3 .02 1.48|.05 2\nhigher 高阶共振宽度|Δp₁ = 2√ε,  Δp₂ = 2ε|扰动 ε .01 .6 .01 .24|中心间距 d .6 3 .02 1.8|.08 1.8\nkapitza 快速驱动的倒立摆|Vavg = −cos θ + (AΩ)² sin² θ / 4|支座振幅 A 0 .25 .005 .145|驱动频率 Ω 8 28 .5 16|.045 16|初始偏转 .01 .38 .01 .12\ncompose 函数乘法与复合|f(x)=xⁿ,  g(x)=sin(ωx)|幂次 n 1 5 1 3|频率 ω .5 2 .05 1|2 1.6\nthree 雅可比常数与禁区|C = x² + y² + 2(1−μ)/r₁ + 2μ/r₂ − v²|质量比 μ .01 .5 .01 .18|常数 C 2.8 4.25 .01 3.55|.18 3.1"}</script>
+<script>// Pure numerical kernels. Angles are radians. Time and mass are normalized unless marked.
+const M=Math, {sin,cos,atan2,hypot,sqrt,exp,abs,min,max,floor,PI,log,pow}=M, TAU=2*PI, G=9.8;
+const range=(n,f)=>Array.from({length:n},(_,i)=>f(i)), series=(n,f)=>range(n+1,i=>f(i/n,i));
+const sq=x=>x*x, clamp=(x,l,h)=>max(l,min(x,h)), wrap=x=>x-TAU*floor((x+PI)/TAU);
+const plus=(s,h,k)=>s.map((x,i)=>x+h*k[i]);
+function rk(s,t,h,f){
+  const a=f(s,t),b=f(plus(s,h/2,a),t+h/2),c=f(plus(s,h/2,b),t+h/2),d=f(plus(s,h,c),t+h);
+  return s.map((x,i)=>x+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);
+}
+function trajectory(initial,f,T,n=900,sub=3,report=s=>s){
+  let s=initial,dt=T/n/sub;
+  return series(n,(r,i)=>{
+    if(i)for(let j=0;j<sub;j++)s=rk(s,((i-1)*sub+j)*dt,dt,f);
+    return report(s,T*r);
+  });
+}
+function doubleRate([a,b,u,v]){
+  let s=sin(a-b),c=cos(a-b),A=-2*G*sin(a)-s*v*v,B=-G*sin(b)+s*u*u;
+  return [u,v,(A-c*B)/(2-c*c),(2*B-c*A)/(2-c*c)];
+}
+function doubleEnergy([a,b,u,v]){return u*u+.5*v*v+u*v*cos(a-b)+G*(3-2*cos(a)-cos(b))}
+function kepler(M0,e,alpha=0){
+  let E=M0;
+  for(let i=0;i<9;i++)E-=(E-e*sin(E)-M0)/(1-e*cos(E));
+  const x=cos(E)-e,k=sqrt(1-e*e),y=k*sin(E),r=1-e*cos(E),vx=-sin(E)/r,vy=k*cos(E)/r;
+  return [x*cos(alpha)-y*sin(alpha),x*sin(alpha)+y*cos(alpha),r,vx*cos(alpha)-vy*sin(alpha),vx*sin(alpha)+vy*cos(alpha),k];
+}
+function quaternion([w,x,y,z],[i,j,k]){
+  let a=2*(y*k-z*j),b=2*(z*i-x*k),c=2*(x*j-y*i);
+  return [i+w*a+y*c-z*b,j+w*b+z*a-x*c,k+w*c+x*b-y*a];
+}
+function rigidRate([a,b,c,w,x,y,z]){
+  // Principal moments 1, 1.6, 2.2.
+  return [-.6*b*c,1.2*c*a/1.6,-.6*a*b/2.2,-(x*a+y*b+z*c)/2,(w*a+y*c-z*b)/2,(w*b+z*a-x*c)/2,(w*c+x*b-y*a)/2];
+}
+function rigidMotion(axis,delta){
+  let v=[delta,delta*.5,delta*.8];v[axis-1]=3;
+  return trajectory([...v,1,0,0,0],rigidRate,22,1100,4,([x,y,z,...q])=>{
+    let norm=hypot(...q);return [x,1.6*y,2.2*z,...q.map(a=>a/norm),(x*x+1.6*y*y+2.2*z*z)/2]
+  });
+}
+function maps(k,n){
+  const lanes=range(n,i=>{
+    let x=.12+2.83*((i*.61803398875)%1),p=TAU*((i+.5)/n-.5);
+    return range(570,()=>{p=wrap(p+k*sin(x));x=wrap(x+p);return [x,p]})
+  });
+  return lanes;
+}
+function manifolds(k,n){
+  const lambda=1+k/2+sqrt(k+k*k/4);
+  return range(4,i=>{
+    const back=i>=2, sign=i%2?1:-1, slope=1-(back?lambda:1/lambda), pts=[];
+    for(let j=0;j<4000;j++){
+      let x=sign*.032*(j/3999),p=slope*x;
+      for(let step=0;step<=n;step++){
+        if(step>=n-4)pts.push([wrap(x-PI),wrap(p)]);
+        if(back){x-=p;p-=k*sin(x)}else{p+=k*sin(x);x+=p}
+      }
+    }
+    return pts;
+  })
+}
+function strobe(A,omega,n){
+  const h=TAU/omega/n, g=range(n+1,j=>1+A*cos(j*TAU/n));
+  return range(16,k=>{
+    let q=.16+.182*k,p=.03;
+    return range(390,()=>{
+      for(let j=0;j<n;j++){p-=.5*h*g[j]*sin(q);q+=h*p;p-=.5*h*g[j+1]*sin(q)}
+      q=wrap(q);return [q,p]
+    })
+  })
+}
+function henon(E,N){
+  // Velocity Verlet and interpolated positive crossings of x=0.
+  const h=.014;
+  return range(N,k=>{
+    const u=sqrt(2*E)*(-.93+1.86*(k+.28)/N);
+    let x=0,y=0,p=sqrt(2*E-u*u),v=u,pts=[];
+    for(let j=0;j<110000;j++){
+      const old=x,b=y,c=v;
+      p-=.5*h*x*(1+2*y);v-=.5*h*(y+x*x-y*y);
+      x+=h*p;y+=h*v;
+      p-=.5*h*x*(1+2*y);v-=.5*h*(y+x*x-y*y);
+      if(old<0&&x>=0&&p>0){const z=old/(old-x);pts.push([b+z*(y-b),c+z*(v-c)])}
+    }
+    return pts;
+  })
+}
+function iterateMap(key,k,b){
+  let x=key==='rotation'?0:b,y=x+1e-9,p=key==='rotation'?b:.29,v=p;
+  return range(key==='rotation'?820:100,i=>{
+    p+=k*sin(x);v+=k*sin(y);x+=p;y+=v;
+    const d=max(1e-16,hypot(wrap(x-y),wrap(p-v)));
+    return [wrap(x),wrap(p),x/TAU/(i+1),log(d/1e-9)/M.LN10,d]
+  })
+}
+function discrete(h,b,mode){
+  let x=b,p=0,y=b,v=0,z=b,w=0;
+  return range(max(12,M.round(12/h))+1,i=>{
+    if(i){
+      const x0=x;
+      x+=h*p;p-=h*(mode==='integrator'?x0:x);
+      v-=h*y;y+=h*v;
+      w-=.5*h*z;z+=h*w;w-=.5*h*z;
+    }
+    return [x,p,y,v,z,w,b*cos(i*h),-b*sin(i*h)];
+  })
+}
+function extended(a,b){
+  return trajectory([1,0,-.5],([q,p],t)=>[p,-(1+a*sin(b*t))*q,-.5*q*q*a*b*cos(b*t)],14,820,3,([q,p,pt],t)=>[q,p,pt,.5*(p*p+(1+a*sin(b*t))*q*q)])
+}
+function driven(a,b,c){
+  return trajectory([PI+c,0],([q,p],t)=>[p,-(1+a*b*b*cos(b*t))*sin(q)],12,1200,8);
+}
+function pendulum(q,p,length){
+  return trajectory([q,p],([x,v])=>[v,-G/length*sin(x)],12,960,4);
+}
+function spin(e,v,sigma){
+  return trajectory([.22,v],([q,p],t)=>{
+    let [x,y,r]=kepler(t,e);return [p,-1.5*sigma*sin(2*(q-atan2(y,x)))/(r*r*r)]
+  },TAU*6,1500,4);
+}
+function cloud(x0,w){
+  let points=range(17*17,i=>[x0+w*((i%17)/16-.5),w*(floor(i/17)/16-.5)]);
+  const h=.025;
+  return range(401,i=>{
+    if(i)for(let j=0;j<2;j++)for(const s of points){
+      s[1]-=.5*h*sin(s[0]);s[0]+=h*s[1];s[1]-=.5*h*sin(s[0])
+    }
+    return points.map(s=>s.slice())
+  });
+}
+function prepare(k,[a,b,c]){
+  const o={T:12};
+  switch(k){
+    case 'double': o.s=trajectory([a,b,0,0],doubleRate,16,1200,6);o.d=trajectory([a+.001,b,0,0],doubleRate,16,1200,6);o.T=16;break;
+    case 'rigid':case 'polhode':o.s=rigidMotion(a,b);o.T=22;break;
+    case 'pend':o.s=pendulum(a,b,c);break;
+    case 'spin':o.s=spin(a,b,c);o.T=TAU*6;break;
+    case 'strobe':o.lanes=strobe(a,b,c);break;
+    case 'henon':o.lanes=henon(a,b);break;
+    case 'map':o.lanes=maps(a,b);break;
+    case 'tangle':o.lanes=manifolds(a,b);break;
+    case 'cloud':o.s=cloud(a,b);o.T=20;break;
+    case 'rotation':case 'diverge':o.s=iterateMap(k,a,b);break;
+    case 'integrator':case 'flow':case 'split':o.s=discrete(a,b,k);o.T=a*(o.s.length-1);break;
+    case 'extended':o.s=extended(a,b);o.T=14;break;
+    case 'kapitza':o.s=driven(a,b,c);break;
+    case 'rotor':o.s=trajectory([0,a],([q,p])=>[p,-b*sin(q)],12);break;
+    case 'drive':o.s=trajectory([0,a-b],([q,p])=>[p,-c*sin(q)],20);o.T=20;break;
+  }
+  return o
+}
+function taylor(t,n){let y=1,u=1;for(let i=2;i<=n;i+=2){u*=-t*t/(i*(i-1));y+=u}return y}
+function action(a,T){return (1+.5*sq(a*PI))/(2*T)}
+function discreteAction(a,N){
+  let S=0,last=0;
+  for(let i=1;i<=N;i++){let q=i/N+a*sin(PI*i/N); S+=.5*N*sq(q-last); last=q}return S
+}
+function variation(center,eps){
+  const f=x=>x*(1-x)*exp(-34*sq(x-center))*4, q=x=>sin(PI*x), n=240;
+  let first=0,second=0;
+  for(let i=0;i<n;i++){
+    let t=i/n,d=f(t+1/n)-f(t);first+=n*d*(q(t+1/n)-q(t));second+=n*d*d;
+  }
+  return [f,first,eps*first+.5*eps*eps*second]
+}
+function jacobi(x,y,mu){return x*x+y*y+2*(1-mu)/max(.0001,hypot(x+mu,y))+2*mu/max(.0001,hypot(x-1+mu,y))}
+;
+// Screen coordinates 880 × 456. Geometry is sampled in model units before projection.
+const C='#62e3c6',O='#ffb06d',B='#89afff',W='#f1f6f4',D='#93a9be',P='#d39bf9',Y='#f4d775';
+const palette=[C,O,B,P,Y,'#7bdbff','#fa879d'];
+const fmt=v=>typeof v==='string'?v:abs(v)>9999||abs(v)<.0001&&v!==0?v.toExponential(2):(+v.toFixed(4)).toString();
+let ctx,yaw=-.42,pitch=.38,zoom=1;
+function path(points,color=C,width=2,fill=null,dash=[]){
+  if(!points.length)return;
+  ctx.beginPath();let moving=true;
+  for(const p of points){
+    if(!p){moving=true;continue}
+    const [x,y]=p;if(!Number.isFinite(x+y))throw new Error('非有限坐标');
+    if(moving)ctx.moveTo(x,y);else ctx.lineTo(x,y);moving=false
+  }
+  if(fill){ctx.fillStyle=fill;ctx.fill()}
+  if(width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+}
+function dot([x,y],r,c=C,ring=false){
+  ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=c;ctx.fill();
+  if(ring){ctx.strokeStyle=W;ctx.lineWidth=1.5;ctx.stroke()}
+}
+function ball([x,y],r,c=C){
+  dot([x,y],r+8,c+'14');dot([x,y],r+4,c+'24');
+  let g=ctx.createRadialGradient(x-r*.3,y-r*.4,.1,x,y,r);
+  g.addColorStop(0,'#ffffff');g.addColorStop(.38,c);g.addColorStop(1,c+'85');dot([x,y],r,g)
+}
+function label(s,x,y,c=D,size=15,align='left'){
+  ctx.fillStyle=c;ctx.font='500 '+size+'px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';ctx.textAlign=align;ctx.fillText(s,x,y)
+}
+function arrow(p,q,c=C,w=2){
+  path([p,q],c,w);let a=atan2(q[1]-p[1],q[0]-p[0]);
+  path([q,...[-.46,.46].map(t=>[q[0]-10*cos(a+t),q[1]-10*sin(a+t)])],c,0,c)
+}
+function legend(entries){
+  let x=30;
+  for(let [s,c] of entries){dot([x,28],4,c);label(s,x+12,34,c,16);x+=ctx.measureText(s).width+45}
+}
+function xy(box,xl,xh,yl,yh,xname='q',yname='p',axes=true){
+  const [x,y,w,h]=box,F=(u,v)=>[x+w*(u-xl)/(xh-xl),y+h*(yh-v)/(yh-yl)];
+  F.clip=fn=>{ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();fn();ctx.restore()};
+  F.line=(ps,col=C,width=2,dash=[])=>F.clip(()=>path(ps.map(p=>p&&F(...p)),col,width,null,dash));
+  F.graph=(f,col=C,width=2,dash=[])=>F.line(series(320,t=>{let x=xl+t*(xh-xl);return [x,f(x)]}),col,width,dash);
+  F.mark=(u,v,col=C,r=5)=>{if(u>=xl&&u<=xh&&v>=yl&&v<=yh)dot(F(u,v),r,col,true)};
+  if(axes){
+    for(let i=0;i<=6;i++){
+      const u=xl+i*(xh-xl)/6,v=yl+i*(yh-yl)/6;
+      path([F(u,yl),F(u,yh)],'#304253',.8);path([F(xl,v),F(xh,v)],'#304253',.8);
+      if(i%3===0){
+        label(+u.toFixed(2),F(u,0)[0],y+h+22,D,14,'center');
+        label(+v.toFixed(2),x-10,F(0,v)[1]+5,D,14,'right')
+      }
+    }
+    if(yl<=0&&yh>=0)path([F(xl,0),F(xh,0)],'#65788c',1.2);
+    if(xl<=0&&xh>=0)path([F(0,yl),F(0,yh)],'#65788c',1.2);
+    label(xname,x+w+14,y+h+3,W,16);label(yname,x,y-10,W,16)
+  }return F
+}
+const A=[65,77,344,310],R=[494,77,340,310],H=[78,76,748,328],rad=PI/180;
+function rot([x,y,z],a,i=2){
+  return i===0?[x,y*cos(a)-z*sin(a),y*sin(a)+z*cos(a)]:
+    i===1?[x*cos(a)+z*sin(a),y,z*cos(a)-x*sin(a)]:[x*cos(a)-y*sin(a),x*sin(a)+y*cos(a),z]
+}
+function projection(x,y,r){
+  function F(p){let [u,v,w]=rot(rot(p,yaw),pitch,0);return [x+u*r*zoom,y-(w*.82+v*.572)*r*zoom,v*.82-w*.572]}
+  F.wire=(fn,c='#365365',w=1)=>path(series(90,t=>F(fn(t*TAU))),c,w);
+  F.axes=len=>{for(let i=0;i<3;i++){let q=F(range(3,j=>i===j?len:0));arrow(F([0,0,0]),q,'#6989a0',1.3);label('xyz'[i],q[0]+6,q[1],D)}};
+  return F
+}
+function toroid(F,f){
+  const tor=(u,v)=>[(1+.42*cos(v))*cos(u),(1+.42*cos(v))*sin(u),.42*sin(v)];
+  for(let i=0;i<28;i++)F.wire(v=>tor(i*TAU/28,v),'#36586a',1.1);
+  for(let i=0;i<14;i++)F.wire(u=>tor(u,i*TAU/14),'#457383',1);
+  return t=>F(tor(...f(t)));
+}
+function brick(F,turn){
+  let vs=range(8,i=>F(turn([i&1?1:-1,i&2?.62:-.62,i&4?.24:-.24])));
+  const faces=[[0,2,3,1],[4,5,7,6],[0,1,5,4],[2,6,7,3],[1,3,7,5],[0,4,6,2]];
+  faces.map((ids,i)=>({ps:ids.map(j=>vs[j]),i,z:ids.reduce((s,j)=>s+vs[j][2],0)})).sort((a,b)=>a.z-b.z)
+    .forEach(({ps,i})=>path([...ps,ps[0]],'#b4edde',1.2,['#23566b','#238e85','#326680','#2b5875','#bf7849','#b66b48'][i]));
+  for(let i=0;i<3;i++){
+    let p=F(turn(range(3,j=>j===i?1.38:0)));arrow(F([0,0,0]),p,[C,O,B][i],2.2);label('123'[i],p[0]+6,p[1]-3,W,16)
+  }
+  ball(vs[7],5,Y)
+}
+function globe(F){
+  for(let j=0;j<9;j++)F.wire(s=>rot([cos(s),0,sin(s)],PI*j/9));
+  for(let j=-4;j<=4;j++)F.wire(s=>[cos(s)*sqrt(1-j*j/25),sin(s)*sqrt(1-j*j/25),j/5]);
+}
+function plane(k,a,b,c,u,o,i){
+  let t=u*o.T;
+  if(k==='double'||k==='config'||k==='pend'){
+    let double=k==='double',single=k==='pend',L=single?140:78,
+        cur=o.s?o.s[i]:[a*t,b*t],other=double?o.d[i]:null,origin=[221,220];
+    const joints=([q,r])=>{const x=221+L*sin(q),y=220+L*cos(q);return [origin,[x,y],single?[x,y]:[x+L*sin(r),y+L*cos(r)]]};
+    let end=s=>joints(s)[2],trail=src=>src.slice(max(0,i-460),i+1).map(end);
+    legend(single?[['摆球',C],['相轨迹',O],['分界线',D]]:double?[['轨迹 A',C],['轨迹 B  ·  +0.001 rad',O],['末端间距',B]]:[['杆 1',C],['杆 2',O],['位形环面',B]]);
+    path(series(120,r=>[221+L*cos(TAU*r),220+L*sin(TAU*r)]),'#42576b',1,null,[4,6]);
+    path([[221,52],[221,407]],'#3d596e',1,null,[3,6]);
+    if(o.s){path(o.s.map(end),C+'32',1.2);path(trail(o.s),C,2.2)}
+    if(double){path(trail(o.d),O,1.5);path(joints(other),O,2);ball(end(other),8,O)}
+    let ps=joints(cur);path(ps,W,3.2);dot(origin,5,'#162437',true);ball(ps[1],11,C);if(!single)ball(ps[2],13,double?C:O);
+    if(double){
+      let dist=j=>hypot(...end(o.s[j]).map((x,k)=>(x-end(o.d[j])[k])/L));
+      let F=xy(R,0,16,0,4,'t','Δr');
+      F.line(o.s.map((s,j)=>[j/75,dist(j)]),B+'65',1);
+      F.line(o.s.slice(0,i+1).map((s,j)=>[j/75,dist(j)]),B,2);F.mark(t,dist(i),B);
+      return ['末端距离',dist(i),'机械能',doubleEnergy(cur),'能量漂移',doubleEnergy(cur)-doubleEnergy(o.s[0])]
+    }
+    if(single){
+      let [q,v]=cur,m=max(7,2*sqrt(G/c)+.5,...o.s.map(x=>abs(x[1])+.4)),F=xy(R,-PI,PI,-m,m,'θ','ω');
+      for(let d of [-1,1])F.graph(z=>d*2*sqrt(G/c)*cos(z/2),D,1,[5,5]);
+      F.line(o.s.map(([x,y],j)=>j&&abs(wrap(x)-wrap(o.s[j-1][0]))>PI?null:[wrap(x),y]),O);F.mark(wrap(q),v,O);
+      let T=.5*sq(c*v),V=G*c*(1-cos(q));return ['动能',T,'势能',V,'总能量',T+V]
+    }
+    let f=toroid(projection(637,233,135),t=>[a*t,b*t]);path(series(340,r=>f(r*t)),B,2);ball(f(t),8,O);
+    return ['第一角',wrap(a*t),'第二角',wrap(b*t),'自由度',2]
+  }
+  if(['action','quadrature','variation','free'].includes(k)){
+    let T=k==='quadrature'||k==='variation'?1:b,F=xy(A,0,T,k==='free'?-2.2:-1.1,2.2,'t','q');
+    if(k==='variation'){
+      const [f,d,ds]=variation(a,b),g=x=>sin(PI*x)+b*f(x);
+      legend([['原路径',D],['变分后',C],['局部扰动 η',O]]);
+      F.graph(x=>sin(PI*x),D);F.graph(g,C,3);F.mark(u,g(u));let J=xy(R,0,1,-.1,1.1,'t','η');
+      J.graph(f,O);J.mark(u,f(u),O);return ['一阶变分',d,'实际 ΔS',ds,'线性预测',d*b]
+    }
+    let free=k==='free',q=t=>free?a*t/T:t/T+a*sin(PI*t/T),S=x=>free?x*x/(2*T):action(x,T);
+    legend([['参考路径',D],['试探路径',C],['作用量',O]]);
+    for(let j=-3;j<=3;j++)F.graph(t=>free?j*.5*t/T:t/T+.23*j*sin(PI*t/T),'#40556a',1);
+    F.graph(q,C,2.6);F.mark(T*u,q(T*u));
+    if(k==='quadrature'){const ps=series(b,r=>[r,q(r)]);F.line(ps,O,1.5);ps.forEach(p=>F.mark(...p,O,2.8))}
+    let n=free?2:1,J=xy(R,-n,n,0,S(n)*1.1,free?'q₁':'a','S');
+    J.graph(S,O,2.7);J.mark(a,S(a),O,6);
+    if(k==='quadrature'){let z=discreteAction(a,b);J.mark(a,z,C);return ['连续作用量',S(a),'离散作用量',z,'绝对误差',abs(S(a)-z)]}
+    return [free?'末端位置':'扰动振幅',a,'作用量',S(a),free?'末动量':'一阶导数',free?a/T:a*PI*PI/(2*T)]
+  }
+  if(['kepler','polar','rotating','orbit3','central','spin'].includes(k))return orbit(k,a,b,c,u,o,i);
+  return null
+}
+function orbit(k,a,b,c,u,o,i){
+  let central=k==='central',spinny=k==='spin',rotating=k==='rotating',e=central?b:a,t=u*(spinny?o.T:TAU),arg=['kepler','polar'].includes(k)?b:0;
+  let pos=t=>kepler(t,e,arg),[x,y,r,v,w,h]=pos(t);
+  if(k==='orbit3'){
+    let F=projection(454,233,143),f=t=>F(rot([...pos(t).slice(0,2),0],b,0));
+    legend([['轨道平面',C],['角动量',O],['拖动旋转',D]]);F.axes(1.34);
+    for(let j=0;j<12;j++)path([F([0,0,0]),f(j*TAU/12)],'#36596d',1);
+    path(series(200,z=>f(z*TAU)),C,2);arrow(F([0,0,0]),F(rot([0,0,1.25],b,0)),O,3);
+    ball(F([0,0,0]),13,Y);ball(f(t),10,C);return ['距离 r',r,'角动量',h,'倾角',b]
+  }
+  let P0=([x,y])=>[232+126*(x+e*cos(arg)),229-126*(y+e*sin(arg))],Q=P0([0,0]),V=P0([x,y]);
+  legend([[spinny?'长轴朝向':rotating?'惯性系':'轨道',C],[central?'有效势':spinny?'自转速率':rotating?'共转系':k==='polar'?'切向分量':'等时扇面',O]]);
+  path(series(200,r=>P0(pos(r*TAU))),'#598597',1.8);
+  if(!central&&!spinny&&!rotating)for(let j=0;j<12;j++){
+    let pts=series(22,z=>P0(pos((j+z)*TAU/12)));path([Q,...pts,Q],O+'66',.8,j%2?O+'15':O+'2d')
+  }
+  path([Q,V],D,1.4);ball(Q,12,Y);ball(V,8,C);
+  if(spinny){
+    let [q,p]=o.s[i];path([-1,1].map(d=>[V[0]+d*22*cos(q),V[1]-d*22*sin(q)]),C,6);
+    curvePanel(R,o.s,t,o.T,[1],[O],i,'ω');
+    return ['公转角',atan2(y,x),'自转速率',p,'长轴偏角',wrap(2*(q-atan2(y,x)))/2]
+  }
+  if(rotating){
+    let f=s=>rot([...pos(s).slice(0,2),0],-b*s),F=xy(R,-1.95,1.95,-1.95,1.95,'X','Y');
+    F.line(series(280,z=>f(TAU*z)),O,2);F.mark(...f(t).slice(0,2),O);
+    return ['距离 r',r,'共转角',wrap(atan2(y,x)-b*t),'新能量',-.5-b*h]
+  }
+  if(central){
+    let l=sq(a)/(1-b*b),U=s=>.5*sq(a/s)-1/s,X=xy(R,.25*a*a,l*(1+e)*1.2,-.6/sq(a),.35/sq(a),'r','V');
+    X.graph(U,O);X.graph(()=>-.5/l,C);X.mark(l*r,U(l*r),O);
+    return ['距离 r',l*r,'近心距',l*(1-e),'远心距',l*(1+e)]
+  }
+  let vr=(x*v+y*w)/r,vt=h/r,sc=58/max(1,hypot(v,w));
+  let U=[V[0]+sc*vr*x/r,V[1]-sc*vr*y/r],Z=[V[0]+sc*v,V[1]-sc*w];
+  arrow(V,U,B);arrow(U,Z,O);arrow(V,Z,C);
+  let F=xy(R,0,TAU,0,max(2,sqrt((1+e)/(1-e))+.1),'M','r, |v|');
+  F.graph(s=>pos(s)[2],C);F.graph(s=>hypot(...pos(s).slice(3,5)),O);F.mark(t,r);F.mark(t,hypot(v,w),O);
+  return k==='polar'?['径向速度',vr,'横向速度',vt,'速率',hypot(v,w)]:['距离 r',r,'角动量',h,'比能',.5*(v*v+w*w)-1/r]
+}
+function curvePanel(box,ss,t,T,idx,colors,i,tag,mode=''){
+  let lo=Infinity,hi=-Infinity;
+  for(const s of ss)for(const j of idx){lo=min(lo,s[j]);hi=max(hi,s[j])}
+  const discrete=mode==='step',x0=discrete?1:0,x1=discrete?ss.length:T;
+  const mid=mode?(lo+hi)/2:0,dx=max(.012,abs(hi-mid),abs(lo-mid))*1.08;
+  let F=xy(box,x0,x1,mid-dx,mid+dx,discrete?'n':'t',tag);
+  idx.forEach((j,v)=>{
+    F.line(ss.map((p,k)=>[x0+k*(x1-x0)/(ss.length-1),p[j]]),colors[v],1.9);
+    F.mark(discrete?i+1:t,ss[i][j],colors[v],4)
+  });
+  return F
+}
+;
+function space(k,a,b,c,u,o,i){
+  let t=u*o.T;
+  if(k==='rigid'||k==='polhode'){
+    let s=o.s[i],L=hypot(...s.slice(0,3)),q=s.slice(3,7),turn=v=>quaternion(q,v),n=s.slice(0,3).map(x=>x/L),J=turn(n);
+    let F=projection(224,228,108),Q=projection(654,231,147);
+    legend([['体轴 1',C],['体轴 2',O],['体轴 3',B],['空间角动量',Y],['拖动转动视角',D]]);
+    brick(F,turn);arrow(F([0,0,0]),F(J.map(x=>1.55*x)),Y,2.8);
+    globe(Q);let g=v=>Q(v.slice(0,3).map(x=>x/L));path(o.s.map(g),O+'72',1.4);path(o.s.slice(0,i+1).map(g),O,2.6);
+    arrow(Q([0,0,0]),Q(n),C);ball(Q(n),7,O);
+    label('空间中的姿态',224,427,D,16,'center');label('体坐标中的角动量',654,427,D,16,'center');
+    return ['角动量模长',L,'转动动能',s[7],'中间轴分量',s[1]]
+  }
+  if(k==='torus'||k==='helix'){
+    let helix=k==='helix',F=projection(440,236,helix?89:145),T=helix?TAU*2:TAU*b;
+    legend([[helix?'螺旋轨道':'环面绕线',C],['当前位置',O],['拖动转动视角',D]]);
+    let f=helix?x=>F([a*cos(x),a*sin(x),b*(x-T/2)]):toroid(F,x=>[x,a*x]);
+    if(helix){F.axes(1.6);for(let j=-2;j<=2;j++)F.wire(x=>[a*cos(x),a*sin(x),b*j*PI])}
+    let ps=series(helix?300:3000,r=>f(T*r));path(ps,C+'33',1.2);path(ps.slice(0,floor(u*(ps.length-1))+1),C,2);ball(f(u*T),9,O);
+    return helix?['转角',T*u,'路程',T*u*hypot(a,b),'高度',b*T*(u-.5)]:['外圈数',u*b,'内圈数',a*u*b,'距起点',hypot(...f(T*u).map((x,i)=>(x-f(0)[i])/(145*zoom)))]
+  }
+  if(['euler','axes','top','quaternion'].includes(k)){
+    let F=projection(350,233,133),q=u*TAU,ang=a*rad,S=b*rad,turn,info;
+    if(k==='axes'){
+      turn=v=>rot(rot(v,ang*u,0),S*u);
+      let alt=v=>rot(rot(v,S*u),ang*u,0),v=[1,.62,.24],w=turn(v),z=alt(v);
+      legend([['先 x 后 z',C],['先 z 后 x',O]]);brick(F,turn);
+      for(let f of [turn,alt]){let p=F(f(v));path([F([0,0,0]),p],f===turn?C:O,2,null,[6,4]);ball(p,7,f===turn?C:O)}
+      info=['x 转角',u*a,'z 转角',u*b,'端点差',hypot(...w.map((x,i)=>x-z[i]))]
+    }else if(k==='quaternion'){
+      let h=q*b/2,Q=[cos(h),sin(ang)*sin(h),0,cos(ang)*sin(h)];
+      turn=v=>quaternion(Q,v);legend([['姿态',C],['四元数半角',O]]);brick(F,turn);
+      path(series(90,s=>[706+85*cos(s*TAU),228-85*sin(s*TAU)]),'#63889b',1.4);
+      arrow([706,228],[706+85*cos(h),228-85*sin(h)],O,3);
+      info=['转数',u*b,'实部 w',Q[0],'模长',hypot(...Q)]
+    }else{
+      let top=k==='top',phi=top?24*u/a:q,theta=top?S:ang,psi=top?a*24*u:b*q;
+      turn=v=>rot(rot(rot(v,psi),theta,0),phi);
+      legend([['轴线',C],['端点轨迹',O],['拖动转动视角',D]]);
+      F.wire(x=>rot(rot([0,0,1.23],theta,0),x),O);
+      if(top){
+        const H=p=>F(turn(p)),apex=H([0,0,-.95]);
+        for(let j=0;j<28;j++){let r=j*TAU/28,s=(j+1)*TAU/28;
+          let pts=[apex,...[r,s].map(x=>H([.82*cos(x),.82*sin(x),.31]))];
+          path([...pts,apex],C+'61',.6,j%6?'#287b7e':'#d48656')}
+        path([apex,H([0,0,1.23])],C,4);ball(H([0,0,1.23]),6,Y)
+      }else brick(F,turn);
+      info=['进动角',wrap(phi),'章动角',theta,top?'进动速率':'自转角',top?1/a:wrap(psi)]
+    }
+    if(k!=='quaternion')for(let j=0;j<3;j++){label(info[2*j],651,148+80*j,D,16);label(fmt(info[2*j+1]),651,179+80*j,[C,O,B][j],24)}
+    return info
+  }
+  if(k==='roll'||k==='wheel'){
+    const flat=k==='wheel',theta=a*rad;
+    if(flat){
+      const R=2/a,scale=168/(1.42+R),view=projection(434,243,scale);
+      const F=([x,y,z])=>view([x,y,z-R]);
+      let n=min(3,floor(u*4)),r=4*u-n;
+      const corners=[[-1,-1],[1,-1],[1,1],[-1,1],[-1,-1]],q=corners[n].map((x,j)=>x+(corners[n+1][j]-x)*r);
+      const turn=v=>{v=rot(v,b);for(let j=0;j<=n;j++)v=rot(v,(j===0||j===3?1:-1)*a*(j===n?r:1),j%2?0:1);return v};
+      const gr=F([q[0],q[1],0]),p=F([q[0],q[1],R]);
+      legend([['质心闭合路线',C],['球面标记',O],['图中路线按边长缩放',D]]);
+      path(corners.map(v=>F([...v,0])),C,2);path([gr,p],D);dot(gr,4,Y);
+      for(let j=0;j<7;j++)path(series(80,x=>{let v=turn(rot([cos(TAU*x),0,sin(TAU*x)],j*PI/7));return F([q[0]+v[0]*R,q[1]+v[1]*R,R*(1+v[2])])}),'#4c7b92',1);
+      let v=turn([1,0,0]);ball(F([q[0]+v[0]*R,q[1]+v[1]*R,R*(1+v[2])]),7,O);
+      return ['累计路程',4*a*u,'标记 x',v[0],'标记 z',v[2]]
+    }
+    let acc=G*sin(theta)/(1+b),s=5*u*u,h=sqrt(10/acc)*u,rr=41,L=450,start=[180,220-215*sin(theta)],at=d=>[start[0]+d*cos(theta),start[1]+d*sin(theta)],p=at(L*u*u);
+    p[0]+=rr*sin(theta);p[1]-=rr*cos(theta);
+    legend([['斜面上无滑滚动',C],['轮缘标记',O]]);
+    path([at(-40),at(L+90),[at(-40)[0],at(L+90)[1]],at(-40)],D,2,'#284354');
+    dot(p,rr,C+'28',true);dot(p,4,W);let b0=[p[0]+rr*cos(s*90/rr),p[1]+rr*sin(s*90/rr)];path([p,b0],O,3);ball(b0,6,O);
+    return ['加速度',acc,'路程',s,'耗时',h]
+  }
+  if(k==='inertia'||k==='tensor'){
+    let tensor=k==='tensor',r=tensor?1:a,F=xy([230,77,410,330],-2.8,2.8,-2.25,2.25,'x','y');
+    if(tensor){
+      const ang=a*rad,x=cos(ang),y=sin(ang),L=hypot(x,b*y),v=t*TAU/12;
+      legend([['角速度 ω',C],['角动量 Iω',O],['固定动能椭圆',B]]);
+      F.line(series(180,t=>[2*cos(t*TAU),2*sin(t*TAU)/sqrt(b)]),B);F.mark(2*cos(v),2*sin(v)/sqrt(b),B,3);
+      arrow(F(0,0),F(x*1.75,y*1.75),C,3);arrow(F(0,0),F(x*2/L,y*b*2/L),O,3);
+      return ['惯量比',b,'角动量模长',L,'夹角 °',M.acos(clamp((x*x+b*y*y)/L,-1,1))/rad]
+    }
+    legend([['两个单位质量',C],['质心',O],['转轴',W]]);
+    let pts=[-a-b,a-b].map(v=>{F.line(series(121,u=>[v*cos(TAU*u),v*sin(TAU*u)]),'#658494',1.4);return F(v*cos(t),v*sin(t))});
+    path(pts,C,3);pts.forEach(p=>ball(p,11,C));F.mark(-b*cos(t),-b*sin(t),O);F.mark(0,0,W,3);
+    return ['质心惯量',2*a*a,'平移增量',2*b*b,'总惯量',2*(a*a+b*b)]
+  }
+  return null
+}
+;
+function phaseArt(k,a,b,c,u,o,i){
+  let t=u*o.T;
+  if(o.lanes){
+    let [xl,xh,yl,yh,xn,yn]=k==='henon'?[-.62,.92,-.64,.64,'y','pᵧ']:k==='strobe'?[-PI,PI,-5,5,'θ','ω']:k==='tangle'?[-PI,PI,-PI,PI,'q−π','p']:[-PI,PI,-PI,PI,'q','p'];
+    let F=xy(H,xl,xh,yl,yh,xn,yn),nn=0;
+    legend(k==='tangle'?[['不稳定流形',C],['稳定流形',O]]:[[k==='henon'?'正向过零':k==='map'?'标准映射':'每周期一次',C],['不同颜色对应不同初态',D]]);
+    F.clip(()=>o.lanes.forEach((lane,j)=>{
+      let col=k==='tangle'?(j<2?C:O):palette[j%7],m=max(1,floor(lane.length*(.22+.78*u)));
+      ctx.fillStyle=col;ctx.globalAlpha=k==='tangle'?.47:.88;
+      for(let q=0;q<m;q++){let s=lane[q],[x,y]=F(...s);if(s[1]>=yl&&s[1]<=yh&&s[0]>=xl&&s[0]<=xh){ctx.fillRect(x,y,1.85,1.85);nn++}}
+      ctx.globalAlpha=1;if(lane[m-1])F.mark(...lane[m-1],col,2.6)
+    }));
+    return ['图内采样点',nn,k==='tangle'?'延拓次数':'轨迹条数',k==='tangle'?b:o.lanes.length,k==='henon'?'能量':k==='strobe'?'驱动周期':'K',k==='strobe'?TAU/b:a]
+  }
+  if(k==='cloud'){
+    legend([['初始轮廓',O],['当前相点',C],['角度展开',D]]);
+    let F=xy(H,-4,4,-2.8,2.8,'q','p');
+    let ps=o.s[i];F.line([0,16,288,272,0].map(j=>o.s[0][j]),O,1.5,[5,5]);
+    F.clip(()=>{for(let j=0;j<17;j++){
+      F.line(range(17,m=>ps[17*j+m]),C+'60',1);F.line(range(17,m=>ps[17*m+j]),B+'60',1);
+      for(let m=0;m<17;m++)dot(F(...ps[17*m+j]),2.2,j===8||m===8?Y:C)
+    }});
+    return ['相点数',ps.length,'理论面积',b*b,'单步行列式',1]
+  }
+  if(k==='diverge'||k==='rotation'){
+    let d=k==='diverge',s=o.s[i],F=xy(A,-PI,PI,-PI,PI,'q','p');
+    legend([['相点',C],[d?'距离的常用对数比':'平均转数',O]]);
+    for(let j=0;j<=i;j++)dot(F(...o.s[j]),2.2,C);
+    F.mark(s[0],s[1]);curvePanel(R,o.s,t,o.T,[d?3:2],[O],i,d?'log₁₀':'ρ','step');
+    return d?['迭代数',i+1,'当前距离',s[4],'有限步指数',log(s[4]/1e-9)/(i+1)]:['迭代数',i+1,'平均转数',s[2],'与黄金分割比差',s[2]-(sqrt(5)-1)/2]
+  }
+  if(k==='three'){
+    const F=xy(H,-2.1,2.1,-1.06,1.06,'x','y');
+    legend([['可达区域',C],['阴影禁区',B],['零速度线',O]]);
+    if(!o.bg){
+      o.bg=[];
+      for(let j=0;j<328;j+=3)for(let m=0;m<748;m+=3){
+        let x=m/748*4.2-2.1,y=1.06-j/328*2.12,d=jacobi(x,y,a)-b;
+        if(d<0||d<.014)o.bg.push([78+m,76+j,abs(d)<.014?O:'#375680'])
+      }
+    }
+    for(let [x,y,col] of o.bg){ctx.fillStyle=col;ctx.fillRect(x,y,3,3)}
+    ball(F(-a,0),14,C);ball(F(1-a,0),9,C);
+    let x=4*u-2,d=jacobi(x,0,a)-b;F.mark(x,0,d<0?O:C,6);
+    return ['扫描 x',x,'允许速度平方',d<0?'不可达':d,'C',b]
+  }
+  if(['islands','resonance','overlap','higher','drive'].includes(k)){
+    const N=k==='islands'?a:1,eps=k==='islands'?b:k==='drive'?c:a,multi=['overlap','higher'].includes(k);
+    let centers=multi?[-b/2,b/2]:[k==='resonance'?b:0],m=multi?3.35:k==='drive'?3:3.15;
+    let F=xy(H,-PI,PI,-m,m,'q','p'),widths=[];
+    legend([[multi?'共振 1':'共振岛',C],[multi?'共振 2':'分界线',O]]);
+    centers.forEach((p,l)=>{
+      let v=k==='higher'&&l===1?eps**2:eps,col=l?O:C; widths.push(2*sqrt(v));
+      for(let j=1;j<=12;j++)for(let d of [-1,1]){
+        let pts=series(520,z=>{let q=TAU*z-PI,y=2*v*(j/6-1+cos(N*q));return y<0?null:[q,p+d*sqrt(y)]});
+        F.line(pts,j===12?(multi?col:O):col+'88',j===12?2.5:1.2)
+      }
+      for(let j=0;j<N;j++){
+        let q=wrap(j*TAU/N);F.mark(q,p,col,4);F.mark(wrap(q+PI/N),p,Y,3)
+      }
+      if(k!=='drive'){
+        const th=u*TAU,ang=2*M.asin(.65*sin(th))/N;F.mark(ang,p+1.3*sqrt(v)*cos(th),W,4)
+      }
+    });
+    if(k==='drive'){
+      o.s.forEach(([q,p])=>dot(F(wrap(q),p),1.2,B));let [q,p]=o.s[i];F.mark(wrap(q),p,Y,6);
+      return ['相对角',wrap(q),'相对转速',p,'初始状态',.5*sq(a-b)<2*c?'锁定':.5*sq(a-b)>2*c?'滑移':'临界']
+    }
+    return multi?['半宽 1',widths[0],'半宽 2',widths[1],'重叠参数',(widths[0]+widths[1])/b]:['岛数',N,'共振半宽',widths[0],'共振中心',centers[0]]
+  }
+  return null
+}
+function transformArt(k,a,b,c,u,o,i){
+  if(['canonical','fixed','scale','stretch','swap','generator','saddle'].includes(k)){
+    let z=1,mat=[1,0,0,1],tag='变换后',hint='det M',v=1;
+    if(k==='canonical')mat=[a**u,0,u*b,a**-u];
+    if(k==='scale'){mat=[a**u,0,0,a**-u];z=b}
+    if(k==='generator'){mat=[1,0,-a*u,1];z=b}
+    if(k==='stretch'){mat=[exp(a*u),0,0,exp(-a*u)];z=b}
+    if(k==='swap'){let f=u*PI/2;mat=[cos(f),sin(f)/a,-sin(f)*a,cos(f)];z=b}
+    if(k==='fixed'){let K=a*(b?-1:1);mat=[1+u*u*K,u,u*K,1];hint='末态矩阵迹';v=2+K;tag='局部扰动'}
+    if(k==='saddle'){let r=sqrt(abs(a)),t=u*2.8,y=a>0?cos(r*t):M.cosh(r*t),s=r?(a>0?sin(r*t):M.sinh(r*t))/r:t;
+      mat=[y,s,-a*s,y];z=b;hint='曲率';v=a;tag='切向流'}
+    let [U,V,X,Y0]=mat,fn=([x,y])=>[U*x+V*y,X*x+Y0*y],h=max(1.4,1.1*max((abs(U)*z+abs(V)),(abs(X)*z+abs(Y0))));
+    legend([['初始网格',D],[tag,C],[k==='scale'?'仅缩放位置的反例':'基向量',O]]);
+    [A,R].forEach((rect,j)=>{
+      let f=j?fn:v=>v,F=xy(rect,-h,h,-h,h,'q','p');
+      for(let n=-5;n<=5;n++){
+        let p=n/5; for(let l of [[[-z,p],[z,p]],[[z*p,-1],[z*p,1]]])F.line(l.map(f),j?C:D,n%5===0?2.3:1.1)
+      }
+      if(k==='scale'&&j)F.line([[-z,-1],[z,-1],[z,1],[-z,1],[-z,-1]].map(([x,y])=>[x*a**u,y]),O,2,[6,4]);
+      F.line(series(90,r=>f([z*cos(r*TAU),sin(r*TAU)])),B,1.8);
+      arrow(F(0,0),F(...f([z,0])),O);arrow(F(0,0),F(...f([0,1])),Y)
+    });
+    return ['行列式',U*Y0-V*X,'面积',4*z,hint==='det M'?'变换进度':hint,hint==='det M'?fmt(100*u)+'%':v]
+  }
+  if(['gauge','loop','hj','phase','bracket'].includes(k)){
+    let h=k==='hj',br=k==='bracket',p=k==='phase',l=k==='loop',m=p?a:1,
+        w=h||br?b:p?sqrt(b/a):1,amp=h?sqrt(2*a/w):p||br?1:b,
+        z=u*TAU,q=amp*cos(z),v=-m*w*amp*sin(z),lambda=h||p||br?0:a,
+        base=s=>[amp*cos(s),-m*w*amp*sin(s)],trans=s=>{let [x,y]=base(s);return [x,y+lambda*x]},
+        scale=max(amp,m*w*amp+amp*abs(lambda))*1.1,F=xy(A,-scale,scale,-scale,scale,'q','p');
+    legend([['原始相轨迹',C],[h?'角变量':br?'观测量与导数':p?'动量':'变换后',O]]);
+    F.line(series(190,s=>base(s*TAU)),C,2.5);F.mark(q,v);
+    if(!p&&!br&&!h){F.line(series(190,s=>trans(s*TAU)),O,2.5);F.mark(...trans(z),O)}
+    if(h){let Q=xy(R,0,TAU,0,2.25,'φ','J');Q.graph(()=>a,O);Q.mark(z,a,O);
+      return ['作用量',a,'能量',a*w,'围成面积',TAU*a]}
+    if(l){
+      let I=s=>b*b*(s/2-sin(2*s)/4),J=s=>I(s)-.5*a*sq(b*sin(s)),Q=xy(R,0,TAU,-.7*b*b,4*b*b,'φ','积分');
+      Q.graph(I,C);Q.graph(J,O);Q.mark(z,I(z));Q.mark(z,J(z),O);
+      return ['原积分',I(z),'新积分',J(z),'整圈积分',PI*b*b]
+    }
+    let f=s=>{let [x,y]=base(s);return br?(a===1?[x,y]:a===2?[y,-w*w*x]:[x*y,y*y-w*w*x*x]):[x,y+lambda*x]};
+    let ps=series(240,r=>f(r*TAU));curvePanel(R,ps,z,TAU,[0,1],[C,O],M.round(u*240),br?'F, dF/dt':'q, P');
+    return br?['观测量',f(z)[0],'泊松括号',f(z)[1],'相位',z]:['位置',q,'动量',v+lambda*q,p?'总能量':'动量差',p?b/2:lambda*q]
+  }
+  return null
+}
+function chart(k,a,b,c,u,o,i){
+  let t=u*o.T;
+  if(k==='legendre'){
+    const F=xy(A,-4,4,-5,9,'v','L'),J=xy(R,-2,2,-.5,4.5,'p','H'),v=a/b,h=.5*a*v;
+    legend([['拉格朗日量',C],['切线',O],['哈密顿量',B]]);
+    F.graph(x=>.5*b*x*x,C);F.graph(x=>a*x-h,O);F.mark(v,h,O);F.mark(8*u-4,.5*b*sq(8*u-4),C);
+    J.graph(x=>.5*x*x/b,B);J.mark(a,h,B);return ['切点 v',v,'动量 p',a,'H',h]
+  }
+  if(['integrator','flow','split'].includes(k)){
+    const s=o.s[i],m=max(1.6*b,...o.s.map(v=>hypot(v[0],v[1])))*1.06,F=xy(A,-m,m,-m,m,'q','p'),E=(s,n)=>.5*(sq(s[n])+sq(s[n+1]));
+    legend([[k==='integrator'?'显式欧拉':'先漂移',O],['先踢',B],['对称分裂',C],['精确解',W]]);
+    for(let j of [0,2,4,6]){
+      let col=[O,B,C,W][j/2];
+      F.line(o.s.map(q=>q.slice(j,j+2)),col,1.8);F.mark(s[j],s[j+1],col,4)
+    }
+    let J=xy(R,0,o.T,0,.5*m*m,'t','H');
+    for(let j of [0,2,4,6])J.line(o.s.map((q,r)=>[a*r,E(q,j)]),[O,B,C,W][j/2],1.65);
+    J.mark(i*a,E(s,0),O);
+    return ['橙线能量',E(s,0),'蓝线能量',E(s,2),'对称法能量',E(s,4)]
+  }
+  if(k==='extended'){
+    let s=o.s[i];legend([['系统能量 H',C],['时间动量',O],['扩展能量',B]]);
+    curvePanel(H,o.s.map(v=>[v[3],v[2],v[3]+v[2]]),t,o.T,[0,1,2],[C,O,B],i,'H');
+    return ['H',s[3],'时间动量',s[2],'扩展能量',s[2]+s[3]]
+  }
+  if(k==='kapitza'){
+    let [q,p]=o.s[i],V=z=>-cos(z)+.25*sq(a*b*sin(z)),F=xy(A,0,TAU,-1.2,1.25+.25*sq(a*b),'θ','V');
+    legend([['平均有效势',C],['真实快方程的角度',O]]);F.graph(V);F.mark(wrap(q-PI)+PI,V(q));
+    curvePanel(R,o.s.map(([x])=>[wrap(x-PI)]),t,o.T,[0],[O],i,'θ−π');
+    return ['顶部曲率',.5*sq(a*b)-1,'当前偏转',wrap(q-PI),'平均势判断',a*b>sqrt(2)?'局部稳定':'未稳定']
+  }
+  const specs={
+    residual:[TAU,x=>[cos(a*x),(b-a*a)*cos(a*x)],['试探位置','残差']],
+    jet:[TAU,x=>[b*cos(a*x),-a*b*sin(a*x),-a*a*b*cos(a*x)],['位置','速度','加速度']],
+    lie:[b,x=>[cos(x),taylor(x,a)],['精确解','李级数']],
+    rotor:[12,x=>[o.s[M.round(x/12*900)][1],a+b*(cos(a*x)-1)/a,a],['数值动量','一阶近似','无扰动量']],
+    secular:[b,x=>[cos(x*sqrt(1+a)),cos(x)-a*x*sin(x)/2,cos((1+a/2)*x)],['精确解','直接展开','修正频率']],
+    beats:[60,x=>[cos(b*x)+cos((a+b)*x),2*cos(a*x/2),-2*cos(a*x/2)],['合成波','上包络','下包络']],
+    compose:[PI,x=>[sin(b*x)**a,x**a*sin(b*x)],['函数复合','函数乘积']]
+  };
+  const [T,f,names]=specs[k],S=o.chart||(o.chart=series(720,x=>f(x*T))),j=M.round(u*720),z=S[j];
+  legend(names.map((name,i)=>[name,palette[i]]));curvePanel(H,S,u*T,T,range(names.length,i=>i),palette,j,k==='compose'?'y':k==='rotor'?'p':'f',k==='rotor'?'fit':'');
+  return [names[0],z[0],names[1],z[1],names[2]||'差值',z[2]??z[1]-z[0]]
+}
+function draw(canvas,key,params,u,o){
+  ctx=canvas.getContext('2d');ctx.setTransform(canvas.width/880,0,0,canvas.height/456,0,0);
+  ctx.fillStyle='#101f32';ctx.fillRect(0,0,880,456);
+  ctx.lineJoin='round';ctx.lineCap='round';
+  for(let x=16;x<880;x+=24)for(let y=58;y<456;y+=24){ctx.fillStyle='#2c4054';ctx.fillRect(x,y,1.1,1.1)}
+  let v=[key,...params.slice(0,2),params[2],u,o,o.s?M.round(u*(o.s.length-1)):0];
+  return plane(...v)||space(...v)||phaseArt(...v)||transformArt(...v)||chart(...v)
+}
+;
+// Parse a local Org file as inert data. Never run Scheme or source blocks from the reader.
+function parseModels(s){return Object.fromEntries(s.trim().split('\n').map(line=>{
+  let [key,eq,...r]=line.split('|'),[id,...title]=key.split(' '),comp=r.splice(2,1)[0].split(' ').map(Number);
+  let fields=r.map(t=>{let a=t.split(' ');return {nums:a.splice(-4).map(Number),label:a.join(' ')}});
+  return [id,{id,title:title.join(' '),eq,comp,fields}]
+}))}
+function guide(s){
+  return s.trim().split('\n').map(line=>{
+    const [h,key,question,note]=line.split('|'),i=h.indexOf(' ');
+    return {id:h.slice(0,i),title:h.slice(i+1),key,question,note,body:'',figs:[],ex:[],code:0}
+  });
+}
+function secondEdition(items){
+  const by=Object.fromEntries(items.map(m=>[m.id,m])),out=[];
+  const add=(n,id,label)=>out.push({...by[id],num:n,title:label||by[id].title});
+  const branch=(n,source)=>{for(const q of items)if(q.id===source||q.id.startsWith(source+'.'))add(n+q.id.slice(source.length),q.id)};
+  const seq=(ch,x,y,src=ch,delta=0)=>{for(let j=x;j<=y;j++)branch(ch+'.'+j,src+'.'+(j+delta))};
+  add('0','0');add('1','1');['1.2','1.3','1.1'].forEach((s,j)=>add('1.'+(j+1),s));
+  seq(1,4,7);add('1.8','1.8');for(let j of [1,2,3])add('1.8.'+j,'1.8.'+j);
+  add('1.8.4','S1');add('1.8.5','1.8.4');seq(1,9,12);
+  add('2','2');seq(2,1,5);add('2.6','2.8');add('2.7','2.7');branch('2.8','2.9');add('2.9','2.12');seq(2,10,11);
+  add('2.11.3','S2');add('2.12','2.13','非奇异坐标与四元数');add('2.12.1','S3');seq(2,13,14,2,1);
+  add('3','3');seq(3,1,5);add('3.6','3.6');for(let j of [1,2,3])add('3.6.'+j,'3.6.'+j);
+  add('3.6.4','S4');add('3.6.5','3.6.4');seq(3,7,11);
+  add('4','4');seq(4,1,6);add('4.7','S5');add('4.8','S6');
+  add('5','5');add('5.1','5.1');add('5.2','5.2');add('5.2.1','5.2.3');add('5.2.2','5.2.4','正则条件的抽象');
+  add('5.3','5.3');branch('5.4','5.6');branch('5.5','5.4');add('5.6','5.5');add('5.7','S7');add('5.8','S8');
+  add('6','5.7','正则演化');branch('6.1','5.8');branch('6.2','5.7');seq(6,3,6,5,6);add('6.7','S9');
+  add('7','6');seq(7,1,4,6);add('7.5','S10');add('7.6','6.5');add('8','8');add('9','7');
+  return out
+}
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mathRx=/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|\$([^$\n]+)\$|(\\begin\{(?:align\*|multline\*|pmatrix|bmatrix)\}[\s\S]*?\\end\{(?:align\*|multline\*|pmatrix|bmatrix)\})/g;
+function paragraph(s){
+  let chunks=[];
+  s=s.replace(mathRx,(_,d,l,dd,ll,env)=>{
+    // A line integral with two consecutive lower limits has its destination first.
+    let raw=(d??l??dd??ll??env).trim()
+      .replace(/\\int_(\{(?:[^{}]|\{[^{}]*\})*\})_(?=\{)/g,'\\int^$1_');
+    let style=l||ll?'inline':'display';
+    chunks.push('<span class="math '+style+'">'+safe(raw)+'</span>');
+    return '\u0001'+(chunks.length-1)+'\u0001'
+  });
+  return safe(s).replace(/\*([^*\n]{1,75})\*/g,'<strong>$1</strong>')
+    .replace(/(?:=|~)([^=~\n]{1,55})(?:=|~)/g,(full,v)=>/^\S.*\S$/.test(v)&&!/[.+()]/.test(v)&&full[0]===full.at(-1)?'<code>'+v+'</code>':full)
+    .replace(/\[fn:(\d+)\]/g,'<sup>[$1]</sup>').replace(/\u0001(\d+)\u0001/g,(_,i)=>chunks[+i]);
+}
+const omittedFigures=[
+ ['1.10.2','1_10','圆轮在斜面上无滑滚动, 路程与转角相互约束.'],
+ ['3.6.1','3_13','驱动频率接近两倍固有频率时的频闪截面.'],
+ ['3.6.1','3_14','高频驱动下, 倒置平衡点附近的规则岛.'],
+ ['3.7','3_24','规则轨迹之间的距离随时间变化.'],
+ ['5.3','5_02','相空间区域在正则平面上的投影.'],
+ ['6.4.1','6_11','加大驱动后相邻共振区的分界发生变化.']
+];
+function importOrg(raw,items){
+  let ids=Object.fromEntries(items.map(item=>[item.id,item])),sections=[],part=null,chapter=-1;
+  const lines=raw.replace(/\r/g,'').replace(/#\+BEGIN_SRC latex[ \t]*\n([\s\S]*?)#\+END_SRC/gi,'\n$1\n')
+    .replace(/^(.*\S.*?)#\+BEGIN_SRC scheme (.+?)#\+END_SRC(.*)$/gm,'$1\n#+BEGIN_SRC scheme\n$2\n#+END_SRC\n$3')
+    .replace(/希望这些内容对你有帮助! 如果你有任何问题或需要进一步的解释,\s*请随时告诉我\.\s*😊/g,'')
+    .split('\n');
+  for(let j=0;j<lines.length;j++){
+    let s=lines[j],key=s.match(/^\*+\s+(\d+\.\d+(?:\.\d+)?)\s/);
+    if(/^\* /.test(s)||key){
+      const id=key?key[1]:String(++chapter);
+      if(!ids[id])throw Error('无法匹配目录 '+id);
+      part={id,lines:[]};sections.push(part)
+    }else if(part)part.lines.push(s)
+  }
+  const missing=items.filter(it=>!it.id.startsWith('S')&&!sections.some(s=>s.id===it.id));
+  if(missing.length||sections.length!==128)throw Error('需要六章版 Org 译稿. 缺少 '+missing.slice(0,3).map(m=>m.id).join(', '));
+  let counter=0,images=0,exercises=0,primary=0;
+  for(const part of sections){
+    const item=ids[part.id],out=[],ls=part.lines;item.ex=[];item.figs=[];item.code=0;
+    let buf=[],caption='',quote=false;
+    function flush(){if(!buf.length)return;
+      const txt=buf.join('\n').trim();buf=[];
+      if(!txt)return;
+      if(/^\[fn:\d+/.test(txt)){
+        let m=txt.match(/^\[fn:(\d+)\]?:?\s*([\s\S]*)/);out.push('<aside class="foot"><b>注 '+m[1]+'</b> '+paragraph(m[2])+'</aside>')
+      }else out.push('<p'+(quote?' class="quote"':'')+'>'+paragraph(txt)+'</p>')
+    }
+    function figure(name,caption){
+      let id=name.replace('Figure_','').replace('.png','').replace('_0','.').replace('_','.');
+      if(item.figs.some(f=>f.name===name))return;
+      item.figs.push({id,name,caption});images++;
+      out.push('<figure id="fig-'+id+'"><button class="image" data-image="'+name+'"><img loading="lazy" data-file="'+name+'" alt="图 '+id+'"></button><figcaption>'+paragraph(caption||'图 '+id)+'</figcaption></figure>')
+    }
+    for(let j=0;j<ls.length;j++){
+      let s=ls[j].trim(),m;
+      if(!s){flush();continue}
+      if(s.startsWith('#+')||s.startsWith('**')||s.startsWith('[fn:')||s.startsWith('[[')||s.startsWith(': '))flush();
+      if((m=s.match(/^#\+BEGIN_SRC\s+scheme/i))){
+        let code=[];while(++j<ls.length&&!/^#\+END_SRC/i.test(ls[j]))code.push(ls[j]);
+        counter++;item.code++;
+        out.push('<details class="scheme" id="code-'+counter+'"><summary>Scheme · '+String(counter).padStart(3,'0')+'　'+safe(code[0]?.trim().slice(0,54)||'例程')+'</summary><pre>'+safe(code.join('\n'))+'</pre></details>');
+      }else if((m=s.match(/^\*+ 练习\s+(\d+\.\d+)[:：]?\s*(.*)$/))){
+        const title=m[2]||'练习 '+m[1];item.ex.push({id:m[1],title});exercises++;
+        out.push('<h3 class="exercise" id="ex-'+m[1]+'">练习 '+m[1]+(m[2]?'　'+paragraph(m[2]):'')+'</h3><div data-ex="'+m[1]+'"></div>')
+      }else if((m=s.match(/^\*+\s+(.*)/)))out.push('<h3>'+paragraph(m[1])+'</h3>');
+      else if((m=s.match(/^#\+CAPTION:\s*(.*)/i)))caption=m[1];
+      else if((m=s.match(/^\[\[(?:file:)?(?:\.\/)?sicm_images\/(Figure_\d+_\d+\.png)\]\]/))){figure(m[1],caption);caption='';primary++}
+      else if(/^#\+BEGIN_QUOTE/i.test(s))quote=true;
+      else if(/^#\+END_QUOTE/i.test(s))quote=false;
+      else if(s.startsWith('#+'))continue;
+      else if(/^: /.test(s)){let a=[s.slice(2)];while(/^: /.test(ls[j+1]))a.push(ls[++j].slice(2));out.push('<pre class="result">'+safe(a.join('\n'))+'</pre>')}
+      else {if(buf[0]?.startsWith('[fn:'))flush();buf.push(s)}
+    }
+    flush();
+    for(const [id,num,desc] of omittedFigures)if(id===part.id&&!raw.includes('sicm_images/Figure_'+num+'.png'))figure('Figure_'+num+'.png','图 '+num.replace('_0','.').replace('_','.')+'　'+desc);
+    item.body=out.join('\n'); item.search=part.lines.join('\n').toLowerCase()
+  }
+  return {sections:sections.length,images,exercises,counter,primary}
+}
+;
+// Small, bounded arithmetic subset. No eval, function construction or host interop.
+function calculate(src,params){
+  const [a,b,c=0]=params,env={a,b,c,pi:Math.PI,rad:Math.PI/180};
+  const ops={'+':(...xs)=>xs.reduce((s,x)=>s+x,0),'*':(...xs)=>xs.reduce((s,x)=>s*x,1),
+    '-':(x,...xs)=>xs.length?xs.reduce((s,v)=>s-v,x):-x,'/':(x,...xs)=>xs.length?xs.reduce((s,v)=>s/v,x):1/x,sq:x=>x*x};
+  for(const n of ['sin','cos','tan','sqrt','pow','exp','log','abs'])ops['Math/'+n]=Math[n];
+  const ts=src.match(/[()]|[^\s(),]+/g)||[];
+  if(ts.length>240)throw Error('表达式过长');
+  let j=0;
+  function expr(){
+    const tok=ts[j++];
+    if(tok==='('){
+      const sym=ts[j++];if(!Object.hasOwn(ops,sym))throw Error('未支持的运算符 '+sym);
+      let args=[];while(j<ts.length&&ts[j]!==')')args.push(expr());
+      if(ts[j++]!==')')throw Error('缺少右括号');
+      if((sym==='sq'||sym.startsWith('Math/'))&&args.length!==(sym==='Math/pow'?2:1))throw Error('参数个数不对');
+      return ops[sym](...args)
+    }
+    if(Object.hasOwn(env,tok))return env[tok];
+    if(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[Ee][+-]?\d+)?$/.test(tok))return Number(tok);
+    throw Error('请检查 '+(tok||'表达式'))
+  }
+  const val=expr();if(j!==ts.length||!Number.isFinite(val))throw Error('无法得到有限结果');return val
+}
+;
+'use strict';
+const $=id=>document.getElementById(id), ui=$, data=JSON.parse($('payload').textContent);
+let book=guide(data.guide),stats=null,models=parseModels(data.models);
+const parseList=s=>s.trim().split('\n').map(s=>s.split('|'));
+const cells=Object.fromEntries(parseList(data.cells).map(([k,...r])=>[k,r]));
+const exercises=parseList(data.exercises).map(([id,sec,title,hint])=>({id,sec,title,hint}));
+const general=new Set(['0','1','2','3','4','5','6','7','8','9']);
+const fixedGaps=new Set(['1.37','5.9','5.26']);
+const spatial=new Set('rigid polhode config helix orbit3 euler quaternion top axes wheel torus'.split(' '));
+const extras={double:'double',helix:'frenet',pend:'pendulum',jet:'dual',torus:'torus',lie:'taylor',compose:'algebra',config:'torus',phase:'oscillator',residual:'oscillator',variation:'dual',legendre:'dual',gauge:'views',action:'well'};
+let volume=1,chapters=[],entry=null,model=null,params=[],tab='read',storeKey='sicm-vis.1',record={seen:{},stars:{},font:18};
+try{record={...record,...JSON.parse(localStorage.getItem(storeKey)||'{}')}}catch{}
+function save(){try{localStorage.setItem(storeKey,JSON.stringify(record))}catch{}}
+let linked=false,receiving=false;
+let running=true,tour=false,compare=false,progress=.19,cache=null,last=0,stepTimer=0,disclosed={},lastCode='';
+let narrow=()=>window.innerWidth<=1000;
+const link2='https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/9579/sicm_edition_2.zip/';
+function loadBook(obj){
+  let next=guide(obj.guide);
+  stats=obj.org?importOrg(obj.org,next):null;
+  if(stats&&Object.keys(obj.images||{}).length){
+    let absent=next.flatMap(t=>t.figs).filter(f=>!obj.images[f.name]);
+    if(absent.length)throw Error('缺少 '+absent.length+' 张配图, 请一起选择 sicm_images 目录中的 PNG.')
+  }
+  book=next;Object.assign(data,obj)
+}
+function setVolume(ed){volume=ed;chapters=volume===1?book.map(x=>({...x,num:x.id})):secondEdition(book);
+  $('v1').setAttribute('aria-pressed',ed===1);$('v2').setAttribute('aria-pressed',ed===2)}
+function go(num,ed=volume,replace=false){
+  let s='#'+ed+'/'+num;
+  if(window!==parent){openSection(s);return}
+  if(location.hash===s){openSection();return}
+  if(replace){history.replaceState(null,'',s);openSection()}else location.hash=s;
+}
+function toOriginal(id){go(id,1)}
+function currentIndex(){return chapters.indexOf(entry)}
+function toggleSide(hide){document.body.classList.toggle('closed',hide);$('veil').hidden=hide||!narrow()}
+function position(j){let target=chapters[currentIndex()+j];if(target)go(target.num)}
+function outline(){
+  const group=entry.num.startsWith('S')?'S':entry.num.split('.')[0];let html='',seenCount=0;
+  for(let item of chapters){
+    let cl=item.num.startsWith('S')?'S':item.num.split('.')[0],root=general.has(item.num),open=disclosed[cl]??cl===group;
+    let visited=record.seen[volume+'/'+item.num];if(visited)seenCount++;
+    if(item.num==='S1')html+='<div class="tocSection"><button class="row top" data-group="S">第二版补充专题　'+(open?'−':'+')+'</button></div>';
+    if(!root&&!open)continue;
+    let more=root&&chapters.some(q=>q.num.startsWith(item.num+'.'));
+    html+='<div class="tocSection"><button data-go="'+item.num+'" class="row '+(root?'top':'sub'+(item.num.split('.').length-1))+(item===entry?' active':'')+(visited?' seen':'')+'"><small>'+item.num+'</small>'+safe(item.title)+(record.stars[volume+'/'+item.num]?' ★':'')+'</button>'+(more?'<button aria-label="展开或收起第 '+cl+' 章" data-group="'+cl+'">'+(open?'−':'+')+'</button>':'')+'</div>'
+  }
+  $('outline').innerHTML=html;$('ratio').textContent=seenCount+' / '+chapters.length;
+  $('progress').style.width=100*seenCount/chapters.length+'%';
+  let active=$('outline').querySelector('.active');if(active){let r=active.getBoundingClientRect(),q=$('outline').getBoundingClientRect();
+    if(r.bottom>q.bottom-10||r.top<q.top)$('outline').scrollTop+=r.top-q.top-q.height*.35}
+}
+function openSection(route){
+  const [,ed,num]=(typeof route==='string'?route:location.hash).match(/^#([12])\/([\d.S]+)$/)||[null,'1',data.start||'0'];
+  if(volume!==+ed||!chapters.length)setVolume(+ed);
+  entry=chapters.find(t=>t.num===num)||chapters[0];
+  if(narrow())toggleSide(true);
+  let group=entry.num.startsWith('S')?'S':entry.num.split('.')[0];
+  disclosed={[group]:true};record.seen[volume+'/'+entry.num]=1;record.last=volume+'/'+entry.num;save();
+  document.title='SICM · '+entry.num+' '+entry.title;
+  $('route').textContent=(volume===1?'SICM  /  ':'第二版  /  ')+(group==='S'?'补充专题':chapters.find(t=>t.num===group)?.title||'')+(entry.num.includes('.')?'  /  '+entry.num:'');
+  $('count').textContent=(currentIndex()+1)+' / '+chapters.length;
+  $('heading').textContent=entry.num==='0'?'经典力学的结构与解释':entry.title;
+  $('lead').textContent=entry.question;
+  $('observation').textContent=entry.note;
+  for(let [btn,i] of [['prev',-1],['next',1],['back',-1],['forward',1]]){
+    let other=chapters[currentIndex()+i];$(btn).disabled=!other;
+    if(btn==='back'||btn==='forward')$(btn).textContent=other?(i<0?'← ':'')+other.num+' '+other.title+(i>0?' →':''):''
+  }
+  if($('modal').open)$('modal').close();
+  outline();setModel(entry.key);renderTab('read');window.scrollTo(0,0)
+}
+function setModel(k){
+  model=models[k];compare=false;progress=k==='double'?.52:k==='map'||k==='tangle'?.7:.24;
+  params=model.fields.map(f=>f.nums[3]);yaw=-.42;pitch=.38;zoom=1;
+  $('labName').textContent=model.title;$('eq').textContent=model.eq;$('plot').setAttribute('aria-label',model.title);
+  $('labTag').textContent='实验 '+String(Object.keys(models).indexOf(k)+1).padStart(2,'0')+' / '+Object.keys(models).length;
+  $('plot').classList.toggle('drag',spatial.has(k));$('emmy').hidden=!data.emmy||!extras[k];
+  $('hint').textContent=spatial.has(k)?'拖动画布旋转视角. 双击复位.':'拖动时间轴可暂停, 逐帧比较读数.';
+  $('inputs').innerHTML=model.fields.map(({nums:n,label},i)=>'<label><span class="rangeRow"><span>'+safe(label)+'</span><output id="read'+i+'"></output></span><input type="range" min="'+n[0]+'" max="'+n[1]+'" step="'+n[2]+'" value="'+params[i]+'" data-param="'+i+'" aria-label="'+safe(label)+'"></label>').join('');
+  $('compare').textContent='切换对照组';refresh();setRunning(true)
+}
+function refresh(){
+  params.forEach((val,j)=>{$('read'+j).textContent=fmt(val);let r=$('inputs').querySelector('[data-param="'+j+'"]');r.value=val});
+  cache=prepare(model.id,params);last=0;paint();if(tab==='code'&&$('expr'))recalc();
+  if(linked&&!receiving)parent.postMessage({type:'sicm.scene',id:entry.id,key:model.id,params:params.slice()},'*')
+}
+function paint(){
+  let values=draw($('plot'),model.id,params,progress,cache);
+  Array.from($('metrics').children).forEach((el,i)=>{
+    let key=values[i*2];if(!el.firstChild||el.firstChild.textContent!==key)el.innerHTML='<span>'+safe(key)+'</span><b></b>';
+    el.lastChild.textContent=fmt(values[i*2+1])
+  });
+  $('seek').value=M.round(progress*10000);
+  $('clock').textContent=cache.s?(cache.lanes||['rotation','diverge'].includes(model.id)?'#'+(1+M.round((cache.s.length-1)*progress)):(progress*cache.T).toFixed(2)+'s'):M.round(progress*100)+'%'
+}
+function setRunning(run){
+  running=run;last=0;$('play').setAttribute('aria-label',run?'暂停':'播放');
+  $('play').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(run?'M6 5h4v14H6zM14 5h4v14h-4z':'M7 4l13 8-13 8z')+'"/></svg>'
+}
+function loop(now){
+  if(running&&!document.hidden&&!$('modal').open&&$('lab').getBoundingClientRect().bottom>0){
+    if(!last)last=now;
+    if(now-last>=1000/40){
+      progress+=min(.08,(now-last)*.001)*Number($('speed').value)/cache.T;
+      if(progress>1){progress=0;if(tour){const keys=Object.keys(models);const next=keys[(keys.indexOf(model.id)+1)%keys.length];toOriginal(book.find(t=>t.key===next).id)}}
+      paint();last=now
+    }
+  }else last=0;
+  requestAnimationFrame(loop)
+}
+function materialize(root){
+  for(const img of root.querySelectorAll('img[data-file]')){
+    let path=data.images?.[img.dataset.file];
+    if(path)img.src=path;else img.replaceWith(document.createTextNode('本地图片未载入 · '+img.alt))
+  }
+  for(const el of root.querySelectorAll('.math')){
+    let tex=el.textContent;el.title=tex;
+    if(window.katex){
+      try{window.katex.render(tex.replace(/multline\*/g,'aligned'),el,{displayMode:el.classList.contains('display'),throwOnError:true,trust:false,strict:'ignore',maxSize:25})}
+      catch{el.textContent=tex;el.classList.add('raw')}
+    }
+  }
+  for(let box of root.querySelectorAll('[data-ex]')){
+    let question=exercises.find(x=>x.id===box.dataset.ex);if(question)box.innerHTML=hintBox(question,false)
+  }
+}
+function hintBox(q,showTitle){return '<details class="hintbox"><summary>'+(showTitle?safe(q.id+'  '+q.title):'展开解题提示')+(fixedGaps.has(q.id)?' · 补充':'')+'</summary><p>'+safe(q.hint)+'</p></details>'}
+function renderTab(name){
+  tab=name;let qs=exercises.filter(x=>x.sec===entry.id);
+  const text=$('text');for(let b of $('tabs').querySelectorAll('[data-tab]')){
+    b.classList.toggle('active',b.dataset.tab===tab);
+    if(b.dataset.tab==='read')b.textContent=entry.body?'译稿正文':'实验讲解';
+    if(b.dataset.tab==='fig'){b.hidden=!entry.figs.length;b.textContent='插图 '+entry.figs.length}
+    if(b.dataset.tab==='questions'){b.hidden=!qs.length;b.textContent='练习 '+qs.length}
+  }
+  const star=record.stars[volume+'/'+entry.num];$('bookmark').textContent=star?'★ 已收藏':'☆ 收藏';
+  if(name==='read'){
+    const pre=volume===2?'<p class="small">第二版主题 '+entry.num+' · '+(entry.id.startsWith('S')?'原创补充实验':'对照译稿 '+entry.id+' 节, 以下图号和习题号保持译稿编号')+'</p>':'';
+    text.innerHTML=pre+(entry.body||explain())+(entry.body?qs.filter(q=>fixedGaps.has(q.id)).map(q=>hintBox(q,true)).join(''):'')
+  }else if(name==='code')codePanel();
+  else if(name==='fig'){
+    text.innerHTML=entry.figs.map(f=>'<figure><button class="image" data-image="'+f.name+'"><img data-file="'+f.name+'" alt="图 '+f.id+'"></button><figcaption>'+paragraph(f.caption)+'</figcaption></figure>').join('')
+  }else if(name==='questions'){
+    text.innerHTML=qs.map(q=>hintBox(q,true)+(entry.ex.some(ex=>ex.id===q.id)?'<button class="small" data-to-ex="'+q.id+'">定位原题 ↗</button>':'')).join('')
+  }
+  materialize(text)
+}
+function explain(){
+  let [k,eq]=[model.id,model.eq],names=model.fields.map(({label,nums})=>safe(label)+' = '+nums[3]);
+  return '<h3>'+safe(model.title)+'</h3><p>'+safe(entry.note)+'</p><pre class="result">'+safe(eq)+'</pre>'+
+    '<h3>动手验证</h3><p>以 '+names.join(', ')+' 开始. 在图中暂停, 记下三个读数. 切换对照组后, 时间位置保持不变. 哪些量发生了变化?</p><p>点击下方的计算按钮, 用当前参数求出'+safe(cells[k][0])+'. 你也可以修改表达式再计算.</p>'+
+    '<div class="actions"><button class="primary" data-open-code>查看 Clojure 计算</button><button data-lab>回到实验 ↑</button></div>'+
+    (entry.id==='0'?'<h3>阅读路径</h3><p>从驻值到双摆, 再到刚体翻转、相空间、正则变换与微扰. 目录按第 1 版编号. 选择第二版对照可沿新版目录阅读. 切换到实验目录可以单独播放模型.</p>':'')+
+    '<p class="small">本页为原创可视化导读. <a target="_blank" rel="noopener" href="'+link2+'toc.html">查阅 MIT Press 第二版</a> · <button data-settings>导入本地译稿</button></p>'
+}
+function codePanel(){
+  let [title,expr]=cells[model.id];lastCode=expr;
+  $('text').innerHTML='<h3>'+safe(title)+'</h3><p class="small">变量与右侧参数按顺序对应. 改动滑块会重新求值. 此处支持 Clojure 前缀算术子集, 完整符号推导见配套 Clerk 笔记.</p><pre id="bindings"></pre><textarea id="expr" spellcheck="false" rows="3" aria-label="Clojure 算术表达式">'+safe(expr)+'</textarea><div class="actions"><button id="calc" class="primary">重新计算</button><button id="original">还原表达式</button><button id="copy">复制到 REPL</button></div><pre class="result" id="result"></pre><details><summary>运算符与函数</summary><pre>+  -  *  /  sq  pi  rad\nMath/sin  Math/cos  Math/tan  Math/sqrt\nMath/pow  Math/log  Math/exp  Math/abs</pre></details>';
+  $('calc').onclick=recalc;$('original').onclick=()=>{$('expr').value=lastCode;recalc()};$('expr').oninput=recalc;
+  $('copy').onclick=async()=>{const code='(let ['+bindingCode()+'\n      pi Math/PI rad (/ pi 180.0) sq (fn [x] (* x x))]\n  '+$('expr').value+')';
+    try{await navigator.clipboard.writeText(code);$('copy').textContent='已复制'}catch{$('bindings').textContent=code;$('copy').textContent='请在上方选取代码'}}
+  recalc()
+}
+function bindingCode(){return params.map((n,j)=>'abc'[j]+' '+(Number.isInteger(n)?n+'.0':n)).join('  ')}
+function recalc(){
+  $('bindings').textContent=params.map((n,j)=>'; '+('abc'[j])+' = '+fmt(n)+'    '+model.fields[j].label).join('\n');
+  try{$('result').textContent='=> '+Number(calculate($('expr').value,params).toPrecision(12))}
+  catch(e){$('result').textContent=e.message}
+}
+;
+function modal(title,html,wide=false){
+  let d=$('modal');d.classList.toggle('wide',wide);$('modalTitle').textContent=title;$('modalBody').innerHTML=html;
+  if(!d.open)d.showModal();d.scrollTop=0
+}
+function search(q='',kind='all'){
+  let title=kind==='ex'?'练习与解题提示':kind==='star'?'收藏的章节':'搜索全书';
+  modal(title,'<input type="search" id="search" placeholder="章节、术语、模型、题号或函数名" autocomplete="off"><div id="hits"></div>');
+  $('search').value=q;
+  function runSearch(){
+    const key=$('search').value.trim().toLowerCase(),hits=[];
+    if(kind!=='ex')for(let t of chapters){
+      if(kind==='star'&&!record.stars[volume+'/'+t.num])continue;
+      const body=t.search||'',i=key?body.indexOf(key):-1;
+      let blurb=i<0?t.question:body.slice(max(0,i-22),i+56);
+      if(i>=0||[t.title,t.num,t.note,t.key,t.question,models[t.key].title].join(' ').toLowerCase().includes(key))
+        hits.push('<button class="hit" data-go="'+t.num+'">'+safe(t.num+'  '+t.title)+'<span>'+safe(blurb)+'</span></button>')
+    }
+    if(kind!=='star')for(let x of exercises){
+      if([x.id,x.title,x.hint].join(' ').toLowerCase().includes(key))
+        hits.push('<button class="hit" data-to-ex="'+x.id+'">练习 '+safe(x.id+'  '+x.title)+(fixedGaps.has(x.id)?' · 补充':'')+'<span>'+safe(x.hint.slice(0,48))+'</span></button>')
+    }
+    $('hits').innerHTML='<p class="small">'+hits.length+' 项 · 练习沿用译稿编号</p>'+hits.join('')
+  }
+  $('search').oninput=runSearch;runSearch();$('search').focus()
+}
+function showGallery(){
+  const listing=Object.values(models);let token=++stepTimer;
+  modal('实验目录 · '+listing.length,'<div class="gallery">'+listing.map((m,i)=>{
+    let x=book.find(v=>v.key===m.id);
+    return '<button data-origin="'+x.id+'"><canvas width="540" height="280" id="thumb'+i+'"></canvas><b>'+safe(m.title)+'</b><small>'+safe(x.id+'  '+x.title)+'</small></button>'
+  }).join('')+'</div>',true);
+  let i=0;
+  function next(){
+    if(stepTimer!==token||!$('modal').open||!$('thumb'+i))return;
+    const m=listing[i],v=m.fields.map(f=>f.nums[3]);
+    draw($('thumb'+i),m.id,v,.68,prepare(m.id,v));i++;if(i<listing.length)requestAnimationFrame(next)
+  }
+  next()
+}
+function showSettings(){
+  modal('阅读设置','<p><b>正文大小</b>　<output id="pt">'+record.font+' px</output></p><input id="font" aria-label="字号" type="range" min="14" max="24" value="'+record.font+'"><div class="actions"><button id="stars">查看收藏</button><button id="resume">返回上次阅读位置</button><button id="print">打印本节</button></div>'+
+    '<p><b>本地译稿</b></p><p class="small">'+(stats?'已载入 '+stats.sections+' 个阅读单元, '+stats.exercises+' 道原题, '+stats.images+' 处插图, '+stats.counter+' 段 Scheme (含脚注).':'当前为独立导读版. 可从本机加入六章版 sicm.org 和 sicm_images 文件夹中的插图. 选择包含这两项的上级目录即可. 只读取指定文件, 不联网.')+'</p>'+
+    '<input type="file" id="source" webkitdirectory multiple hidden><input type="file" id="orgOnly" accept=".org" hidden>'+
+    '<div class="actions"><button class="primary" id="selectFolder">选择译稿目录</button><button id="selectFile">仅载入 Org</button><button id="exportLocal" '+(stats?'':'disabled')+'>保存含译稿的离线版</button></div><p class="small" id="feedback"></p>'+
+    '<p class="small">离线导入时保留原公式. 若未打包 KaTeX, 公式以 TeX 源码显示. 用项目脚本可内嵌公式字体和本地 Emmy 实验. 个人译稿仅在这里读取, 关闭页面后需重新导入或打开已保存的版本.</p>');
+  $('font').oninput=e=>{record.font=+e.target.value;save();$('pt').textContent=record.font+' px';document.documentElement.style.setProperty('--read',record.font+'px')};
+  $('stars').onclick=()=>search('','star');
+  $('resume').onclick=()=>{let [ed,n]=(previous||'1/0').split('/');go(n,+ed)};
+  $('selectFolder').onclick=()=>$('source').click();$('selectFile').onclick=()=>$('orgOnly').click();
+  $('source').onchange=$('orgOnly').onchange=async ev=>{
+    const files=Array.from(ev.target.files),org=files.find(f=>f.name==='sicm.org')||files.find(f=>files.length===1&&/\.org$/i.test(f.name));
+    let note=$('feedback');
+    try{
+      if(!org)throw Error('没有找到 sicm.org. 请重新选择译稿所在目录.');
+      let images={};note.textContent='正在解析目录与图片…';
+      for(let f of files.filter(f=>/^Figure_\d+_\d+\.png$/.test(f.name)&&/\/sicm_images\//.test(f.webkitRelativePath))){
+        if(f.size>8000000)throw Error('单张图片超过 8 MB');
+        images[f.name]=await new Promise((yes,no)=>{let reader=new FileReader();reader.onload=()=>yes(reader.result);reader.onerror=no;reader.readAsDataURL(f)})
+      }
+      loadBook({...data,images,org:await org.text()});setVolume(volume);openSection();showSettings();
+      $('feedback').textContent='导入完成. 已读取 '+Object.keys(images).length+' 张图片, 现在可保存本地版本.'
+    }catch(e){note.textContent=e.message}
+  };
+  $('exportLocal').onclick=()=>{
+    let html=pageSource.replace(/(<script id="payload"[^>]*>)[\s\S]*?(<\/script>)/,(_,a,b)=>a+JSON.stringify(data).replace(/</g,'\\u003c')+b);
+    let url=URL.createObjectURL(new Blob(['<!doctype html>\n'+html],{type:'text/html;charset=utf-8'}));
+    download(url,'SICM-local.html');setTimeout(()=>URL.revokeObjectURL(url),15000)
+  };
+  $('print').onclick=()=>{$('modal').close();window.print()}
+}
+function about(){
+  modal('版本与来源','<p><b>Structure and Interpretation of Classical Mechanics</b></p>'+
+    '<p>Gerald Jay Sussman 与 Jack Wisdom 著. 第一版有 Meinhard E. Mayer 参与. 本导读以六章版为主线, 第二版按 MIT Press 的七章目录建立主题对照. 两版节号不能直接互换.</p>'+
+    '<p>中文版式与原书内容分开构建. 实验、简化模型和解题提示是独立教学材料. 1.37、5.9、5.26 为译稿缺号的补充提示. 第二版对照按主题定位, 不是第二版中文译文.</p>'+
+    '<p>连续非线性运动采用四阶 Runge-Kutta 或速度 Verlet 积分, 开普勒轨道解偏近点角方程, 截面在固定相位或过零处采样. 默认采用无量纲量, 摆与斜面取 g=9.8. 快陀螺、共振宽度和平均势采用相应近似.</p>'+
+    '<p><a href="'+link2+'toc.html" target="_blank" rel="noopener">MIT Press 第二版目录</a> · <a href="'+link2+'appendix001.html" target="_blank" rel="noopener">第二版练习索引</a> · <a href="https://github.com/zhaoyul/sicm-emmy/tree/main/visual-book" target="_blank" rel="noopener">项目源码</a></p>'+
+    (data.org?'<p class="small">本地 Org 译稿保留原图、页内编号及原书 Scheme. 数学排版使用打包的 KaTeX 时, 授权见本地包.</p>':'')+
+    (data.katexLicense?'<details><summary>KaTeX 授权</summary><pre>'+safe(data.katexLicense)+'</pre></details>':''))
+}
+function exercise(id){
+  const q=exercises.find(x=>x.id===id);if(!q)return;
+  if(entry.id!==q.sec||volume!==1){go(q.sec,1,true)}else $('modal').close();
+  if(entry.ex.some(x=>x.id===id)){
+    renderTab('read');requestAnimationFrame(()=>{const el=$('ex-'+id);el?.scrollIntoView({block:'start'})})
+  }else{
+    renderTab('questions');let box=Array.from($('text').querySelectorAll('details')).find(x=>x.textContent.startsWith(id+' '));
+    if(box){box.open=true;box.scrollIntoView({block:'center'})}
+  }
+}
+function download(href,name){let a=document.createElement('a');a.href=href;a.download=name;a.click()}
+function bind(){
+  $('menu').onclick=()=>toggleSide(!document.body.classList.contains('closed'));$('veil').onclick=()=>toggleSide(true);
+  $('v1').onclick=()=>go(entry.id,1);$('v2').onclick=()=>{let t=secondEdition(book).find(x=>x.id===entry.id);go(t?.num||({'2.6':'2.5','5.2.1':'5.2','5.2.2':'5.2.2','9':'9'}[entry.id]||'0'),2)};
+  $('prev').onclick=$('back').onclick=()=>position(-1);$('next').onclick=$('forward').onclick=()=>position(1);
+  $('find').onclick=()=>search();$('exercises').onclick=()=>search('','ex');$('settings').onclick=showSettings;$('glossary').onclick=showGallery;
+  $('about').onclick=about;$('close').onclick=()=>$('modal').close();
+  $('modal').onclose=()=>{if(!$('modal').open)$('modalBody').replaceChildren()};
+  $('bookmark').onclick=()=>{const k=volume+'/'+entry.num;record.stars[k]=!record.stars[k];save();outline();$('bookmark').textContent=record.stars[k]?'★ 已收藏':'☆ 收藏'};
+  $('inputs').oninput=e=>{if(e.target.dataset.param!=null){params[+e.target.dataset.param]=+e.target.value;refresh()}};
+  $('compare').onclick=()=>{compare=!compare;params=model.fields.map((f,j)=>compare?model.comp[j]??f.nums[3]:f.nums[3]);$('compare').textContent=compare?'回到默认组':'切换对照组';refresh()};
+  $('defaults').onclick=()=>{const r=running;setModel(model.id);setRunning(r)};
+  $('play').onclick=()=>setRunning(!running);
+  $('step').onclick=()=>{setRunning(false);progress=min(1,progress+(cache.s?1/(cache.s.length-1):1/360));paint()};
+  $('seek').oninput=e=>{setRunning(false);progress=Number(e.target.value)/10000;paint()};
+  $('reset').onclick=()=>{setRunning(false);progress=0;paint()};
+  $('tour').onclick=()=>{tour=!tour;$('tour').textContent=tour?'停止巡演':'自动巡演';$('tour').setAttribute('aria-pressed',tour);if(tour)setRunning(true)};
+  $('expand').onclick=()=>{document.body.classList.toggle('focus');$('expand').title=document.body.classList.contains('focus')?'退出放大 (Esc)':'放大实验'};
+  $('png').onclick=()=>download($('plot').toDataURL('image/png'),'SICM-'+entry.num+'-'+model.id+'.png');
+  $('emmy').onclick=()=>{modal('Emmy · 拓展实验','<iframe title="Emmy" sandbox="allow-scripts allow-downloads"></iframe>',true);
+    $('modalBody').querySelector('iframe').srcdoc=data.emmy.replace('data-experiment="coupled"','data-experiment="'+extras[model.id]+'"')};
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('button');if(!btn)return;
+    let d=btn.dataset;
+    if(d.group){disclosed[d.group]=!(disclosed[d.group]??(entry.num.split('.')[0]===d.group||entry.num.startsWith('S')&&d.group==='S'));outline()}
+    if(d.go)go(d.go);if(d.origin)toOriginal(d.origin);if(d.toEx)exercise(d.toEx);
+    if(d.image&&data.images?.[d.image]){modal('插图 · '+d.image,'<img id="enlarged" alt="原图">',true);$('enlarged').src=data.images[d.image]}
+    if(d.tab)renderTab(d.tab);if(d.openCode!=null)renderTab('code');if(d.lab!=null)window.scrollTo(0,0);
+    if(d.settings!=null)showSettings()
+  });
+  document.addEventListener('keydown',e=>{
+    if($('modal').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+    if(e.key==='Escape'){document.body.classList.remove('focus');if(narrow())toggleSide(true)}
+    if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();setRunning(!running)}
+    if(e.key==='/'){e.preventDefault();search()}
+    if(e.key==='ArrowLeft')position(-1);if(e.key==='ArrowRight')position(1)
+  });
+  let drag=null,ca=$('plot');
+  ca.onpointerdown=e=>{if(spatial.has(model.id)){ca.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]}};
+  ca.onpointermove=e=>{if(!drag)return;yaw=drag[2]+.009*(e.clientX-drag[0]);pitch=drag[3]+.009*(e.clientY-drag[1]);paint()};
+  ca.onlostpointercapture=ca.onpointerup=ca.onpointercancel=()=>drag=null;
+  ca.ondblclick=()=>{yaw=-.42;pitch=.38;paint()};
+  window.addEventListener('hashchange',openSection);
+  window.addEventListener('message',e=>{
+    if(window===parent||e.source!==parent||e.data?.type!=='sicm.apply')return;
+    let {id,values}=e.data;
+    if(!book.some(q=>q.id===id))return;
+    receiving=true;linked=true;
+    try{
+      if(entry.id!==id)go(id,1,true);
+      if(Array.isArray(values)&&values.length===model.fields.length&&values.every(Number.isFinite)){
+        const next=values.map((n,i)=>{
+          const [lo,hi,step]=model.fields[i].nums;
+          return clamp(+((lo+M.round((n-lo)/step)*step).toFixed(9)),lo,hi)
+        });
+        if(next.some((x,i)=>x!==params[i])){params=next;refresh()}
+      }
+    }finally{receiving=false}
+  })
+}
+const pageSource=document.documentElement.outerHTML,previous=record.last;
+document.documentElement.style.setProperty('--read',record.font+'px');
+try{loadBook(data);bind();toggleSide(narrow());openSection();requestAnimationFrame(loop)}
+catch(e){$('lead').textContent='无法启动阅读器. '+e.message;throw e}</script>
+</body></html>
