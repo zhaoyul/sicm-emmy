@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emmy · 可计算的微世界</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f36;--muted:#526975;--accent:#08685e;--line:#d4dfde;--night:#0b2230;color:var(--ink);background:#f4f7f5;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+body{max-width:1440px;margin:0 auto;padding:20px 3%}
+header,.bar,.row,.tools,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:16px}
+header b{font:600 20px Georgia,serif;letter-spacing:1px}
+header b span{font:500 16px system-ui;margin-left:10px;letter-spacing:0}
+a{color:var(--accent);text-underline-offset:4px}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:18px}
+button,select{color:var(--ink);font:inherit;font-size:14px;border:1px solid var(--line);border-radius:7px;background:white;cursor:pointer;padding:7px 12px}
+button:hover,select:hover{border-color:var(--accent);background:#e9f4f0}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d6882c;outline-offset:2px}
+nav button{text-align:left;display:flex;align-items:center;gap:10px}
+nav small{font:12px ui-monospace,monospace;opacity:.7}
+nav [aria-pressed=true],#play{color:white;background:var(--accent);border-color:var(--accent)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(252px,27%);background:white;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.stage{min-width:0;display:flex;flex-direction:column;background:var(--night);color:#f3f9fa}
+.bar{padding:17px 22px 0;flex-wrap:wrap}
+h1{margin:0;font-size:21px;letter-spacing:.5px}
+#formula{color:#a4c8d7;font:15px Georgia,serif}
+#view{width:100%;height:clamp(340px,40vw,496px);display:block;touch-action:pan-y;flex:1 0 auto;min-height:330px}
+#view.direct{touch-action:none;cursor:grab}
+#view.direct:active{cursor:grabbing}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #27404c;padding:14px 0}
+.stats div{padding:0 18px;display:grid;gap:3px;border-left:1px solid #27404c}
+.stats div:first-child{border:0}
+.stats span{color:#a8c2cd;font-size:12px}
+.stats strong{font:500 clamp(14px,1.5vw,20px)/1.5 ui-monospace,monospace;letter-spacing:-.6px;color:#7ce1d3;overflow-wrap:anywhere}
+aside{padding:19px 20px;display:flex;flex-direction:column;gap:12px}
+aside h2{font-size:15px;margin:0}
+label{display:block;font-size:13px;color:#37515b}
+output{font:600 14px ui-monospace,monospace;color:var(--accent)}
+input{margin:4px 0 0;width:100%;accent-color:var(--accent);cursor:pointer}
+#controls{display:grid;gap:9px}
+#guide{font-size:14px;line-height:1.7;background:#eff6f3;border-radius:8px;padding:12px;color:#254840;margin:0}
+#hint{font:13px/1.5 system-ui;color:var(--muted)}
+.tools{justify-content:flex-start;flex-wrap:wrap;gap:6px}
+.tools>*{padding:7px 10px}
+#reset{border:none;color:var(--accent);padding:4px 8px}
+footer{padding:12px 0;color:var(--muted);font-size:13px;flex-wrap:wrap}
+footer div{display:flex;gap:16px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:920px){body{padding:12px}nav button{font-size:13px;gap:5px;padding:8px 6px}.stats div{padding:0 10px}aside{padding:15px}}
+@media(max-width:735px){main{grid-template-columns:1fr}header b span{font-size:14px}header{margin-bottom:10px}
+nav{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-bottom:10px}nav button{flex-shrink:0;scroll-snap-align:start}
+.stage{min-height:0}#view{flex:none;height:345px}.bar{display:grid;gap:4px;padding:14px 14px 0}h1{font-size:18px}#formula{font-size:14px}.stats span{font-size:11px}
+#controls{grid-template-columns:1fr 1fr;gap:10px 18px}.stats div{padding:0 8px}.stats strong{font-size:14px}.tools>*{min-height:38px}header a{font-size:12px}}
+</style>
+</head>
+<body>
+<header><b>EMMY <span>可计算的微世界</span></b><a href="https://github.com/zhaoyul/sicm-emmy/tree/feat/emmy-microworlds" target="_blank" rel="noopener">Clojure 源码 ↗</a></header>
+<nav id="tabs" aria-label="实验列表"></nav>
+<main>
+<section class="stage">
+<div class="bar"><h1 id="name"></h1><span id="formula"></span></div>
+<canvas id="view" width="800" height="450" aria-label="数值实验图形">本实验需要 Canvas 2D.</canvas>
+<div class="stats" id="stats"></div>
+</section>
+<aside>
+<div class="row"><h2>实验参数</h2><button id="reset">恢复默认</button></div>
+<div class="tools"><button id="play">暂停</button><button id="step">单步</button><select aria-label="播放速度" id="rate"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div>
+<div id="controls"></div>
+<div id="hint"></div>
+<p id="guide"></p>
+</aside>
+</main>
+<footer><span id="origin"></span><div id="refs"></div></footer>
+<script id="models">
+// Models share no browser state. Unit mass unless a scene specifies m.
+const M = (() => {
+  const {sin, cos, sqrt, PI, hypot} = Math, tau = 2*PI;
+  const dot = (a,b) => a.reduce((r,x,i) => r+x*b[i],0);
+  const plus = (a,b,k) => a.map((v,i)=>v+b[i]*k);
+
+  function rk4(f,x,h) {
+    const a=f(x), b=f(plus(x,a,h/2)), c=f(plus(x,b,h/2)), d=f(plus(x,c,h));
+    return x.map((v,i)=>v+h*(a[i]+2*b[i]+2*c[i]+d[i])/6);
+  }
+
+  function dualSin([x,dx]) { return [sin(x),cos(x)*dx]; }
+  // The optional jet is supplied by Emmy at the expansion point in Clerk.
+  function taylor(x,a,n,jet) {
+    let power=1, total=0;
+    for(let i=0;i<=n;i++){
+      total += power*(jet ? jet[i] : sin(a+i*PI/2));
+      power *= (x-a)/(i+1);
+    }
+    return total;
+  }
+  const torus = (u,v,p) => [(p.R+p.r*cos(v))*cos(u),(p.R+p.r*cos(v))*sin(u),p.r*sin(v)];
+  const knot = (t,p) => torus(p.p*t,p.q*t,p);
+  function klein(u,v,p) {
+    const a=sin(v), b=sin(2*v), r=p.R+cos(u/2)*a-sin(u/2)*b;
+    return [r*cos(u),r*sin(u),sin(u/2)*a+cos(u/2)*b];
+  }
+  const ellipsoid = (u,v,p) => [p.a*cos(u)*cos(v),p.b*sin(u)*cos(v),p.c*sin(v)];
+  const surface = {torus,knot:torus,klein,ellipsoid};
+  function gcd(a,b){ return b ? gcd(b,a%b) : a; }
+
+  // Project the free ambient acceleration onto the surface chart.
+  // For the Klein immersion use the full 2x2 metric, not a diagonal approximation.
+  function chart(p,u,v){
+    const h=0.0002, r=klein(u,v,p);
+    const a=klein(u+h,v,p), b=klein(u-h,v,p), c=klein(u,v+h,p), d=klein(u,v-h,p);
+    const ru=r.map((_,i)=>(a[i]-b[i])/(2*h)), rv=r.map((_,i)=>(c[i]-d[i])/(2*h));
+    return {r,ru,rv,h};
+  }
+  function kleinFlow(p,[u,v,s,t]){
+    const {r,ru,rv,h}=chart(p,u,v);
+    const A=dot(ru,ru), B=dot(ru,rv), C=dot(rv,rv), det=A*C-B*B;
+    const next=klein(u+s*h,v+t*h,p), prev=klein(u-s*h,v-t*h,p);
+    const bend=r.map((x,i)=>(next[i]+prev[i]-2*x)/(h*h));
+    const l=-dot(ru,bend), m=-dot(rv,bend);
+    return [s,t,(C*l-B*m)/det,(A*m-B*l)/det];
+  }
+  function torusFlow(p,[u,v,s,t]){
+    const R=p.R+p.r*cos(v);
+    return [s,t,2*p.r*sin(v)*s*t/R,-R*sin(v)*s*s/p.r];
+  }
+  // x^T Q x = 1, v^T Q x = 0. Cartesian coordinates avoid polar singularities.
+  const Q=(p,x)=>[x[0]/p.a**2,x[1]/p.b**2,x[2]/p.c**2];
+  function ellipsoidFlow(p,y){
+    const x=y.slice(0,3), v=y.slice(3), n=Q(p,x), g=[0,0,-p.g];
+    const lambda=(dot(v,Q(p,v))+dot(g,n))/dot(n,n);
+    return v.concat(plus(g,n,-lambda));
+  }
+  function project(p,y){
+    let x=y.slice(0,3), v=y.slice(3);
+    const k=sqrt(dot(x,Q(p,x)));
+    x=x.map(u=>u/k);
+    const n=Q(p,x);
+    return x.concat(plus(v,n,-dot(n,v)/dot(n,n)));
+  }
+  function stepRow(row,rule=30){
+    return row.map((v,i)=>(rule >> (4*(row[i-1]||0)+2*v+(row[i+1]||0)))&1);
+  }
+  function orbitFlow(p,[x,y,v,w]){
+    const a=-p.mu/(x*x+y*y)**1.5;
+    return [v,w,x*a,y*a];
+  }
+  const flow={
+    pendulum:(p,[q,w])=>[w,-p.g*sin(q)/p.L],
+    well:(p,[x,v])=>[v,(2*p.b*x-4*p.a*x*x*x)/p.m],
+    torus:torusFlow, klein:kleinFlow, ellipsoid:ellipsoidFlow, gravity:orbitFlow
+  };
+  const V=(p,x)=>p.a*x**4-p.b*x*x+p.c;
+  const energies={
+    pendulum:(p,[q,w])=>0.5*(p.L*w)**2+p.g*p.L*(1-cos(q)),
+    well:(p,[x,v])=>p.m*v*v/2+V(p,x),
+    gravity:(p,[x,y,v,w])=>(v*v+w*w)/2-p.mu/hypot(x,y),
+    torus:(p,[u,v,s,t])=>((s*(p.R+p.r*cos(v)))**2+(t*p.r)**2)/2,
+    klein:(p,[u,v,s,t])=>{
+      const {ru,rv}=chart(p,u,v), vel=ru.map((a,i)=>a*s+rv[i]*t);
+      return dot(vel,vel)/2;
+    },
+    ellipsoid:(p,y)=>dot(y.slice(3),y.slice(3))/2+p.g*y[2]
+  };
+  function init(id,p) {
+    const angle=p.angle*PI/180;
+    switch(id){
+      case 'pendulum':return [p.theta*PI/180,p.w];
+      case 'well':return [p.x,p.v];
+      case 'gravity':return [1,0,p.radial,p.v];
+      case 'ellipsoid':return [p.a,0,0,0,p.speed*cos(angle),p.speed*sin(angle)];
+      case 'torus': case 'klein':{
+        // angle measured in an orthonormal tangent frame, speed = 1
+        const u=p.u, v=0;
+        if(id==='torus')return [u,v,cos(angle)/(p.R+p.r),sin(angle)/p.r];
+        const {ru,rv}=chart(p,u,v), A=dot(ru,ru), B=dot(ru,rv);
+        const t=sin(angle)/sqrt(dot(rv,rv)-B*B/A);
+        return [u,v,cos(angle)/sqrt(A)-B*t/A,t];
+      }
+      default:return [];
+    }
+  }
+  function advance(id,p,x,h) {
+    const y=rk4(s=>flow[id](p,s),x,h);
+    return id==='ellipsoid'?project(p,y):y;
+  }
+  return {tau,dualSin,taylor,surface,knot,gcd,V,Q,dot,flow,init,advance,energies,stepRow};
+})();
+const scenes = [
+  {id:'pendulum',name:'单摆相图',group:'力学', formula:'θ″ = −(g / ℓ) sin θ',
+   note:'把初角设成 0°, 再把角速度从 6 调到 7 rad/s. 看轨迹怎样从往复摆动变成连续转动.',
+   controls:[['theta','初始角 θ (°)',-180,180,1,138],['w','初角速度 (rad/s)',-9,9,.1,0],['L','摆长 ℓ (m)',.5,2,.05,1],['g','重力 g (m/s²)',1,15,.1,9.8]]},
+  {id:'well',name:'四次势阱',group:'力学',formula:'V(x) = αx⁴ − βx² + γ',
+   note:'势垒位于 x = 0. 把初速度调低到 1, 再恢复为 3.1. 观察橙色能量线能否跨过中间的峰.',
+   controls:[['x','初始位置',-2,2,.05,-2],['v','初速度',-4,4,.05,3.1],['m','质量 m',.5,2,.05,1],['a','四次系数 α',.15,1,.05,.25],['b','二次系数 β',.5,3,.1,2],['c','常数 γ',0,6,.2,4]]},
+  {id:'gravity',name:'桌面引力',group:'引力',formula:'r″ = −μ r / |r|³',
+   note:'在画布上拖动, 用箭头设置发射速度. 默认 μ = 1 时, 切向速度 1 形成圆轨道, 超过 √2 可逃逸.',
+   controls:[['mu','引力参数 μ',.5,2,.05,1],['v','切向速度',.15,2,.01,1.14],['radial','径向速度',-1,1,.01,0]],source:1},
+  {id:'dual',name:'对偶数与切线',group:'微积分',formula:'sin(x + εd) = sin x + εd cos x',
+   note:'拖动接触点, 看切线斜率如何随 x 改变. 调整扰动 d 只改变方向导数, 不改变切线.',
+   controls:[['x','横坐标 x',-4,4,.01,.68],['d','扰动 d',-2,2,.1,1]]},
+  {id:'taylor',name:'泰勒近似',group:'微积分',formula:'Tₙ(x) = Σ f⁽ᵏ⁾(a) (x − a)ᵏ / k!',
+   note:'青线是 sin x, 橙线是局部近似. 拖动取样点, 观察相同阶数下远离展开点时的误差.',
+   controls:[['n','最高次数 n',0,12,1,5],['a','展开点 a',-2,2,.05,0],['x','取样点 x',-5,5,.05,3.5]]},
+  {id:'knot',name:'环面结',group:'几何',formula:'u = pt, v = qt',
+   note:'拖动旋转. 试试 (2,3) 和 (4,6). 当 p 和 q 不互素时, 同一路径会被重复描绘.',
+   controls:[['p','绕主轴 p',1,12,1,7],['q','绕截面 q',1,12,1,8],['R','主半径 R',2,4,.1,2.5],['r','管半径 r',.4,1.6,.1,1]]},
+  {id:'torus',name:'环面测地线',group:'几何',formula:'2T = (R + r cos v)²u′² + r²v′²',
+   note:'拖动旋转. 设置 0° 沿外赤道前进, 90° 绕截面一周. 试着找出能穿过内侧的最小正发射角.',
+   controls:[['angle','发射角 (°)',-90,90,1,62],['u','起始经度 (rad)',0,6.28,.01,.4],['R','主半径 R',2,4,.1,2.5],['r','管半径 r',.4,1.5,.05,1]]},
+  {id:'klein',name:'克莱因瓶',group:'几何',formula:'Jᵀ r″ = 0',
+   note:'拖动旋转, 跟随小球穿过自交处. 这张浸入曲面在三维里重叠, 两层在参数空间里仍然分开.',
+   controls:[['angle','发射角 (°)',-90,90,1,34],['u','起始经度 (rad)',0,6.28,.01,1],['R','主半径 R',2,5,.1,2.3]],source:1},
+  {id:'ellipsoid',name:'椭球上的质点',group:'力学',formula:'x²/a² + y²/b² + z²/c² = 1',
+   note:'将重力设为 0, 三条半轴设为相同值, 轨迹应落在大圆上. 增大 g, 观察轨迹向下偏移.',
+   controls:[['a','半轴 a',1,4,.1,3],['b','半轴 b',1,4,.1,2],['c','半轴 c',1,4,.1,1.5],['g','重力 g',0,12,.1,9.8],['speed','初速度',.5,5,.1,2.8],['angle','仰角 (°)',-80,80,1,24]],source:1},
+  {id:'rule',name:'Rule 30',group:'离散系统',formula:'局部规则  /  111 → 000',
+   note:'点击格点切换初始行对应的种子. 规则编号决定 8 种邻域的输出, 试着对比 30, 90 和 110.',
+   controls:[['rule','规则编号',0,255,1,30],['size','列数',51,201,2,141]]}
+];
+const videos=['B9kqD8vBuwU','Jv2JgzAl5yU','kp-4WuyDGww'];
+</script>
+<script id="renderer">
+const $=id=>document.getElementById(id);
+const canvas=$('view'), ctx=canvas.getContext('2d');
+const {sin,cos,abs,max,min,PI,hypot,sqrt,atan2,round}=Math;
+const teal='#59dfcd', orange='#ffb574', ice='#dbeef6', gray='#9bbac9', grid='#203c4a', blue='#619adc';
+const clamp=(x,a,b)=>min(b,max(a,x)), seq=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const num=(x,d=3)=>abs(x)>9999?x.toExponential(2):x.toFixed(d);
+const jet=/*EMMY_JET*/null;
+let W=800,H=440,id,p,scene,state,t,paused,trail,rows,seeds,inputs={},yaw=-.53,pitch=.54,zoom=1,drag=null;
+let probe=0,energy0=0,stopped='',clock=0,remainder=0,mesh=[],dirty=true;
+function path(pts,color,width=1.6,close=false){
+  if(!pts.length)return;
+  ctx.beginPath();ctx.moveTo(...pts[0]);
+  for(let i=1;i<pts.length;i++)ctx.lineTo(...pts[i]);
+  if(close){ctx.closePath();ctx.fillStyle=color;ctx.fill();}
+  else{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
+}
+const line=(a,b,color,w)=>path([a,b],color,w);
+function point([x,y],r,color,halo=false){
+  if(halo)point([x,y],r+6,color+'25');
+  ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,M.tau);ctx.fill();
+}
+function text(x,y,s,c=gray,align='left'){
+  ctx.font='12px system-ui,sans-serif';ctx.textAlign=align;ctx.fillStyle=c;ctx.fillText(s,x,y);
+}
+function stats(...pairs){
+  pairs.forEach(([k,v],i)=>{
+    const item=$('stats').children[i];
+    if(item.firstChild.textContent!==k)item.firstChild.textContent=k;
+    if(item.lastChild.textContent!==String(v))item.lastChild.textContent=String(v);
+  });
+}
+function graph(x,y,w,h,X,Y,title){
+  const map=(a,b)=>[x+w*(1+a/X)/2,y+h*(1-b/Y)/2];
+  text(x,y-12,title,ice);
+  for(let i=-4;i<=4;i++){
+    line(map(X*i/4,-Y),map(X*i/4,Y),i===0?'#577986':grid,1);
+    line(map(-X,Y*i/4),map(X,Y*i/4),i===0?'#577986':grid,1);
+  }
+  ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
+  return {map,plot:(f,c,width=2)=>path(seq(361,i=>{
+    const a=X*(i/180-1);return map(a,clamp(f(a),-5*Y,5*Y));
+  }),c,width),end:()=>ctx.restore()};
+}
+function drawCalculus(){
+  const d=id==='dual', x=p.x, y=sin(x);
+  const g=graph(26,54,W-52,H-97,5,2.1,d?'sin(x)   /   切线':'sin(x)   /   局部多项式');
+  const b=d?M.dualSin([x,1])[1]:0;
+  const cmp=d?z=>y+b*(z-x):z=>M.taylor(z,p.a,p.n,p.a===0?jet:null);
+  g.plot(sin,teal,3);g.plot(cmp,orange,1.9);
+  if(!d)point(g.map(p.a,sin(p.a)),5,ice,true);
+  line(g.map(x,-2.1),g.map(x,2.1),'#8babba',1);
+  point(g.map(x,y),5,teal,true);
+  if(d){line(g.map(x,y),g.map(x+p.d,cmp(x+p.d)),orange,3);point(g.map(x+p.d,cmp(x+p.d)),4,orange,true);}
+  else point(g.map(x,cmp(x)),4,orange,true);
+  g.end();
+  for(let i=-4;i<=4;i+=2)text(g.map(i,0)[0],H-22,String(i),gray,'center');
+  if(d)stats(['sin x',num(y)],['斜率 cos x',num(b)],['ε 系数',num(M.dualSin([x,p.d])[1])]);
+  else stats(['sin x',num(y)],['Tₙ(x)',num(cmp(x))],['绝对误差',abs(y-cmp(x)).toExponential(2)]);
+}
+function split(){
+  return W<520?[[18,37,W-36,H*.42-29],[18,H*.5+19,W-36,H*.5-40]]:
+    [[20,50,W*.41-29,H-90],[W*.44,50,W*.56-21,H-90]];
+}
+function drawOscillator(){
+  const [[x,y,w,h],right]=split(), [q,v]=state, pend=id==='pendulum', E=M.energies[id](p,state);
+  let X,Y;
+  if(pend){
+    const L=min(w*.44,h*.43)*sqrt(p.L/2), O=[x+w/2,y+h/2], B=[O[0]+L*sin(q),O[1]+L*cos(q)];
+    text(x,y-12,'摆球   /   θ',ice);
+    ctx.beginPath();ctx.arc(...O,L,0,M.tau);ctx.strokeStyle='#31505e';ctx.lineWidth=1;ctx.stroke();
+    line(O,[O[0],O[1]+L],grid,2);line(O,B,ice,2);point(O,4,gray);point(B,8,orange,true);
+    X=PI;Y=max(2.2*sqrt(p.g/p.L),1.15*sqrt(2*energy0)/p.L);
+  }else{
+    X=1.1*sqrt((p.b+sqrt(max(0,p.b**2+4*p.a*(energy0-p.c))))/(2*p.a));
+    const low=p.c-p.b*p.b/(4*p.a), hi=max(p.c,energy0), diff=max(hi-low,1);
+    const mid=(hi+low)/2, bound=diff*.67;
+    const pot=graph(x,y,w,h,X,bound,'势能 V(x)   /   总能量 E');
+    pot.plot(a=>M.V(p,a)-mid,teal);pot.plot(()=>energy0-mid,orange,1);
+    line(pot.map(q,M.V(p,q)-mid),pot.map(q,E-mid),orange,2);
+    point(pot.map(q,M.V(p,q)-mid),6,orange,true);pot.end();
+    Y=max(.5,sqrt(2*max(0,energy0-low)/p.m)*1.16);
+  }
+  const g=graph(...right,X,Y,pend?'相图   θ × ω    /    ±π':'相图   x × v');
+  const potential=a=>pend?p.g*p.L*(1-cos(a)):M.V(p,a), m=pend?p.L**2:p.m;
+  const barrier=pend?2*p.g*p.L:p.c;
+  for(const level of [barrier,energy0]) for(const sign of [-1,1]){
+    let pts=[];
+    const flush=()=>{path(pts,level===barrier?'#6388aa':'#31847e',1.3);pts=[]};
+    for(let i=0;i<=240;i++){
+      const u=X*(i/120-1), k=level-potential(u);
+      if(k>=0)pts.push(g.map(u,sign*sqrt(2*k/m)));else flush();
+    }flush();
+  }
+  let prev=null,pts=[];
+  const wrap=a=>pend?atan2(sin(a),cos(a)):a;
+  for(const [z,d] of trail){
+    const a=wrap(z);
+    if(pend&&prev!==null&&abs(a-prev)>PI){path(pts,teal,2);pts=[];}
+    pts.push(g.map(a,d));prev=a;
+  }
+  path(pts,teal,2);point(g.map(wrap(q),v),5,orange,true);g.end();
+  const label=abs(energy0-barrier)<1e-8?'临界':energy0>barrier?(pend?'连续转动':'跨阱运动'):(pend?'往复摆动':'阱内运动');
+  text(right[0],right[1]+right[3]+16,'分界能量 '+num(barrier,2)+'    ·    '+label,gray);
+  stats([pend?'θ (rad)':'位置 x',num(wrap(q))],[pend?'角速度 ω':'速度 v',num(v)],['总能量 E',num(E)]);
+}
+function orbitFrame(){return [W/2,H/2,min(W,H)*.192]}
+function drawGravity(){
+  const [x,y,s]=orbitFrame(), map=([a,b])=>[x+s*a,y-s*b];
+  for(let i=1;i<5;i++){
+    ctx.beginPath();ctx.arc(x,y,s*i/2,0,M.tau);ctx.strokeStyle=grid;ctx.lineWidth=1;ctx.stroke();
+  }
+  line([x,18],[x,H-18],grid);line([18,y],[W-18,y],grid);
+  point([x,y],s*.12,orange,true);path(trail.map(map),teal,2);
+  const tip=map([1+p.radial*.85,p.v*.85]);
+  line(map([1,0]),tip,ice,1.5);point(tip,4,ice);point(map([1,0]),3,ice);
+  point(map(state),5,teal,true);
+  const d=hypot(state[0],state[1]);
+  text(20,32,'中心天体   /   白线为初速度方向',gray);
+  text(20,H-17,stopped||(energy0<0?'束缚轨道':'开放轨道'),orange);
+  stats(['距离 r',num(d)],['速率',num(hypot(...state.slice(2)))],['单位质量能量',num(M.energies.gravity(p,state))]);
+}
+function drawRule(){
+  const s=min((W-24)/p.size,(H-45)/Math.ceil(p.size/2)),x=(W-s*p.size)/2;
+  ctx.fillStyle=teal;
+  rows.forEach((row,j)=>row.forEach((b,i)=>{
+    if(b){ctx.fillStyle=j===0?orange:teal;ctx.fillRect(x+i*s,24+j*s,max(.9,s-.4),max(.9,s-.4));}
+  }));
+  text(14,H-9,'固定边界 0   /   '+p.rule.toString(2).padStart(8,'0'));
+  const n=rows[rows.length-1].reduce((a,b)=>a+b,0);
+  stats(['代数',rows.length-1],['当前活细胞',n],['密度',num(n/p.size*100,1)+'%']);
+}
+// Orthographic camera. Translucent quadrilaterals are drawn back to front.
+let wire=[],rail=[],radius=1;
+function geometry(){
+  const f=M.surface[id]; if(!f)return;
+  radius=id==='ellipsoid'?max(p.a,p.b,p.c):p.R+(id==='klein'?1.42:p.r);
+  const lat=id==='ellipsoid'?i=>PI*(i-.5):i=>M.tau*i;
+  mesh=seq(49,i=>seq(25,j=>f(M.tau*i/48,lat(j/24),p)));
+  wire=[];
+  for(let i=0;i<48;i++)for(let j=0;j<24;j++){
+    const a=mesh[i][j],b=mesh[i+1][j],c=mesh[i+1][j+1],d=mesh[i][j+1];
+    wire.push([a,b,c,d]);
+  }
+  if(id==='knot'){
+    rail=seq(1001,i=>M.knot(M.tau*i/1000,p));
+  }else{
+    // Preview the launch even when reduced motion is enabled.
+    let y=state.slice();
+    rail=seq(361,()=>{
+      const point=id==='ellipsoid'?y.slice(0,3):f(y[0],y[1],p);
+      for(let j=0;j<3;j++)y=M.advance(id,p,y,1/90);
+      return point;
+    });
+  }
+}
+function position(){
+  if(id==='knot')return M.knot(t*.6,p);
+  if(id==='ellipsoid')return state.slice(0,3);
+  if(M.surface[id])return M.surface[id](state[0],state[1],p);
+  return state;
+}
+function drawSurface(){
+  const scale=.437*min(W,H)*zoom/radius;
+  const C=cos(yaw),S=sin(yaw),c=cos(pitch),s=sin(pitch);
+  function camera([x,y,z]){
+    const b=S*x+C*y;
+    return [W/2+scale*(C*x-S*y),H/2+scale*(b*s-z*c),(b*c+z*s)/radius];
+  }
+  const pts=new Map();
+  for(const row of mesh)for(const xyz of row)pts.set(xyz,camera(xyz));
+  const cells=wire.map(face=>{
+    const corners=face.map(v=>pts.get(v));
+    return [corners.reduce((a,b)=>a+b[2],0)/4,corners];
+  }).sort((a,b)=>a[0]-b[0]);
+  for(const [d,q] of cells){
+    const k=clamp((d+1)/2,0,1);
+    path(q,'rgba(53,144,175,'+(.036+k*.155)+')',1,true);
+    path(q.concat([q[0]]),'rgba(94,181,203,'+(.047+k*.19)+')',.64);
+  }
+  if(id!=='knot')path(rail.map(camera),'#86afc68c',1.4);
+  const track=(id==='knot'?rail:trail).map(camera);
+  for(let i=1;i<track.length;i++){
+    const q=track[i],z=q[2];
+    line(track[i-1],q,z>0?teal:'#50a7b4',z>0?2.9:1.65);
+  }
+  const bead=camera(position());
+  point(bead,6.5,orange,true);point([bead[0]-1,bead[1]-1],2,ice);
+  text(18,25,'拖动旋转   /   滚轮缩放',gray);
+  if(id!=='knot')text(18,H-14,'浅线为初始 12 秒预测   ·   青线为已走轨迹',gray);
+  const xyz=[[1,0,0],[0,1,0],[0,0,1]];
+  xyz.forEach((v,i)=>{
+    const q=camera(v.map(a=>a*radius)),o=[W-47,H-43],f=[o[0]+(q[0]-W/2)*23/(radius*scale),o[1]+(q[1]-H/2)*23/(radius*scale)];
+    line(o,f,[orange,teal,blue][i],1.4);text(f[0],f[1]-3,'xyz'[i],ice,'center');
+  });
+  if(id==='knot')stats(['主轴圈数 p',p.p],['截面圈数 q',p.q],['重复次数',M.gcd(p.p,p.q)]);
+  else{
+    const E=M.energies[id](p,state);
+    stats(['模拟时间',num(t,1)+' s'],['能量 E',num(E)],['|ΔE|',abs(E-energy0).toExponential(1)]);
+  }
+}
+function paint(){
+  ctx.fillStyle='#0b2230';ctx.fillRect(0,0,W,H);ctx.lineCap='round';ctx.lineJoin='round';
+  if(M.surface[id])drawSurface();
+  else if(id==='pendulum'||id==='well')drawOscillator();
+  else if(id==='gravity')drawGravity();
+  else if(id==='rule')drawRule();
+  else drawCalculus();
+  dirty=false;
+}
+function el(tag,txt){
+  const a=document.createElement(tag); if(txt!==undefined)a.textContent=txt;return a;
+}
+function pause(value){
+  paused=value;$('play').textContent=stopped?'重播':paused?'播放':'暂停';
+}
+function reset(){
+  t=0;clock=0;remainder=0;stopped='';
+  probe=p.x??0;state=M.init(id,p);
+  if(id==='rule')$('formula').textContent=p.rule===30?'下一格 = 左邻 XOR (自身 OR 右邻)':'邻域顺序   111 → 000';
+  energy0=M.energies[id]?.(p,state)||0;
+  if(id==='rule'){
+    if(!seeds||seeds.length!==p.size)seeds=seq(p.size,i=>Number(i===(p.size-1)/2));
+    rows=[seeds.slice()];
+    for(let i=0;i<16;i++)rows.push(M.stepRow(rows[rows.length-1],p.rule));
+  }
+  geometry();trail=[position()];
+  pause(paused);dirty=true;
+}
+function evolve(dt){
+  if(stopped)return;
+  if(id==='rule'){
+    remainder+=dt*13;
+    while(remainder>=1){
+      remainder-=1;rows.push(M.stepRow(rows[rows.length-1],p.rule));
+      if(rows.length>=Math.ceil(p.size/2)){stopped='已完成';pause(true);break;}
+    }
+  }else if(id==='dual'||id==='taylor'){
+    const input=inputs.x, upper=+input.max;
+    probe+=dt*1.15;
+    if(probe>upper)probe=-upper;
+    update('x',probe,false);
+  }else if(id==='knot')t+=dt;
+  else{
+    // Keep the simulation clock fixed even if screen refresh changes.
+    const h=1/240;remainder+=dt;
+    while(remainder>=h){
+      remainder-=h;
+      state=M.advance(id,p,state,h);t+=h;clock++;
+      if(clock%4===0)trail.push(position());
+      if(trail.length>1500)trail.splice(0,60);
+      if(id==='gravity'){
+        const r=hypot(state[0],state[1]);
+        if(r<=.12||r>2.55){stopped=r<=.12?'抵达中心天体':'飞出观测窗口';pause(true);break;}
+      }
+    }
+  }
+  dirty=true;
+}
+function update(key,v,restart=true){
+  const input=inputs[key],step=+input.step;
+  input.value=String(clamp(+input.min+round((v-input.min)/step)*step,+input.min,+input.max));
+  p[key]=+input.value;
+  $('v-'+key).textContent=num(p[key],(input.step.split('.')[1]||'').length);
+  if(restart)reset();else dirty=true;
+}
+function select(next){
+  scene=scenes.find(s=>s.id===next)||scenes[0];id=scene.id;inputs={};p={};drag=null;
+  seeds=null;zoom=1;yaw=-.53;pitch=.54;
+  $('name').textContent=scene.name;$('formula').textContent=scene.formula;
+  $('guide').textContent=scene.note;$('controls').replaceChildren();
+  $('rate').value='1';
+  const direct=Boolean(M.surface[id]||['gravity','dual','taylor','rule'].includes(id));
+  canvas.classList.toggle('direct',direct);canvas.setAttribute('aria-label',scene.name+' '+scene.note);
+  for(const [k,title,lo,hi,step,initial] of scene.controls){
+    const label=el('label'), row=el('span'), out=el('output'), input=el('input');
+    label.htmlFor='p-'+k;row.className='row';out.id='v-'+k;
+    row.append(el('span',title),out);label.append(row,input);$('controls').append(label);
+    input.type='range';input.id='p-'+k;input.min=String(lo);input.max=String(hi);input.step=String(step);
+    inputs[k]=input;input.oninput=()=>update(k,+input.value);
+    update(k,initial,false);
+  }
+  $('hint').textContent=M.surface[id]?'可暂停后旋转视角. 参数变化会重新计算轨迹.':
+    id==='rule'?'单步推进一代. 改变列数会恢复中央种子.':
+    id==='dual'||id==='taylor'?'拖动图中竖线, 或按播放扫描横轴.':'改变参数将从新初值开始. 单步推进 1/30 s.';
+  $('refs').replaceChildren();
+  const ref=scene.source||0;
+  for(const i of (['dual','taylor'].includes(id)?[0,2]:[ref])){
+    const a=el('a',['Clojure/Conj 2023','Strange Loop 2023','re:Clojure 2021'][i]+' ↗');
+    a.href='https://www.youtube.com/watch?v='+videos[i];a.target='_blank';a.rel='noopener';$('refs').append(a);
+  }
+  $('origin').textContent=String(scenes.indexOf(scene)+1).padStart(2,'0')+' / 10    ·    '+scene.group;
+  [...$('tabs').children].forEach((a,i)=>a.setAttribute('aria-pressed',String(scenes[i].id===id)));
+  paused=['dual','taylor'].includes(id)||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  reset();paint();
+}
+function pointer(e){
+  const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+  if(M.surface[id]){
+    yaw=drag.yaw+(x-drag.x)*.01;pitch=clamp(drag.pitch+(y-drag.y)*.01,-1.48,1.48);dirty=true;
+  }else if(id==='gravity'){
+    const [a,b,r]=orbitFrame();
+    update('radial',(x-a-r)/(.85*r),false);update('v',(b-y)/(.85*r));
+  }else if(id==='dual'||id==='taylor'){
+    pause(true);update('x',(x-W/2)*10/(W-52),false);probe=p.x;
+  }
+}
+canvas.onpointerdown=e=>{
+  if(!canvas.classList.contains('direct'))return;
+  const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(id==='rule'){
+    const s=min((W-24)/p.size,(H-45)/Math.ceil(p.size/2)),i=Math.floor((x-W/2)/s+p.size/2);
+    if(i>=0&&i<p.size){seeds[i]^=1;reset();}return;
+  }
+  canvas.setPointerCapture(e.pointerId);drag={x,y,yaw,pitch,wasPaused:paused};
+  if(id==='gravity')pause(true);pointer(e);
+};
+canvas.onpointermove=e=>{if(drag)pointer(e)};
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=()=>{
+  if(drag&&id==='gravity')pause(drag.wasPaused);drag=null;
+};
+canvas.addEventListener('wheel',e=>{
+  if(!M.surface[id])return;
+  e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.55,2.7);dirty=true;
+},{passive:false});
+$('reset').onclick=()=>select(id);
+$('play').onclick=()=>{if(stopped)reset();pause(!paused);};
+$('step').onclick=()=>{
+  if(stopped)reset();pause(true);
+  if(id==='rule')remainder=0;
+  evolve(id==='rule'?1/13:1/30);
+};
+scenes.forEach((s,i)=>{
+  const button=el('button');button.append(el('small',String(i+1).padStart(2,'0')),el('span',s.name));
+  button.onclick=()=>{select(s.id);button.scrollIntoView?.({block:'nearest',inline:'nearest'});};$('tabs').append(button);
+});
+for(let i=0;i<3;i++){
+  const box=el('div');box.append(el('span'),el('strong'));$('stats').append(box);
+}
+function resize(){
+  const rect=canvas.getBoundingClientRect(),dpr=min(2,window.devicePixelRatio||1);
+  W=max(100,rect.width);H=max(140,rect.height);
+  canvas.width=round(W*dpr);canvas.height=round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  dirty=true;
+}
+resize();new ResizeObserver(resize).observe(canvas);
+select(location.hash.slice(1));
+let last=0;
+function frame(now){
+  if(now-last>=1000/60-1){
+    const dt=min((now-last)/1000,.05);last=now;
+    if(!paused&&!document.hidden)evolve(dt*Number($('rate').value));
+    if(dirty)paint();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

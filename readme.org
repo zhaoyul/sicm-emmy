@@ -1,4 +1,16 @@
 对 Emmy 计算机代数系统及其与 Clerk 集成的深度解析: Clojure 中的文学化科学计算
+
+* Emmy 可计算的微世界
+
+[[file:emmy-clerk-demo/MICROWORLDS.md][10 个场景与视频出处]] / [[file:emmy-clerk-demo/src/microworlds/lab.html][独立 HTML]] / [[file:emmy-clerk-demo/notebooks/emmy_clerk_demo/microworlds.clj][Clerk Notebook]]
+
+#+begin_src sh
+cd emmy-clerk-demo
+clojure -M:lab
+#+end_src
+
+打开 [[http://127.0.0.1:7777][本机 Clerk]]. 也可下载并直接打开独立 HTML.
+
 * 第 1 节: 从 scmutils 到 emmy 的演进:
 
 两种 Lisp 的故事
