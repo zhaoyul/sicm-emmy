@@ -7,12 +7,15 @@
   (:require [emmy.env :as e]
             [nextjournal.clerk :as clerk]
             [sicm.book :as book]
+            [sicm.emmy-course :as course]
             [sicm.models :as m]
             [sicm.viewer :as v]))
 
 ;; # 经典力学的结构与解释
 ;;
 ;; 用下拉菜单定位全书. 每组独立调参, 图下可查看 Clojure 算式和 JVM 结果.
+
+(course/link)
 
 (v/setup)
 

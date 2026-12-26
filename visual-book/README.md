@@ -1,5 +1,48 @@
 # SICM 可视化读本
 
+## 用 Clojure 学 Emmy
+
+[课程首页源码](notebooks/emmy_index.clj) · [全部课堂笔记](notebooks/emmy_course)
+
+在仓库根目录执行以下命令. 需要 JDK 17 或更新版本及 Clojure CLI. 首次启动要下载依赖.
+
+```sh
+cd visual-book
+clojure -M:emmy
+```
+
+打开 [课程首页](http://127.0.0.1:7781/), nREPL 在本机 7881. 端口冲突时可用 `clojure -M:emmy 7791 7891`. 若已通过 `clojure -M:start` 启动 SICM, 可直接使用[同一服务中的课程目录](http://127.0.0.1:7780/notebooks/emmy_index). 两个入口都可以在读本和教程之间跳转. 单文件 HTML 仅包含原有 SICM 实验.
+
+课程使用 Emmy 0.32.0, 共 12 课、36 个独立参数实验和 12 道即时反馈题. 首页另有一个微分示范. 每一课都能单独求值. 打开代码旁的复算区, 可以查看实际参数和 Emmy 的表达式树. 在独立 REPL 中先执行 `(require '[emmy.env :as e])`, 再复制对应的函数定义和调用式.
+
+| 课 | 课堂问题 | 主要 API |
+| --- | --- | --- |
+| [1. 数与符号](notebooks/emmy_course/e01.clj) | 同一段代码如何同时计算分数和多项式? | e/+  ·  e//  ·  simplify |
+| [2. 函数也能参加运算](notebooks/emmy_course/e02.clj) | 先弄清楚两个函数相乘和复合各表示什么. | comp  ·  e/*  ·  literal-function |
+| [3. 向量、对偶与矩阵](notebooks/emmy_course/e03.clj) | 从力做功出发, 看乘法的结果由什么决定. | up  ·  down  ·  matrix-by-rows |
+| [4. 把导数当作函数](notebooks/emmy_course/e04.clj) | 从一条切线走到复合函数和二阶导数. | D  ·  自动微分  ·  差分 |
+| [5. 多元微分与方向](notebooks/emmy_course/e05.clj) | 如何从一个点的导数预测沿任意方向的变化? | partial  ·  D-as-matrix |
+| [6. 用级数逼近函数](notebooks/emmy_course/e06.clj) | 逐项取出系数, 看有限多项式在哪里可靠. | taylor-series  ·  series:sum |
+| [7. 数值积分](notebooks/emmy_course/e07.clj) | 用面积、原函数和步长三种办法核对一个积分. | definite-integral  ·  求积误差 |
+| [8. 坐标变换](notebooks/emmy_course/e08.clj) | 极坐标下的速度为什么多了一个半径因子? | D  ·  坐标映射  ·  线元 |
+| [9. 从路径到运动方程](notebooks/emmy_course/e09.clj) | 把路径装进拉格朗日量, 用方程残差检验它. | Gamma  ·  Lagrange-equations |
+| [10. 相空间与守恒量](notebooks/emmy_course/e10.clj) | 给出一份能量函数, 直接算出它生成的运动. | Poisson-bracket  ·  Hamiltonian |
+| [11. 从微分方程到轨道](notebooks/emmy_course/e11.clj) | 给定同一初态, 比较数值轨迹、精确解与能量漂移. | state-advancer  ·  辛积分 |
+| [12. 单摆的非线性](notebooks/emmy_course/e12.clj) | 把符号推导、数值求解和独立周期检验连成一次实验. | 综合实验  ·  连接 SICM |
+
+例如在 nREPL 执行以下代码, 可以让浏览器中的切线移动到水平切点. 同一服务的标签页共享当前文档与同步参数. 如需同时阅读两份笔记, 分别启动两个服务.
+
+```clojure
+(require '[nextjournal.clerk :as clerk])
+(clerk/show! "notebooks/emmy_course/e04.clj")
+(reset! emmy-course.e04/!slope [1])
+(emmy-course.e04/slope 1)
+```
+
+运行 `clojure -M:test` 会检验课程路由、每课同步单元、代表性数值与原有读本. 教程使用原创建模示例, 不需要书稿或图像.
+
+## 离线力学读本
+
 [下载单文件 index.html](https://github.com/zhaoyul/sicm-emmy/raw/refs/heads/main/visual-book/index.html) 后用浏览器打开. 如果浏览器只显示源码, 请保存为 HTML 或直接下载仓库, 再双击 `visual-book/index.html`. 页面无需服务器、JVM、CDN 或在线字体.
 
 从前言的双摆开始. 两条轨迹的上杆初角只差 0.001 弧度. 暂停后拖动时间轴, 在右图找到末端距离第一次明显增长的时刻. 再切换到小角度对照组. 这个时间尺度随初始条件改变, 单次有限时长的轨迹分离不足以证明混沌.

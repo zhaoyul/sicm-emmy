@@ -1,4 +1,10 @@
 对 Emmy 计算机代数系统及其与 Clerk 集成的深度解析: Clojure 中的文学化科学计算
+* 用 Clojure 学 Emmy
+
+[[file:visual-book/notebooks/emmy_index.clj][课程主页]] · [[file:visual-book/README.md][按课查看代码与启动说明]]
+
+在 =visual-book= 下执行 =clojure -M:emmy=, 打开 [[http://127.0.0.1:7781/][Emmy 课程]]. 12 课包含 36 个独立实验, 从符号算式、函数复合与结构微分, 逐步走到泊松括号和非线性单摆. 每课都有能直接求值的 Clojure 函数、参数对照和即时反馈题.
+
 * SICM 可视化读本
 
 [[file:visual-book/README.md][阅读路线与 Clojure 启动说明]]  ·  [[https://github.com/zhaoyul/sicm-emmy/raw/refs/heads/main/visual-book/index.html][下载单文件 HTML]]  ·  [[file:visual-book/notebooks/sicm_book.clj][Clerk 笔记]]

@@ -7,6 +7,7 @@
             [sicm.book :as book]
             [sicm.build :as build]
             [sicm.models :as m]
+            [sicm.emmy-course-test]
             [sicm.viewer-test]
             [sicm.reading-test]))
 
@@ -60,7 +61,7 @@
 (defn -main
   "非零状态表示至少一条断言失败."
   [& _]
-  (let [result (run-tests 'sicm.test-runner 'sicm.viewer-test 'sicm.reading-test)]
+  (let [result (run-tests 'sicm.test-runner 'sicm.viewer-test 'sicm.reading-test 'sicm.emmy-course-test)]
     (when (zero? (+ (:fail result) (:error result)))
       (io/make-parents "build/values.json")
       (spit "build/values.json"

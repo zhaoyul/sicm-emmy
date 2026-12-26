@@ -1,0 +1,44 @@
+name: Emmy course checks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'visual-book/notebooks/emmy*'
+      - 'visual-book/notebooks/emmy_course/**'
+      - 'visual-book/src/sicm/emmy_*.clj'
+      - 'visual-book/resources/emmy/**'
+      - 'visual-book/test/**/emmy*'
+      - 'visual-book/deps.edn'
+      - 'visual-book/src/sicm/start.clj'
+      - '.github/workflows/emmy-course.yml'
+permissions:
+  contents: read
+jobs:
+  notebooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: visual-book
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: DeLaGuardo/setup-clojure@3fe9b3ae632c6758d0b7757b0838606ef4287b08
+        with:
+          cli: '1.12.0.1530'
+      - name: Evaluate Clerk notebooks and numeric checks
+        run: clojure -M:test
+      - name: Exercise the course in Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/course" --no-save --ignore-scripts playwright@1.56.1
+          export NODE_PATH="$RUNNER_TEMP/course/node_modules"
+          export EMMY_CHROME="$(command -v google-chrome)"
+          clojure -M:emmy > "$RUNNER_TEMP/clerk.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if curl -fs http://127.0.0.1:7781/ | grep -q 'emmy_course/e01'; then break; fi
+            sleep 2
+          done
+          node test/emmy_browser.cjs || { tail -n 80 "$RUNNER_TEMP/clerk.log"; exit 1; }
